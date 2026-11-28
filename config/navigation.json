@@ -129,6 +129,9 @@
     "risk-mapper": {
       "href": "https://riskmapper.app"
     },
+    "social-scrub": {
+      "href": "https://socialscrub.app"
+    },
     "glossary": {
       "href": "/glossary/"
     }
@@ -159,6 +162,7 @@
         "passcode",
         "passphrase",
         "risk-mapper",
+        "social-scrub",
         "movies",
         "glossary"
       ]
