@@ -56,25 +56,25 @@ function ToolRow({ tool, tinted, reversed, t }) {
   return (
     <section
       className={cn(
-        'rounded-lg px-1 py-8 sm:p-8',
+        'rounded-lg px-1 py-6 sm:px-8',
         tinted && 'bg-muted px-5 dark:border dark:border-border',
       )}
     >
       <div
         className={cn(
-          'flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-12',
+          'flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-10',
           reversed && 'lg:flex-row-reverse',
         )}
       >
-        <div className="lg:w-[37%] lg:shrink-0">
-          <h2 id={id} className="mb-3 text-2xl font-bold tracking-tight sm:text-3xl">
+        <div className="lg:w-[46%] lg:shrink-0">
+          <h2 id={id} className="mb-2 text-2xl font-bold tracking-tight">
             {item('name')}
           </h2>
-          <p className="text-base text-muted-foreground sm:text-lg">{item('lede')}</p>
+          <p className="text-base text-muted-foreground">{item('lede')}</p>
 
-          <ul className="mt-4 flex flex-col gap-2.5">
-            {['bullet1', 'bullet2', 'bullet3'].map((field) => (
-              <li key={field} className="flex gap-2.5 text-sm leading-relaxed sm:text-base">
+          <ul className="mt-3 flex flex-col gap-2">
+            {['bullet1', 'bullet2'].map((field) => (
+              <li key={field} className="flex gap-2.5 text-sm leading-normal sm:text-base">
                 {/* Primary on the bg-muted panels lands near 4.1:1: enough for
                     an icon (3:1), not for small colored text. */}
                 <Check
@@ -87,7 +87,7 @@ function ToolRow({ tool, tinted, reversed, t }) {
             ))}
           </ul>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="mt-5 flex flex-wrap items-center gap-3">
             <Button asChild>
               <Link href={href}>
                 {item('cta')}
@@ -101,11 +101,11 @@ function ToolRow({ tool, tinted, reversed, t }) {
           </div>
         </div>
 
-        <div className="min-w-0 lg:w-[63%] lg:grow">
+        <div className="min-w-0 lg:grow">
           {/* The screenshot goes where the button goes. It is left out of the
               tab order so keyboard users don't reach the same link twice. */}
           <Link href={href} tabIndex={-1} className="group mx-auto block w-fit max-w-full">
-            {/* Capped height keeps the portrait screenshots from towering over the text. */}
+            {/* Capped height keeps each row to about a third of a desktop screen. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={screenshot.src}
@@ -113,7 +113,7 @@ function ToolRow({ tool, tinted, reversed, t }) {
               height={screenshot.height}
               alt={item('shotAlt')}
               data-pagefind-ignore
-              className="h-auto max-h-[35rem] w-auto max-w-full rounded-lg border border-border shadow-md transition-shadow group-hover:shadow-xl"
+              className="h-auto max-h-60 w-auto max-w-full rounded-lg border border-border shadow-md transition-shadow group-hover:shadow-xl"
             />
           </Link>
         </div>
@@ -198,7 +198,7 @@ export default async function ToolsPage({ params }) {
 
       <p className="mt-6 text-sm text-muted-foreground">
         {t.rich('tools.closing.openSource', {
-          /* The claim needs somewhere to go: the org page carries all three repos. */
+          /* The claim needs somewhere to go: the org page carries every tool's repo. */
           repos: (chunks) => (
             <Link href="https://github.com/ActivistChecklist" className="link">
               {chunks}

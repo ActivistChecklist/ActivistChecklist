@@ -9,30 +9,39 @@ import { Laptop, Smartphone } from 'lucide-react';
  * Copy lives in messages/en.json under `tools.items.<key>`.
  *
  * `screenshot` is a 2x capture of the real tool; width and height are in CSS
- * pixels. The homepage card shows a 16:9 crop of it, or of `cardImage` when a
- * tool has one, and `thumbPosition` picks which part shows. Re-take a
- * screenshot when its tool's UI changes noticeably.
+ * pixels. Crop it to the part that shows what the tool does, wider than it is
+ * tall, so each row on /tools/ stays short. The homepage card shows a 16:9
+ * crop of it, or of `cardImage` when a tool has one, and `thumbPosition` picks
+ * which part shows. Re-take a screenshot when its tool's UI changes noticeably.
  */
 export const TOOLS = [
   {
     key: 'updates',
     id: 'update-checker',
     href: '/updates/',
-    screenshot: { src: '/images/tools/update-checker.webp', width: 720, height: 1064 },
-    thumbPosition: 'object-[center_45%]',
+    screenshot: { src: '/images/tools/update-checker.webp', width: 660, height: 342 },
+    thumbPosition: 'object-center',
   },
   {
     key: 'riskMapper',
     id: 'risk-mapper',
     href: 'https://riskmapper.app',
-    screenshot: { src: '/images/tools/risk-mapper.webp', width: 1024, height: 970 },
-    thumbPosition: 'object-bottom',
+    screenshot: { src: '/images/tools/risk-mapper.webp', width: 994, height: 555 },
+    thumbPosition: 'object-center',
+  },
+  {
+    key: 'socialScrub',
+    id: 'social-scrub',
+    href: 'https://socialscrub.app',
+    screenshot: { src: '/images/tools/social-scrub.webp', width: 1320, height: 564 },
+    thumbPosition: 'object-left-top',
+    homepage: false,
   },
   {
     key: 'autoDelete',
     id: 'ai-chat-auto-delete',
     href: 'https://activistchecklist.github.io/ai-chat-history-auto-delete-extension/',
-    screenshot: { src: '/images/tools/ai-chat-auto-delete.webp', width: 640, height: 835 },
+    screenshot: { src: '/images/tools/ai-chat-auto-delete.webp', width: 510, height: 370 },
     // The chat list from the extension's own landing page shows what it does
     // better than its settings do at card size.
     cardImage: { src: '/images/tools/ai-chat-auto-delete-card.webp', width: 632, height: 389 },
