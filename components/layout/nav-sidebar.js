@@ -13,6 +13,7 @@ import { navigationConfig, findActiveSection, isSubItemActive } from '@/config/n
 import { createIntlTranslator, getTranslatedNavItemFields } from '@/lib/navigation-i18n';
 import { cn } from '@/lib/utils';
 import Link from '@/components/Link';
+import NewTabMarker from '@/components/layout/NewTabMarker';
 
 export function NavSidebar() {
   const pathname = usePathname();
@@ -48,6 +49,7 @@ export function NavSidebar() {
             >
               <Link href={item.href}>
                 {getTranslatedNavItemFields(item.key, item, translateText).title}
+                {item.external && <NewTabMarker />}
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>

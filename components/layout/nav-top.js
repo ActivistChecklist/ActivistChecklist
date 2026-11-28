@@ -24,6 +24,7 @@ import {
 import { cn } from '@/lib/utils';
 import { createIntlTranslator, translateMainNavigation } from '@/lib/navigation-i18n';
 import ChecklistsMenu from '@/components/layout/ChecklistsMenu';
+import NewTabMarker from '@/components/layout/NewTabMarker';
 
 const TopNav = ({ hideOnScroll = false, maxWidth }) => {
   const pathname = usePathname();
@@ -177,6 +178,7 @@ const TopNav = ({ hideOnScroll = false, maxWidth }) => {
                               >
                                 {subItem.icon && <subItem.icon className="h-4 w-4" />}
                                 {subItem.title}
+                                {subItem.external && <NewTabMarker />}
                               </Link>
                             ))
                           )}
@@ -254,6 +256,7 @@ const TopNav = ({ hideOnScroll = false, maxWidth }) => {
                                             <div className="text-sm font-medium leading-none">
                                               {subItem.title}
                                             </div>
+                                            {subItem.external && <NewTabMarker />}
                                           </div>
                                           {subItem.description && (
                                             <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">

@@ -1,5 +1,6 @@
 import { IoArrowForward, IoLogoGithub, IoLogoMastodon } from 'react-icons/io5';
 import { SiBluesky } from 'react-icons/si';
+import { isExternalHref } from '../lib/locale-aware-href';
 import { GUIDE_ICONS } from './icons';
 import navData from './navigation.json';
 
@@ -25,6 +26,8 @@ function resolveItem(key) {
     ...(raw.kind && { kind: raw.kind }),
     ...(raw.lowPriority && { lowPriority: true }),
     ...(icon && { icon }),
+    // Link opens these in a new tab, so menus mark them with an icon.
+    ...(isExternalHref(raw.href) && { external: true }),
   };
 }
 

@@ -126,6 +126,9 @@
       "href": "/passphrase/",
       "kind": "tool"
     },
+    "risk-mapper": {
+      "href": "https://riskmapper.app"
+    },
     "glossary": {
       "href": "/glossary/"
     }
@@ -149,7 +152,16 @@
       "footerLink": true
     },
     "resources": {
-      "items": ["news", "tools", "updates", "passcode", "passphrase", "movies", "glossary"]
+      "items": [
+        "news",
+        "tools",
+        "updates",
+        "passcode",
+        "passphrase",
+        "risk-mapper",
+        "movies",
+        "glossary"
+      ]
     },
     "about": {
       "href": "/about/",
