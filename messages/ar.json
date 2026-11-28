@@ -12,7 +12,8 @@
     "news": "أخبار",
     "resources": "المصادر",
     "about": "من نحن",
-    "browseAllChecklists": "تصفّح كل قوائم التحقق"
+    "browseAllChecklists": "تصفّح كل قوائم التحقق",
+    "opensInNewTab": "(يُفتح في علامة تبويب جديدة)"
   },
   "navItems": {
     "search": {
@@ -35,6 +36,10 @@
     "passphrase": {
       "title": "مولّد عبارات المرور",
       "label": "مولّد عبارات المرور"
+    },
+    "riskMapper": {
+      "title": "Risk Mapper",
+      "label": "Risk Mapper"
     },
     "tools": {
       "title": "أدوات بنيناها",
