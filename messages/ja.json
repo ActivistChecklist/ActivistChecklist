@@ -12,7 +12,8 @@
     "news": "ニュース",
     "resources": "リソース",
     "about": "このサイトについて",
-    "browseAllChecklists": "すべてのチェックリストを見る"
+    "browseAllChecklists": "すべてのチェックリストを見る",
+    "opensInNewTab": "（新しいタブで開きます）"
   },
   "navItems": {
     "search": {
@@ -35,6 +36,10 @@
     "passphrase": {
       "title": "パスフレーズ生成ツール",
       "label": "パスフレーズ生成ツール"
+    },
+    "riskMapper": {
+      "title": "Risk Mapper",
+      "label": "Risk Mapper"
     },
     "tools": {
       "title": "私たちが作ったツール",
