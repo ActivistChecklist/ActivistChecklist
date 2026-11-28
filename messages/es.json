@@ -12,7 +12,8 @@
     "news": "Noticias",
     "resources": "Recursos",
     "about": "Acerca de",
-    "browseAllChecklists": "Ver todas las listas"
+    "browseAllChecklists": "Ver todas las listas",
+    "opensInNewTab": "(se abre en una pestaña nueva)"
   },
   "navItems": {
     "search": {
@@ -35,6 +36,10 @@
     "passphrase": {
       "title": "Generador de frases de contraseña",
       "label": "Generador de frases de contraseña"
+    },
+    "riskMapper": {
+      "title": "Risk Mapper",
+      "label": "Risk Mapper"
     },
     "tools": {
       "title": "Herramientas que hicimos",
