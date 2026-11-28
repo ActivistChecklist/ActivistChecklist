@@ -41,6 +41,10 @@
       "title": "Risk Mapper",
       "label": "Risk Mapper"
     },
+    "socialScrub": {
+      "title": "Nettoyage des réseaux sociaux",
+      "label": "Nettoyage des réseaux sociaux"
+    },
     "tools": {
       "title": "Nos outils",
       "label": "Nos outils"
@@ -754,7 +758,7 @@
   },
   "tools": {
     "metaTitle": "Nos outils | Activist Checklist",
-    "metaDescription": "Des outils qu'on a créés pour accompagner nos checklists : évaluer tes risques avant une action, vérifier si ton téléphone reçoit encore des mises à jour de sécurité et faire le ménage dans tes vieilles conversations avec l'IA.",
+    "metaDescription": "Tools we built to go with our checklists: map your risks before an action, check if your phone still gets security updates, lock down your social media, and clear out old AI chats.",
     "documentTitle": "Nos outils | Activist Checklist",
     "title": "Nos outils",
     "intro": "Des outils qu'on a créés pour accompagner les checklists. Chacun t'aide à faire une étape difficile à terminer avec de simples instructions écrites.",
@@ -763,9 +767,8 @@
         "name": "Risk Mapper",
         "short": "Cartographie les risques liés à tes activités et les précautions possibles.",
         "lede": "Identifie ce qui pourrait mal tourner avant une action et décide ce que ton groupe fera pour y répondre.",
-        "bullet1": "Chaque personne ajoute les risques qui l'inquiètent. Ensuite, vous placez chacun sur une grille : quelle probabilité, et quelle gravité ?",
-        "bullet2": "Pour les risques qui atterrissent en haut à droite, vous notez deux choses : comment les rendre moins probables, et comment limiter les dégâts s'ils arrivent quand même.",
-        "bullet3": "Partage-la avec ton groupe via un lien chiffré de bout en bout, ou exporte un PDF pour les personnes absentes de la réunion.",
+        "bullet1": "Everyone adds the risks they are worried about. Then you sort them by how likely and how bad they are.",
+        "bullet2": "Share it with your group over an end-to-end encrypted link, or export a PDF.",
         "cta": "Ouvrir Risk Mapper",
         "shotAlt": "Risk Mapper en cours de session, avec des risques placés sur une grille selon leur probabilité et leur gravité."
       },
@@ -773,19 +776,26 @@
         "name": "Vérificateur de mises à jour de sécurité",
         "short": "Vérifie si ton téléphone reçoit encore des mises à jour de sécurité.",
         "lede": "Découvre si ton téléphone, ta tablette ou ton ordinateur portable reçoit encore des mises à jour de sécurité.",
-        "bullet1": "Saisis ton modèle. Si tu ne le connais pas, la page te montre où le trouver dans tes paramètres.",
-        "bullet2": "Dès qu'un appareil ne reçoit plus de mises à jour, chaque nouvelle faille de sécurité reste ouverte. C'est beaucoup plus facile pour des logiciels espions, un hacker ou les outils d'extraction des flics d'y entrer.",
-        "bullet3": "Couvre les appareils Apple, Google, Samsung, Motorola, OnePlus et Nokia, ainsi qu'iOS, Android, macOS et Windows.",
+        "bullet1": "Type in your model. If you do not know it, the page shows you where to find it.",
+        "bullet2": "Once a device stops getting updates, new security holes in it stay open for spyware and police forensics tools.",
         "cta": "Vérifier mon appareil",
         "shotAlt": "Le vérificateur de mises à jour indiquant qu'un téléphone recherché ne reçoit plus de mises à jour de sécurité, avec des conseils sur quoi faire."
+      },
+      "socialScrub": {
+        "name": "Nettoyage des réseaux sociaux",
+        "short": "Keep track of which social media profiles you have locked down.",
+        "lede": "A spreadsheet to help you keep track of which social media profiles you have locked down.",
+        "bullet1": "Mark the sites where you have an account (even an old one), then check off each privacy step as you go.",
+        "bullet2": "It remembers where you left off, so you can do a few accounts at a time.",
+        "cta": "Open Social Scrub",
+        "shotAlt": "Social Scrub's list of social media accounts with a column for each privacy step. Facebook is done and LinkedIn is marked as deleted."
       },
       "autoDelete": {
         "name": "Suppression auto des conversations IA",
         "short": "Supprime automatiquement tes anciennes conversations Claude.",
         "lede": "Une extension de navigateur pour Chrome et Firefox qui supprime tes anciennes conversations Claude selon le calendrier que tu choisis.",
         "bullet1": "Tu choisis combien de temps les garder. Par défaut, tout ce qui a plus de 30 jours.",
-        "bullet2": "Mets une étoile aux conversations que tu veux garder et elle n'y touchera pas. Elle peut te demander avant, ou fonctionner toute seule.",
-        "bullet3": "Elle enregistre combien de conversations elle a supprimées, pas lesquelles. Rien ne nous est envoyé.",
+        "bullet2": "Star the chats you want to keep and it leaves them alone.",
         "cta": "Ajouter à Chrome",
         "shotAlt": "L'extension configurée pour supprimer chaque semaine les conversations de plus de 30 jours."
       }
