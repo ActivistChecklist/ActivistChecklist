@@ -41,6 +41,10 @@
       "title": "Risk Mapper",
       "label": "Risk Mapper"
     },
+    "socialScrub": {
+      "title": "Social Scrub",
+      "label": "Social Scrub"
+    },
     "tools": {
       "title": "Tools we built",
       "label": "Tools we built"
