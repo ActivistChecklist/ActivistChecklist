@@ -12,7 +12,8 @@
     "news": "News",
     "resources": "Resources",
     "about": "About",
-    "browseAllChecklists": "Browse all checklists"
+    "browseAllChecklists": "Browse all checklists",
+    "opensInNewTab": "(opens in a new tab)"
   },
   "navItems": {
     "search": {
@@ -35,6 +36,10 @@
     "passphrase": {
       "title": "Passphrase generator",
       "label": "Passphrase generator"
+    },
+    "riskMapper": {
+      "title": "Risk Mapper",
+      "label": "Risk Mapper"
     },
     "tools": {
       "title": "Tools we built",

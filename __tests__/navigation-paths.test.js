@@ -20,10 +20,15 @@ describe('Navigation paths (config/navigation.json)', () => {
     expect(allHrefs.length).toBeGreaterThan(0);
   });
 
-  it('all paths are strings starting with /', () => {
+  it('all paths are site paths starting with /, or https links to other sites', () => {
     for (const value of allHrefs) {
-      expect(value).toMatch(/^\//);
+      expect(value).toMatch(/^(\/|https:\/\/)/);
     }
+  });
+
+  it('marks off-site links as external so menus can show the new tab icon', () => {
+    expect(NAV_ITEMS.RISK_MAPPER.external).toBe(true);
+    expect(NAV_ITEMS.PASSPHRASE.external).toBeUndefined();
   });
 
   it('has no duplicate href values among nav + static paths', () => {
