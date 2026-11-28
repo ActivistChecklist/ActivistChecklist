@@ -12,7 +12,8 @@
     "news": "Notizie",
     "resources": "Risorse",
     "about": "Chi siamo",
-    "browseAllChecklists": "Vedi tutte le checklist"
+    "browseAllChecklists": "Vedi tutte le checklist",
+    "opensInNewTab": "(si apre in una nuova scheda)"
   },
   "navItems": {
     "search": {
@@ -35,6 +36,10 @@
     "passphrase": {
       "title": "Generatore di passphrase",
       "label": "Generatore di passphrase"
+    },
+    "riskMapper": {
+      "title": "Mappa dei rischi",
+      "label": "Mappa dei rischi"
     },
     "tools": {
       "title": "Strumenti che abbiamo creato",
