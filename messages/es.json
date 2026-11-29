@@ -758,7 +758,7 @@
   },
   "tools": {
     "metaTitle": "Herramientas que hicimos | Activist Checklist",
-    "metaDescription": "Tools we built to go with our checklists: map your risks before an action, check if your phone still gets security updates, lock down your social media, and clear out old AI chats.",
+    "metaDescription": "Herramientas que creamos para acompañar nuestras listas: mapea tus riesgos antes de una acción, revisa si tu teléfono todavía recibe actualizaciones de seguridad, protege tus redes sociales y borra tus chats viejos con IA.",
     "documentTitle": "Herramientas que creamos | Activist Checklist",
     "title": "Herramientas que creamos",
     "intro": "Herramientas que creamos para acompañar las listas de verificación. Cada una te ayuda con un paso que es difícil de completar solo con instrucciones escritas.",
@@ -767,8 +767,8 @@
         "name": "Risk Mapper",
         "short": "Mapea los riesgos en tu trabajo y las precauciones que puedes tomar.",
         "lede": "Piensa qué podría salir mal antes de una acción y decidan en grupo qué harán al respecto.",
-        "bullet1": "Everyone adds the risks they are worried about. Then you sort them by how likely and how bad they are.",
-        "bullet2": "Share it with your group over an end-to-end encrypted link, or export a PDF.",
+        "bullet1": "Cada quien agrega los riesgos que le preocupan. Luego los ordenan según qué tan probables y qué tan graves son.",
+        "bullet2": "Compártelo con tu grupo con un enlace cifrado de extremo a extremo, o expórtalo en PDF.",
         "cta": "Abrir Risk Mapper",
         "shotAlt": "Risk Mapper a mitad de sesión, con riesgos ubicados en una cuadrícula de qué tan probables son y qué tan graves serían."
       },
@@ -776,26 +776,26 @@
         "name": "Verificador de actualizaciones de seguridad",
         "short": "Revisa si tu teléfono sigue recibiendo actualizaciones de seguridad.",
         "lede": "Averigua si tu teléfono, tableta o laptop sigue recibiendo actualizaciones de seguridad.",
-        "bullet1": "Type in your model. If you do not know it, the page shows you where to find it.",
-        "bullet2": "Once a device stops getting updates, new security holes in it stay open for spyware and police forensics tools.",
+        "bullet1": "Escribe tu modelo. Si no lo sabes, la página te muestra dónde encontrarlo.",
+        "bullet2": "Cuando un dispositivo deja de recibir actualizaciones, sus nuevas fallas de seguridad quedan abiertas para el spyware y las herramientas forenses de la policía.",
         "cta": "Verificar mi dispositivo",
         "shotAlt": "El verificador de actualizaciones reportando que un teléfono buscado dejó de recibir actualizaciones de seguridad, con consejos sobre qué hacer."
       },
       "socialScrub": {
         "name": "Limpieza de redes sociales",
-        "short": "Keep track of which social media profiles you have locked down.",
-        "lede": "A spreadsheet to help you keep track of which social media profiles you have locked down.",
-        "bullet1": "Mark the sites where you have an account (even an old one), then check off each privacy step as you go.",
-        "bullet2": "It remembers where you left off, so you can do a few accounts at a time.",
-        "cta": "Open Social Scrub",
-        "shotAlt": "Social Scrub's list of social media accounts with a column for each privacy step. Facebook is done and LinkedIn is marked as deleted."
+        "short": "Lleva la cuenta de qué perfiles de redes sociales ya protegiste.",
+        "lede": "Una hoja de cálculo para ayudarte a llevar la cuenta de qué perfiles de redes sociales ya protegiste.",
+        "bullet1": "Marca los sitios donde tienes una cuenta (aunque sea vieja) y luego ve tachando cada paso de privacidad a medida que avanzas.",
+        "bullet2": "Recuerda dónde te quedaste, así que puedes hacer unas cuantas cuentas a la vez.",
+        "cta": "Abrir Social Scrub",
+        "shotAlt": "La lista de cuentas de redes sociales de Social Scrub, con una columna para cada paso de privacidad. Facebook está listo y LinkedIn está marcado como eliminado."
       },
       "autoDelete": {
         "name": "Autoeliminación de chats de IA",
         "short": "Elimina tus chats viejos de Claude de forma programada.",
         "lede": "Una extensión de navegador para Chrome y Firefox que borra tus conversaciones viejas de Claude según el calendario que tú elijas.",
         "bullet1": "Tú eliges por cuánto tiempo guardarlos. Por defecto, cualquier cosa de más de 30 días.",
-        "bullet2": "Star the chats you want to keep and it leaves them alone.",
+        "bullet2": "Marca con una estrella los chats que quieres conservar y no los tocará.",
         "cta": "Agregar a Chrome",
         "shotAlt": "La extensión configurada para borrar cada semana los chats de más de 30 días."
       }
