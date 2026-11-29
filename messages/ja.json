@@ -758,7 +758,7 @@
   },
   "tools": {
     "metaTitle": "私たちが作ったツール | Activist Checklist",
-    "metaDescription": "Tools we built to go with our checklists: map your risks before an action, check if your phone still gets security updates, lock down your social media, and clear out old AI chats.",
+    "metaDescription": "チェックリストと一緒に使うために作ったツール。行動の前にリスクを洗い出し、スマホがセキュリティアップデートを受け取れているか確認し、SNSのプライバシーを固め、古いAIチャットを消去しよう。",
     "documentTitle": "私たちが作ったツール | Activist Checklist",
     "title": "私たちが作ったツール",
     "intro": "チェックリストと一緒に使えるように作ったツール。文章の説明だけではやり遂げにくいステップをサポート。",
@@ -767,8 +767,8 @@
         "name": "Risk Mapper",
         "short": "活動に潜むリスクと、取れる対策を洗い出す。",
         "lede": "行動の前に、起こりうる問題を洗い出し、グループとしてどう対処するかを決めよう。",
-        "bullet1": "Everyone adds the risks they are worried about. Then you sort them by how likely and how bad they are.",
-        "bullet2": "Share it with your group over an end-to-end encrypted link, or export a PDF.",
+        "bullet1": "まず全員が、気になっているリスクを書き出します。次に、どのくらい起こりやすいか、起きたらどのくらい深刻かで並べ替えます。",
+        "bullet2": "エンドツーエンド暗号化されたリンクでグループに共有したり、PDFで書き出したりできます。",
         "cta": "Risk Mapperを開く",
         "shotAlt": "使用中のRisk Mapper。起こりやすさと深刻さのグリッド上にリスクが配置されている。"
       },
@@ -776,26 +776,26 @@
         "name": "セキュリティアップデートチェッカー",
         "short": "スマホがまだセキュリティアップデートを受け取れるか確認する。",
         "lede": "スマホ、タブレット、ノートパソコンがまだセキュリティアップデートを受け取れているかを確認しよう。",
-        "bullet1": "Type in your model. If you do not know it, the page shows you where to find it.",
-        "bullet2": "Once a device stops getting updates, new security holes in it stay open for spyware and police forensics tools.",
+        "bullet1": "機種名を入力してください。わからない場合は、どこで確認できるかを案内します。",
+        "bullet2": "デバイスへのアップデートが止まると、新しく見つかったセキュリティホールがそのまま残り、スパイウェアや警察のフォレンジックツールに狙われやすくなります。",
         "cta": "自分のデバイスをチェック",
         "shotAlt": "アップデートチェッカーの画面。検索したスマホのセキュリティアップデートが終了していることと、対処法のアドバイスが表示されている。"
       },
       "socialScrub": {
         "name": "Social Scrub",
-        "short": "Keep track of which social media profiles you have locked down.",
-        "lede": "A spreadsheet to help you keep track of which social media profiles you have locked down.",
-        "bullet1": "Mark the sites where you have an account (even an old one), then check off each privacy step as you go.",
-        "bullet2": "It remembers where you left off, so you can do a few accounts at a time.",
-        "cta": "Open Social Scrub",
-        "shotAlt": "Social Scrub's list of social media accounts with a column for each privacy step. Facebook is done and LinkedIn is marked as deleted."
+        "short": "どのSNSアカウントのプライバシー対策が済んだかを記録しよう。",
+        "lede": "どのSNSアカウントのプライバシー対策が済んだかを記録するためのスプレッドシート。",
+        "bullet1": "アカウントを持っているサイト（古いものも含む）に印をつけて、プライバシー対策をひとつずつチェックしていきましょう。",
+        "bullet2": "どこまで進んだかを記憶するので、数アカウントずつ進められます。",
+        "cta": "Social Scrubを開く",
+        "shotAlt": "Social ScrubのSNSアカウント一覧。プライバシー対策ごとに列があり、Facebookは完了、LinkedInは削除済みと表示されている。"
       },
       "autoDelete": {
         "name": "AI chat auto-delete",
         "short": "古いClaudeのチャットを定期的に削除。",
         "lede": "古いClaudeとの会話を、自分で決めたスケジュールで削除してくれるChromeとFirefox向けのブラウザ拡張機能。",
         "bullet1": "どのくらいの期間残しておくかは自分で選べます。デフォルトでは30日。",
-        "bullet2": "Star the chats you want to keep and it leaves them alone.",
+        "bullet2": "残しておきたいチャットにスターをつければ、そのチャットは削除されません。",
         "cta": "Chromeに追加",
         "shotAlt": "30日以上前のチャットを毎週削除するように設定された拡張機能。"
       }
