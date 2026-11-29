@@ -758,7 +758,7 @@
   },
   "tools": {
     "metaTitle": "أدوات بنيناها | Activist Checklist",
-    "metaDescription": "Tools we built to go with our checklists: map your risks before an action, check if your phone still gets security updates, lock down your social media, and clear out old AI chats.",
+    "metaDescription": "أدوات صمّمناها لترافق قوائم التحقق الخاصة بنا: حدّد المخاطر قبل أي تحرّك، وتحقّق إن كان هاتفك لا يزال يتلقى تحديثات أمنية، وأحكِم إعدادات حساباتك على وسائل التواصل الاجتماعي، وامسح محادثاتك القديمة مع الذكاء الاصطناعي.",
     "documentTitle": "أدوات بنيناها | Activist Checklist",
     "title": "أدوات بنيناها",
     "intro": "أدوات صمّمناها لترافق قوائم التحقق. كل أداة منها تساعدك في خطوة يصعب إنجازها بالاعتماد على التعليمات المكتوبة وحدها.",
@@ -767,8 +767,8 @@
         "name": "Risk Mapper",
         "short": "ارسم المخاطر في عملك والاحتياطات التي يمكنك اتخاذها.",
         "lede": "حدّد ما قد يحدث خطأ قبل أي عمل، وقرّر ما ستفعله مجموعتك حيال ذلك.",
-        "bullet1": "Everyone adds the risks they are worried about. Then you sort them by how likely and how bad they are.",
-        "bullet2": "Share it with your group over an end-to-end encrypted link, or export a PDF.",
+        "bullet1": "كل شخص يضيف المخاطر التي تقلقه. بعدها ترتّبونها حسب مدى احتمال حدوثها ومدى خطورتها.",
+        "bullet2": "شاركها مع مجموعتك عبر رابط مشفّر تشفيرًا تامًا بين الطرفين، أو صدّرها كملف PDF.",
         "cta": "افتح Risk Mapper",
         "shotAlt": "Risk Mapper في منتصف جلسة، مع وضع المخاطر على شبكة بحسب احتمال حدوثها ومدى سوئها."
       },
@@ -776,26 +776,26 @@
         "name": "مدقق التحديثات الأمنية",
         "short": "تحقق مما إذا كان هاتفك لا يزال يحصل على تحديثات أمان.",
         "lede": "اكتشف ما إذا كان هاتفك أو جهازك اللوحي أو حاسوبك المحمول لا يزال يتلقّى تحديثات أمان.",
-        "bullet1": "Type in your model. If you do not know it, the page shows you where to find it.",
-        "bullet2": "Once a device stops getting updates, new security holes in it stay open for spyware and police forensics tools.",
+        "bullet1": "اكتب طراز جهازك. إذا كنت لا تعرفه، ستوضّح لك الصفحة أين تجده.",
+        "bullet2": "عندما يتوقف الجهاز عن تلقّي التحديثات، تبقى الثغرات الأمنية الجديدة فيه مفتوحة أمام برامج التجسس وأدوات الفحص الجنائي التي تستخدمها الشرطة.",
         "cta": "تحقق من جهازي",
         "shotAlt": "فاحص التحديثات يفيد بأن هاتفًا جرى البحث عنه قد توقف عن تلقي تحديثات الأمان، مع نصائح حول ما يجب فعله."
       },
       "socialScrub": {
         "name": "تنظيف حسابات التواصل الاجتماعي",
-        "short": "Keep track of which social media profiles you have locked down.",
-        "lede": "A spreadsheet to help you keep track of which social media profiles you have locked down.",
-        "bullet1": "Mark the sites where you have an account (even an old one), then check off each privacy step as you go.",
-        "bullet2": "It remembers where you left off, so you can do a few accounts at a time.",
-        "cta": "Open Social Scrub",
-        "shotAlt": "Social Scrub's list of social media accounts with a column for each privacy step. Facebook is done and LinkedIn is marked as deleted."
+        "short": "تابِع أيّ حساباتك على وسائل التواصل الاجتماعي أحكمت إعداداتها.",
+        "lede": "جدول بيانات يساعدك على متابعة أيّ حساباتك على وسائل التواصل الاجتماعي أحكمت إعداداتها.",
+        "bullet1": "حدّد المواقع التي لديك حساب عليها (حتى لو كان حسابًا قديمًا)، ثم أشِّر على كل خطوة خصوصية عند إنجازها.",
+        "bullet2": "يتذكّر أين توقفت، فتستطيع أن تنجز بضعة حسابات في كل مرة.",
+        "cta": "افتح Social Scrub",
+        "shotAlt": "قائمة حسابات التواصل الاجتماعي في Social Scrub مع عمود لكل خطوة خصوصية. حساب Facebook مكتمل، وحساب LinkedIn مُعلَّم على أنه محذوف."
       },
       "autoDelete": {
         "name": "الحذف التلقائي لمحادثات AI",
         "short": "احذف محادثات Claude القديمة الخاصة بك وفق جدول زمني.",
         "lede": "إضافة للمتصفح على Chrome وFirefox بتحذف محادثاتك القديمة مع Claude حسب جدول زمني بتحدده بنفسك.",
         "bullet1": "تختار المدة التي تريد الاحتفاظ بها. أي شيء أقدم من 30 يومًا هو الافتراضي.",
-        "bullet2": "Star the chats you want to keep and it leaves them alone.",
+        "bullet2": "ضع نجمة على المحادثات التي تريد الاحتفاظ بها، ولن يلمسها.",
         "cta": "أضف إلى Chrome",
         "shotAlt": "الإضافة مضبوطة على حذف المحادثات الأقدم من 30 يومًا كل أسبوع."
       }
