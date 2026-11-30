@@ -9,7 +9,6 @@ import SectionProgressBar from '@/components/guides/SectionProgressBar';
 import { cn } from '@/lib/utils';
 import { assignHeadingIds } from '@/lib/heading-anchor';
 import { SidebarGroup, SidebarMenu, SidebarMenuItem } from '@/components/ui/sidebar';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 
 // This function can be used both client and server side
 export function extractHeaders(content, enableH3 = true) {
@@ -151,17 +150,14 @@ export function TableOfContentsSidebar({ initialHeaders = [], tocDepth = 2, tocP
 
   const includeH3 = Number(tocDepth) >= 3;
 
+  // `initialHeaders` (from the server, see lib/mdx-toc-headings.js) fills the
+  // first render, so the list is in the HTML for readers with scripts blocked.
+  // Once scripts run, the page itself is the source: it also has headings that
+  // components add, such as the FAQ title, which the server list leaves out.
   useEffect(() => {
-    // Only run client-side header detection if we don't have initial headers
-    if (initialHeaders.length === 0) {
-      const mainContent = document.getElementById('main-content');
-      if (!mainContent) return;
-
-      const headersData = extractHeaders(mainContent, includeH3);
-      setHeaders(headersData);
-    } else {
-      setHeaders(initialHeaders);
-    }
+    const mainContent = document.getElementById('main-content');
+    if (!mainContent) return;
+    setHeaders(extractHeaders(mainContent, includeH3));
   }, [setHeaders, initialHeaders, includeH3]);
 
   useEffect(() => {
@@ -206,25 +202,31 @@ export function TableOfContentsSidebar({ initialHeaders = [], tocDepth = 2, tocP
  *
  * The box renders before headers arrive so it doesn't shift the page when
  * they do. It has no h2/h3 of its own, which would end up in the TOC.
+ *
+ * A native <details> rather than a Radix collapsible: it opens without
+ * scripts, and the server-rendered headings in context are already in it.
  */
 export function MobileTableOfContents({ className }) {
   const { headers, setActiveId } = useTableOfContents();
   const t = useTranslations();
 
   return (
-    <Collapsible
-      className={cn('not-annotatable md:hidden print:hidden mb-6 rounded-lg border', className)}
+    <details
+      className={cn(
+        'group not-annotatable md:hidden print:hidden mb-6 rounded-lg border',
+        className,
+      )}
       data-pagefind-ignore
     >
-      <CollapsibleTrigger className="group flex w-full items-center gap-2 px-4 py-3 text-left font-semibold">
+      <summary className="flex w-full cursor-pointer list-none items-center gap-2 px-4 py-3 text-left font-semibold [&::-webkit-details-marker]:hidden">
         <TableOfContents className="size-4 shrink-0 text-muted-foreground" aria-hidden />
         <span className="flex-1">{t('tableOfContents.title')}</span>
         <ChevronDown
-          className="size-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-180"
+          className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
           aria-hidden
         />
-      </CollapsibleTrigger>
-      <CollapsibleContent className="px-4 pb-3">
+      </summary>
+      <div className="px-4 pb-3">
         <TocList
           entries={headers}
           linkClassName="py-2"
@@ -233,7 +235,7 @@ export function MobileTableOfContents({ className }) {
             setActiveId(linkId);
           }}
         />
-      </CollapsibleContent>
-    </Collapsible>
+      </div>
+    </details>
   );
 }
