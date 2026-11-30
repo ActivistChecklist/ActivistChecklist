@@ -10,6 +10,27 @@
    that need JavaScript to do anything. */
 @custom-variant no-js (html.no-js &);
 
+/* A checklist item's open look. Without scripts every item is open, so the
+   same classes cover both: `item-open:` on the card (which carries
+   data-item-open while the reader has it open) and `in-item-open:` on
+   elements inside it. */
+@custom-variant item-open {
+  &[data-item-open] {
+    @slot;
+  }
+  html.no-js & {
+    @slot;
+  }
+}
+@custom-variant in-item-open {
+  [data-item-open] & {
+    @slot;
+  }
+  html.no-js & {
+    @slot;
+  }
+}
+
 /* v4: safelist moved from tailwind.config.js (dynamic class names) */
 @source inline("text-error text-warning");
 

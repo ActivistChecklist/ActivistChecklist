@@ -228,13 +228,15 @@ const ChecklistItem = ({
   return (
     <Card
       ref={cardRef}
+      // The open look lives on `item-open:` classes (styles/globals.css), which
+      // also apply with scripts blocked, where every item shows open.
+      data-item-open={expanded ? '' : undefined}
       className={cn(
         'checklist-item',
         'transform mb-0 shadow-none bg-none rounded-none border-muted border-b-0 border-r-0 border-l-0 border-t',
         'hover:z-20 relative',
         !expanded && !isChecked && 'hover:bg-muted/40',
-        expanded && 'mb-4 rounded-lg border-transparent',
-        expanded && 'bg-muted',
+        'item-open:mb-4 item-open:rounded-lg item-open:border-transparent item-open:bg-muted',
         '[transition:margin_300ms,border-radius_300ms,border_300ms,box-shadow_300ms]',
       )}
     >
@@ -242,7 +244,7 @@ const ChecklistItem = ({
         className={cn(
           'p-3 pl-3 md:pl-5 print:break-after-avoid',
           !alwaysExpanded && 'cursor-pointer no-js:cursor-auto',
-          expanded && 'rounded-t-lg',
+          'in-item-open:rounded-t-lg',
         )}
         aria-expanded={alwaysExpanded ? undefined : expanded}
         onClick={alwaysExpanded ? undefined : toggleExpanded}
