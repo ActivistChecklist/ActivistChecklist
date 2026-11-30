@@ -13,7 +13,10 @@
     "resources": "المصادر",
     "about": "من نحن",
     "browseAllChecklists": "تصفّح كل قوائم التحقق",
-    "opensInNewTab": "(يُفتح في علامة تبويب جديدة)"
+    "opensInNewTab": "(يُفتح في علامة تبويب جديدة)",
+    "openMenu": "فتح قائمة التنقل",
+    "closeMenu": "إغلاق قائمة التنقل",
+    "menuLabel": "التصفح"
   },
   "navItems": {
     "search": {
@@ -117,6 +120,9 @@
   },
   "languageSwitcher": {
     "ariaLabel": "تغيير اللغة"
+  },
+  "noScript": {
+    "toolNotice": "هذه الأداة تحتاج تفعيل JavaScript حتى تشتغل."
   },
   "themeSwitcher": {
     "placeholderAriaLabel": "تبديل المظهر",
