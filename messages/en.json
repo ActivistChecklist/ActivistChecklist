@@ -13,7 +13,10 @@
     "resources": "Resources",
     "about": "About",
     "browseAllChecklists": "Browse all checklists",
-    "opensInNewTab": "(opens in a new tab)"
+    "opensInNewTab": "(opens in a new tab)",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "menuLabel": "Navigation"
   },
   "navItems": {
     "search": {
