@@ -13,7 +13,10 @@
     "resources": "リソース",
     "about": "このサイトについて",
     "browseAllChecklists": "すべてのチェックリストを見る",
-    "opensInNewTab": "（新しいタブで開きます）"
+    "opensInNewTab": "（新しいタブで開きます）",
+    "openMenu": "ナビゲーションメニューを開く",
+    "closeMenu": "ナビゲーションメニューを閉じる",
+    "menuLabel": "ナビゲーション"
   },
   "navItems": {
     "search": {
@@ -117,6 +120,9 @@
   },
   "languageSwitcher": {
     "ariaLabel": "言語を切り替える"
+  },
+  "noScript": {
+    "toolNotice": "このツールを使うには、JavaScriptを有効にする必要があります。"
   },
   "themeSwitcher": {
     "placeholderAriaLabel": "テーマを切り替え",
