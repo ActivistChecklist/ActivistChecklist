@@ -13,7 +13,10 @@
     "resources": "Risorse",
     "about": "Chi siamo",
     "browseAllChecklists": "Vedi tutte le checklist",
-    "opensInNewTab": "(si apre in una nuova scheda)"
+    "opensInNewTab": "(si apre in una nuova scheda)",
+    "openMenu": "Apri il menu di navigazione",
+    "closeMenu": "Chiudi il menu di navigazione",
+    "menuLabel": "Navigazione"
   },
   "navItems": {
     "search": {
@@ -117,6 +120,9 @@
   },
   "languageSwitcher": {
     "ariaLabel": "Cambia lingua"
+  },
+  "noScript": {
+    "toolNotice": "Per funzionare, questo strumento ha bisogno che JavaScript sia attivo."
   },
   "themeSwitcher": {
     "placeholderAriaLabel": "Cambia tema",
