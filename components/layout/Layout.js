@@ -16,7 +16,6 @@ import PrintEndnotes from '@/components/PrintEndnotes';
 import PageCounter from './PageCounter';
 import AnnouncementBar from './AnnouncementBar';
 import LanguageDetectionBanner from '@/components/LanguageDetectionBanner';
-import { extractHeaders } from '@/components/layout/TableOfContentsSidebar';
 import { cn } from '@/lib/utils';
 
 const LayoutContent = ({
@@ -26,25 +25,21 @@ const LayoutContent = ({
   searchable = true,
   tocDepth = 2,
   tocPageTitle,
+  // Headings the server found while compiling the page's MDX (see
+  // lib/mdx-toc-headings.js). They fill "On this page" in the HTML, so it works
+  // with scripts blocked; in the browser the list is rebuilt from the page.
+  // A fresh [] each render on purpose: the sidebar re-reads the page whenever
+  // this changes, which is how it notices a client-side navigation.
+  initialHeaders = [],
 }) => {
   const { sidebarType } = useLayout();
   const maxWidth = 'max-w-5xl';
-  const includeH3InToc = Number(tocDepth) >= 3;
-
-  // Extract headers from children if they're available server-side
-  let initialHeaders = [];
-  if (typeof children === 'object' && children.props?.id === 'main-content') {
-    const content = children.props.children;
-    const tempDiv = document.createElement('div');
-    tempDiv.innerHTML = content;
-    initialHeaders = extractHeaders(tempDiv, includeH3InToc);
-  }
 
   return (
     <ThemeProvider>
       <DebugProvider>
         <SidebarProvider>
-          <TableOfContentsProvider>
+          <TableOfContentsProvider initialHeaders={initialHeaders}>
             <ChecklistProgressProvider>
               <div className="flex flex-col min-h-screen">
                 <SkipLink />

@@ -235,7 +235,7 @@ const Section = ({ slug, title, description, children }) => {
           {useFloating && (
             <div
               className={cn(
-                'print:hidden fixed z-40',
+                'print:hidden no-js:hidden fixed z-40',
                 !progress && 'border-b',
                 'bg-background/95 backdrop-blur-sm supports-backdrop-filter:bg-background/90',
                 'transition-[opacity,transform] duration-200 ease-out',
@@ -365,7 +365,7 @@ const Section = ({ slug, title, description, children }) => {
                       type="button"
                       variant="defaultOutline"
                       size="sm"
-                      className="print:hidden max-sm:w-full sm:w-fit sm:absolute sm:bottom-0 sm:right-0 mt-2 sm:mt-0 sm:shrink-0"
+                      className="print:hidden no-js:hidden max-sm:w-full sm:w-fit sm:absolute sm:bottom-0 sm:right-0 mt-2 sm:mt-0 sm:shrink-0"
                       onClick={() => triggerExpand(!isExpanded)}
                     >
                       {expandTooltipLabel}
@@ -375,7 +375,7 @@ const Section = ({ slug, title, description, children }) => {
                       type="button"
                       variant="defaultOutline"
                       size="sm"
-                      className="print:hidden max-sm:w-full sm:absolute sm:bottom-0 sm:right-0 mt-2 sm:mt-0 sm:shrink-0 sm:flex sm:gap-2 sm:items-center"
+                      className="print:hidden no-js:hidden max-sm:w-full sm:absolute sm:bottom-0 sm:right-0 mt-2 sm:mt-0 sm:shrink-0 sm:flex sm:gap-2 sm:items-center"
                       onClick={() => triggerExpand(!isExpanded)}
                     >
                       {isExpanded ? (
@@ -392,7 +392,7 @@ const Section = ({ slug, title, description, children }) => {
                           type="button"
                           variant="defaultOutline"
                           size="icon"
-                          className="print:hidden max-sm:w-full sm:absolute sm:bottom-0 sm:right-0 mt-2 sm:mt-0 sm:h-8 sm:w-8 sm:shrink-0"
+                          className="print:hidden no-js:hidden max-sm:w-full sm:absolute sm:bottom-0 sm:right-0 mt-2 sm:mt-0 sm:h-8 sm:w-8 sm:shrink-0"
                           aria-label={
                             isExpanded
                               ? 'Collapse all checklist items in this section'
