@@ -60,6 +60,10 @@ Code the maintainers did not write is **untrusted**: fork PRs, Crowdin's `l10n_m
 * **`globals.css`** is for: design tokens (CSS variables in `:root`/`.dark`), base element resets, cross-cutting utility classes (`.link`, `.prose`, print styles). No component-specific rules.
 * **`style={}`** only for truly dynamic runtime values (e.g., calculated pixel offsets). Never for static styles.
 
+## Readers with scripts blocked
+
+Critical workflows (reading checklist items, navigation) must work without JavaScript; utilities like the passphrase generator can hide and show `<NoScriptNotice />`. If unsure which a feature is, ask. Use the `no-js:` variant in `styles/globals.css`, and native `<details>`/`popover` over Radix, which leaves closed content out of the HTML.
+
 ## Internationalization (i18n) rules
 
 * All user-facing strings in the public site must go into `messages/en.json`. Never hardcode English text directly in components or pages.
