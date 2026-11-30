@@ -3,6 +3,13 @@
 /* Class-based dark mode (next-themes); v4 defaults to prefers-color-scheme */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Pages with scripts blocked (NoScript, Tor Browser's Safest level). The public
+   layout renders <html class="no-js"> and an inline script removes the class, so
+   it stays only when scripts never ran. Keystatic pages never get the class.
+   Most `no-js:` rules mirror the `print:` ones: open everything, hide controls
+   that need JavaScript to do anything. */
+@custom-variant no-js (html.no-js &);
+
 /* v4: safelist moved from tailwind.config.js (dynamic class names) */
 @source inline("text-error text-warning");
 

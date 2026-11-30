@@ -241,7 +241,7 @@ const ChecklistItem = ({
       <CardHeader
         className={cn(
           'p-3 pl-3 md:pl-5 print:break-after-avoid',
-          !alwaysExpanded && 'cursor-pointer',
+          !alwaysExpanded && 'cursor-pointer no-js:cursor-auto',
           expanded && 'rounded-t-lg',
         )}
         aria-expanded={alwaysExpanded ? undefined : expanded}
@@ -253,7 +253,8 @@ const ChecklistItem = ({
             {itemType === 'info' ? (
               <InfoItemIcon />
             ) : (
-              <div onClick={(e) => e.stopPropagation()}>
+              // Without scripts the box can't be ticked, so keep its space but hide it
+              <div onClick={(e) => e.stopPropagation()} className="no-js:invisible">
                 <Checkbox
                   checked={isChecked}
                   onCheckedChange={handleCheckboxChange}
@@ -318,7 +319,7 @@ const ChecklistItem = ({
                     'text-muted-foreground hover:text-primary',
                     expanded && 'text-primary',
                     'transition-[background-color,color] duration-300 ease-out',
-                    'print:hidden',
+                    'print:hidden no-js:hidden',
                     isChecked && `opacity-${checkedOpacity}`,
                   )}
                 >
@@ -346,7 +347,7 @@ const ChecklistItem = ({
                   'flex h-9 w-full justify-start gap-2 px-2 sm:hidden',
                   '-ml-2',
                   'text-muted-foreground hover:bg-primary/10 hover:text-muted-foreground',
-                  'print:hidden',
+                  'print:hidden no-js:hidden',
                   enableTransitions ? 'transition-colors duration-300' : 'transition-none',
                   isChecked && `opacity-${checkedOpacity}`,
                 )}
@@ -373,7 +374,8 @@ const ChecklistItem = ({
           enableTransitions ? 'transition-all duration-300' : 'transition-none',
           expanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
           // Print every item open: a printed checklist is read, not clicked.
-          'print:grid-rows-[1fr]',
+          // Same without scripts, since nothing could open it.
+          'print:grid-rows-[1fr] no-js:grid-rows-[1fr]',
           isChecked && `opacity-${checkedOpacity}`,
         )}
       >
@@ -409,7 +411,7 @@ const ChecklistItem = ({
               <div
                 data-pagefind-ignore
                 className={cn(
-                  'pt-4 border-muted-foreground/20 print:hidden',
+                  'pt-4 border-muted-foreground/20 print:hidden no-js:hidden',
                   'flex flex-row items-center gap-3',
                   'w-full',
                 )}
