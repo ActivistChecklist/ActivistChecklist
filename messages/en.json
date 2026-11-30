@@ -121,6 +121,9 @@
   "languageSwitcher": {
     "ariaLabel": "Switch language"
   },
+  "noScript": {
+    "toolNotice": "This utility requires JavaScript enabled to run."
+  },
   "themeSwitcher": {
     "placeholderAriaLabel": "Toggle theme",
     "ariaLabel": "Theme: {theme}. Change theme",
