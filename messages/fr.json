@@ -445,8 +445,7 @@
     "readMinutes": "{minutes} min de lecture",
     "explainer": "Explication",
     "howTo": "Guide pratique",
-    "readGuide": "Lire le guide",
-    "understandWhy": "Comprendre pourquoi"
+    "readGuide": "Lire le guide"
   },
   "news": {
     "title": "Actus sur la surveillance",
