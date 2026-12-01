@@ -3,18 +3,9 @@
 import { useEffect, useState } from 'react';
 
 import Link from '@/components/Link';
+import NoScriptNotice from '@/components/NoScriptNotice';
 import { useChecklistItem } from '@/contexts/ChecklistItemContext';
 import { UpdateChecker } from './UpdatesPage';
-
-// The checker needs JavaScript to load its device list, so without it there is
-// nothing to show. A <noscript> style rather than a media query, because Tor
-// Browser's safest mode blocks scripts in a way the `scripting` media feature
-// doesn't report (same approach as the passcode generator).
-const hideWithoutJs = (
-  <noscript>
-    <style>{'[data-update-checker]{display:none}'}</style>
-  </noscript>
-);
 
 /**
  * The /updates/ checker, inline in a checklist item (the `<UpdateChecker />` MDX
@@ -40,8 +31,14 @@ export default function InlineUpdateChecker() {
       <p className="hidden print:block">
         <Link href="/updates/">activistchecklist.org/updates/</Link>
       </p>
-      <div data-update-checker data-pagefind-ignore className="not-prose my-4 print:hidden">
-        {hideWithoutJs}
+      {/* The checker needs JavaScript to load its device list, so without it
+          the notice takes its place (see the no-js variant in globals.css). */}
+      <NoScriptNotice className="my-4" />
+      <div
+        data-update-checker
+        data-pagefind-ignore
+        className="not-prose my-4 print:hidden no-js:hidden"
+      >
         {active ? <UpdateChecker inline /> : null}
       </div>
     </>

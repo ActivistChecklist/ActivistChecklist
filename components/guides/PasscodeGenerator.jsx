@@ -5,10 +5,12 @@ import { flushSync } from 'react-dom';
 import { useTranslations } from 'next-intl';
 import { Lock, RefreshCw, TriangleAlert } from 'lucide-react';
 import Link from '@/components/Link';
+import GeneratorRefreshButton from '@/components/guides/GeneratorRefreshButton';
 import { Button } from '@/components/ui/button';
 import { useAnalytics } from '@/hooks/use-analytics';
 import { useIsPrinting } from '@/hooks/use-is-printing';
 import { cn } from '@/lib/utils';
+import NoScriptNotice from '@/components/NoScriptNotice';
 import {
   DEFAULT_PASSCODE_LENGTH,
   PASSCODE_LENGTHS,
@@ -25,15 +27,9 @@ const PENDING_CLASSES = 'rounded-md bg-foreground/10 motion-safe:animate-pulse';
 const NEW_CODE_CLASSES =
   'motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1 motion-safe:duration-300';
 
-// Without JavaScript no code can ever be made, so hide the generator rather
-// than leave a placeholder and buttons that do nothing. A <noscript> style,
-// not a CSS media query, because Tor Browser's safest mode blocks scripts in
-// a way the `scripting` media feature doesn't report.
-const hideWithoutJs = (
-  <noscript>
-    <style>{'[data-passcode-generator]{display:none}'}</style>
-  </noscript>
-);
+// Without JavaScript no code can ever be made, so the generator hides under
+// `no-js:` (see styles/globals.css) and NoScriptNotice says why, rather than
+// leave a placeholder and buttons that do nothing.
 
 function DigitGroups({ digits }) {
   return groupDigits(digits).map((group, i) => (
@@ -181,126 +177,132 @@ export default function PasscodeGenerator({ variant = 'inline' }) {
       </p>
     );
 
+  // The inline note is one sentence, like the inline PassphraseGenerator's,
+  // since the checklist item's own steps cover saving and writing it down
   const privacyNote = (className) => (
     <p className={cn('m-0 flex items-start gap-2 text-sm text-muted-foreground', className)}>
       <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       <span>
-        {t.rich('passcodeGenerator.privacy', {
-          link: (chunks) => (
-            <Link href="/essentials/#password-manager" className="link">
-              {chunks}
-            </Link>
-          ),
-        })}
+        {variant === 'hero'
+          ? t.rich('passcodeGenerator.privacy', {
+              link: (chunks) => (
+                <Link href="/essentials/#password-manager" className="link">
+                  {chunks}
+                </Link>
+              ),
+            })
+          : t('passcodeGenerator.privacyInline')}
       </span>
     </p>
   );
 
   if (variant === 'hero') {
     return (
+      <>
+        <NoScriptNotice className="mx-auto max-w-2xl" />
+        <div
+          data-passcode-generator
+          data-pagefind-ignore
+          className="not-prose mx-auto grid w-full max-w-2xl gap-3.5 print:hidden no-js:hidden"
+        >
+          <section
+            aria-labelledby={`${id}-label`}
+            className="grid justify-items-center gap-4 rounded-2xl border border-primary/20 bg-card p-4 shadow-sm sm:p-6"
+          >
+            <span
+              id={`${id}-label`}
+              className="font-heading text-xs font-bold uppercase tracking-wider text-muted-foreground"
+            >
+              {t('passcodeGenerator.label')}
+            </span>
+            <div className="grid w-full place-items-center rounded-xl border border-primary/20 bg-muted px-3 py-4 sm:px-6">
+              <span
+                key={codeKey}
+                translate="no"
+                aria-hidden="true"
+                className={cn(
+                  'flex flex-wrap justify-center gap-x-[0.4em] font-mono text-[2rem] font-semibold leading-tight tabular-nums tracking-wide text-foreground sm:text-5xl',
+                  codeClasses,
+                )}
+              >
+                {shownDigits}
+              </span>
+              {announcement}
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
+              <Button
+                type="button"
+                onClick={refresh}
+                className="h-12 px-5 font-heading text-base font-semibold [&_svg]:size-[1.125rem]"
+              >
+                {refreshIcon}
+                {t('passcodeGenerator.newPasscode')}
+              </Button>
+              {lengthPicker}
+            </div>
+            {sixDigitWarning('justify-self-stretch')}
+          </section>
+          {privacyNote('px-1')}
+        </div>
+      </>
+    );
+  }
+
+  // The same card as the inline PassphraseGenerator (INLINE_CARD_CLASSES
+  // there), so the two look alike inside checklist items
+  return (
+    <>
+      <NoScriptNotice className="mb-1 mt-3 max-w-xl" />
       <div
         data-passcode-generator
         data-pagefind-ignore
-        className="not-prose mx-auto grid w-full max-w-2xl gap-3.5 print:hidden"
+        className="not-prose mb-1 mt-3 grid w-full max-w-xl gap-2 print:hidden no-js:hidden"
       >
-        {hideWithoutJs}
-        <section
-          aria-labelledby={`${id}-label`}
-          className="grid justify-items-center gap-4 rounded-2xl border border-primary/20 bg-card p-4 shadow-sm sm:p-6"
-        >
+        <div className="grid gap-3 rounded-xl border border-primary/20 bg-card p-3 shadow-sm sm:p-4">
           <span
             id={`${id}-label`}
             className="font-heading text-xs font-bold uppercase tracking-wider text-muted-foreground"
           >
             {t('passcodeGenerator.label')}
           </span>
-          <div className="grid w-full place-items-center rounded-xl border border-primary/20 bg-muted px-3 py-4 sm:px-6">
-            <span
-              key={codeKey}
-              translate="no"
-              aria-hidden="true"
-              className={cn(
-                'flex flex-wrap justify-center gap-x-[0.4em] font-mono text-[2rem] font-semibold leading-tight tabular-nums tracking-wide text-foreground sm:text-5xl',
-                codeClasses,
-              )}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5">
+            <div
+              role="group"
+              aria-labelledby={`${id}-label`}
+              className="inline-flex min-h-12 items-center gap-0.5 rounded-lg border border-primary/20 bg-muted pl-3.5"
             >
-              {shownDigits}
-            </span>
-            {announcement}
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
-            <Button
-              type="button"
-              onClick={refresh}
-              className="h-12 px-5 font-heading text-base font-semibold [&_svg]:size-[1.125rem]"
-            >
-              {refreshIcon}
-              {t('passcodeGenerator.newPasscode')}
-            </Button>
+              {/* An invisible longest code shares the grid cell, so the box is
+                  always 10 digits wide and the controls don't move when the
+                  reader switches length */}
+              <span
+                translate="no"
+                aria-hidden="true"
+                className="grid font-mono text-xl font-semibold tabular-nums tracking-wide text-foreground sm:text-2xl"
+              >
+                <span className="invisible col-start-1 row-start-1 flex flex-wrap gap-x-[0.4em]">
+                  <DigitGroups digits={LONGEST_PLACEHOLDER} />
+                </span>
+                <span
+                  key={codeKey}
+                  className={cn(
+                    'col-start-1 row-start-1 flex flex-wrap gap-x-[0.4em] justify-self-start',
+                    codeClasses,
+                  )}
+                >
+                  {shownDigits}
+                </span>
+              </span>
+              {announcement}
+              <GeneratorRefreshButton label={t('passcodeGenerator.newPasscode')} onClick={refresh}>
+                {refreshIcon}
+              </GeneratorRefreshButton>
+            </div>
             {lengthPicker}
           </div>
-          {sixDigitWarning('justify-self-stretch')}
-        </section>
+          {sixDigitWarning()}
+        </div>
         {privacyNote('px-1')}
       </div>
-    );
-  }
-
-  return (
-    <div
-      data-passcode-generator
-      data-pagefind-ignore
-      className="not-prose mt-3 mb-1 grid gap-2 print:hidden"
-    >
-      {hideWithoutJs}
-      <span
-        id={`${id}-label`}
-        className="font-heading text-xs font-bold uppercase tracking-wider text-muted-foreground"
-      >
-        {t('passcodeGenerator.label')}
-      </span>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5">
-        <div
-          role="group"
-          aria-labelledby={`${id}-label`}
-          className="inline-flex min-h-12 items-center gap-0.5 rounded-lg border border-primary/20 bg-muted pl-3.5"
-        >
-          {/* An invisible longest code shares the grid cell, so the box is
-              always 10 digits wide and the controls don't move when the
-              reader switches length */}
-          <span
-            translate="no"
-            aria-hidden="true"
-            className="grid font-mono text-xl font-semibold tabular-nums tracking-wide text-foreground sm:text-2xl"
-          >
-            <span className="invisible col-start-1 row-start-1 flex flex-wrap gap-x-[0.4em]">
-              <DigitGroups digits={LONGEST_PLACEHOLDER} />
-            </span>
-            <span
-              key={codeKey}
-              className={cn(
-                'col-start-1 row-start-1 flex flex-wrap gap-x-[0.4em] justify-self-start',
-                codeClasses,
-              )}
-            >
-              {shownDigits}
-            </span>
-          </span>
-          {announcement}
-          <button
-            type="button"
-            onClick={refresh}
-            aria-label={t('passcodeGenerator.newPasscode')}
-            title={t('passcodeGenerator.newPasscode')}
-            className="grid h-12 w-12 shrink-0 place-items-center rounded-md text-primary transition-colors hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            {refreshIcon}
-          </button>
-        </div>
-        {lengthPicker}
-      </div>
-      {sixDigitWarning()}
-      {privacyNote()}
-    </div>
+    </>
   );
 }

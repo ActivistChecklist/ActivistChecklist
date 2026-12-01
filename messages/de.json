@@ -1,7 +1,7 @@
 {
   "site": {
-    "title": "Digitale Sicherheits-Checklisten für Aktivist*innen",
-    "description": "Verständliche Schritte für digitale Sicherheit und Sicherheit bei Protesten."
+    "title": "Checklisten zur digitalen Sicherheit für Aktivist*innen",
+    "description": "Verständliche Schritte für digitale Sicherheit und sicheres Protestieren."
   },
   "faq": {
     "defaultTitle": "Häufig gestellte Fragen"
@@ -9,24 +9,44 @@
   "nav": {
     "home": "Startseite",
     "checklists": "Sicherheits-Checklisten",
-    "news": "Neuigkeiten",
+    "news": "News",
     "resources": "Ressourcen",
     "about": "Über uns",
-    "browseAllChecklists": "Alle Checklisten durchstöbern"
+    "browseAllChecklists": "Alle Checklisten ansehen",
+    "opensInNewTab": "(öffnet in einem neuen Tab)",
+    "openMenu": "Navigationsmenü öffnen",
+    "closeMenu": "Navigationsmenü schließen",
+    "menuLabel": "Navigation"
   },
   "navItems": {
     "search": {
-      "dialogTitle": "Die Website durchsuchen",
-      "dialogDescription": "Nutze die Suchleiste, um relevante Inhalte auf der gesamten Website zu finden.",
-      "placeholder": "Suchen ...",
-      "searching": "Suche läuft ...",
+      "dialogTitle": "Website durchsuchen",
+      "dialogDescription": "Nutz die Suchleiste, um passende Inhalte auf der ganzen Website zu finden.",
+      "placeholder": "Suchen …",
+      "searching": "Suche läuft …",
       "popularHeading": "Beliebte Suchen",
       "topGuidesHeading": "Top-Anleitungen",
-      "pressEnter": "Drücke {kbd}, um zu suchen"
+      "pressEnter": "Drück {kbd}, um zu suchen"
     },
     "updates": {
-      "title": "Sicherheitsupdate-Prüfer",
-      "label": "Sicherheitsupdate-Prüfer"
+      "title": "Sicherheitsupdate-Check",
+      "label": "Sicherheitsupdate-Check"
+    },
+    "passcode": {
+      "title": "Code-Generator fürs Handy",
+      "label": "Code-Generator fürs Handy"
+    },
+    "passphrase": {
+      "title": "Passphrasen-Generator",
+      "label": "Passphrasen-Generator"
+    },
+    "riskMapper": {
+      "title": "Risk Mapper",
+      "label": "Risk Mapper"
+    },
+    "socialScrub": {
+      "title": "Social Scrub",
+      "label": "Social Scrub"
     },
     "tools": {
       "title": "Unsere Tools",
@@ -37,8 +57,8 @@
       "label": "Begriffe & Definitionen"
     },
     "changelog": {
-      "title": "Aktuelle Website-Updates",
-      "label": "Aktuelle Website-Updates"
+      "title": "Neueste Updates der Seite",
+      "label": "Neueste Updates der Seite"
     },
     "contact": {
       "title": "Kontakt",
@@ -46,61 +66,63 @@
     }
   },
   "hero": {
-    "title": "Digitale Sicherheits-Checklisten für Aktivist*innen",
-    "description": "Verständliche Schritte für digitale Sicherheit und Sicherheit bei Protesten.",
+    "title": "Checklisten zur digitalen Sicherheit für Aktivist*innen",
+    "description": "Verständliche Schritte für digitale Sicherheit und sicheres Protestieren.",
     "primaryCta": "Grundlagen der digitalen Sicherheit",
-    "secondaryCta": "Eine Security-Party veranstalten"
+    "secondaryCta": "Veranstalte eine Security-Party"
   },
   "trustPoints": {
-    "whyTitle": "Warum wir diese Website gebaut haben",
-    "whyDescription": "Bei unserer Recherche haben wir festgestellt, dass vorhandene Ressourcen entweder zu simpel oder zu kompliziert waren. Wir wollten einen Weg schaffen, wie Menschen ihre Sicherheit verbessern können, ohne selbst zu Expert*innen werden zu müssen.",
-    "reviewedTitle": "Geprüft von Menschen an der Basis",
-    "reviewedDescription": "Alle unsere Anleitungen werden von mehreren Sicherheitsexpert*innen geprüft, die eng mit Aktivist*innen und Organisator*innen zusammenarbeiten.",
-    "privacyTitle": "Schutz deiner Privatsphäre",
-    "privacyDescription": "Wir wissen, dass Seiten wie diese zum Ziel staatlicher Überwachung werden können. Deshalb haben wir große Anstrengungen unternommen, <privacy>keine identifizierbaren Informationen zu erheben</privacy>. Außerdem haben wir viel Energie in die <security>Sicherheit</security> der Website gesteckt."
+    "whyTitle": "Warum wir diese Seite gemacht haben",
+    "whyDescription": "Als wir uns umgesehen haben, ist uns aufgefallen, dass die vorhandenen Ressourcen entweder zu simpel oder zu kompliziert waren. Wir wollten einen Weg schaffen, wie Leute ihre Sicherheit verbessern können, ohne selbst zu Expert*innen werden zu müssen.",
+    "reviewedTitle": "Geprüft von Leuten, die mittendrin sind",
+    "reviewedDescription": "Alle unsere Anleitungen werden von mehreren Expert*innen für Sicherheit und Schutz geprüft, die eng mit Aktivist*innen und Organizer*innen an vorderster Front zusammenarbeiten.",
+    "privacyTitle": "Wir schützen deine Privatsphäre",
+    "privacyDescription": "Wir wissen, dass Seiten wie diese ins Visier staatlicher Überwachung geraten können. Deshalb haben wir uns große Mühe gegeben, <privacy>keine identifizierbaren Daten zu sammeln</privacy>. Außerdem haben wir viel Energie in die <security>Sicherheit</security> der Seite gesteckt."
   },
   "misconceptions": {
-    "nothingToHideTitle": "„Ich habe nichts zu verbergen“",
-    "nothingToHideNetworks": "Diesen Einwand hören wir oft, wenn wir Menschen zum Thema Privatsphäre im Aktivismus schulen. Die Sache ist die: Wenn die Polizei auf das Handy einer einzelnen Person zugreift, kann sie ganze aktivistische Netzwerke abbilden (deine Kontakte, deine Signal-Chats, deinen Standortverlauf und mehr). Es geht also nicht nur um deine persönliche Sicherheit. Frag dich: „Wenn meine Geräte und Daten in die Hände der Regierung fielen, wäre meine Sicherheit stark genug, um die Menschen in meinem Netzwerk zu schützen?“"
+    "nothingToHideTitle": "„Ich hab doch nichts zu verbergen“",
+    "nothingToHideNetworks": "Diese Sorge hören wir oft, wenn wir Leute zum Thema Privatsphäre im Aktivismus schulen. Die Sache ist die: Wenn die Cops an das Handy einer einzigen Person kommen, können sie ganze aktivistische Netzwerke erfassen (deine Kontakte, deine Signal-Chats, deinen Standortverlauf und mehr). Es geht also nicht nur um deine persönliche Sicherheit. Frag dich selbst: „Wenn meine Geräte und Daten in den Händen des Staates wären, wäre meine Sicherheit dann stark genug, um die Menschen in meinem Netzwerk zu schützen?“"
   },
   "featured": {
-    "sectionTitle": "Websites, die unsere Anleitungen geteilt haben"
+    "sectionTitle": "Seiten, die unsere Guides geteilt haben"
   },
   "homepage": {
     "situationLinksLabel": "Checklisten nach Situation",
     "browseAll": "Alle Checklisten ansehen",
-    "whoBuiltHeading": "Wer das gebaut hat",
-    "whoBuiltDescription": "Die Crew hinter dieser Seite ist seit Jahrzehnten in Community Organizing, Aktivismus und direkten Aktionen aktiv.",
-    "whoBuiltAnonymous": "Wir haben uns derzeit entschieden, anonym zu bleiben, um unsere eigene Privatsphäre angesichts der Risiken dieser Arbeit zu schützen.",
-    "aboutLink": "Über diese Website",
-    "latestNewsHeading": "Aktuelle Überwachungsnachrichten",
-    "viewAllNews": "Alle Nachrichten ansehen",
+    "whoBuiltHeading": "Wer steckt dahinter",
+    "whoBuiltDescription": "Die Leute hinter dieser Seite sind seit Jahrzehnten in Community Organizing, Aktivismus und direkten Aktionen aktiv.",
+    "whoBuiltAnonymous": "Wir bleiben vorerst anonym, um angesichts der Risiken dieser Arbeit unsere eigene Privatsphäre zu schützen.",
+    "aboutLink": "Über diese Seite",
+    "latestNewsHeading": "Aktuelle News zu Überwachung",
+    "viewAllNews": "Alle News ansehen",
     "toolsHeading": "Unsere Tools",
-    "toolsDescription": "Kostenlose Tools, die wir zu den Checklisten entwickelt haben, für Schritte, die sich allein schwer abschließen lassen.",
+    "toolsDescription": "Kostenlose Tools, die wir passend zu den Checklisten gebaut haben – für die Schritte, die man allein nur schwer schafft.",
     "viewAllTools": "Alle Tools ansehen",
-    "recentUpdatesHeading": "Aktuelle Website-Updates",
+    "recentUpdatesHeading": "Neueste Updates der Seite",
     "viewAllUpdates": "Alle Updates ansehen",
-    "noRecentChanges": "Keine aktuellen Änderungen verfügbar",
-    "newsletterDescription": "Wir betreiben unsere Newsletter-Software selbst, damit deine E-Mail-Adresse besser geschützt ist. Für zusätzlichen Schutz kannst du einen <link>E-Mail-Alias-Dienst</link> nutzen."
+    "noRecentChanges": "Keine aktuellen Änderungen vorhanden"
   },
   "translationFallback": {
-    "message": "Diese Seite ist in deiner Sprache noch nicht verfügbar. Du siehst die englische Version.",
-    "suggest": "Du kannst die integrierte Übersetzungsfunktion deines Browsers nutzen, um diese Seite zu übersetzen."
+    "message": "Diese Seite gibt es noch nicht in deiner Sprache. Du siehst gerade die englische Version.",
+    "suggest": "Du kannst die eingebaute Übersetzungsfunktion deines Browsers nutzen, um diese Seite zu übersetzen."
   },
   "pageNotices": {
     "translationUnreviewedTitle": "Automatisch übersetzt",
-    "translationUnreviewed": "Diese Seite wurde automatisch übersetzt. Bisher wurden nur {approvalPercent} % dieser Seite von Menschen geprüft. Der übrige Text kann Fehler enthalten. <link>Hilf uns, diese Übersetzung zu prüfen</link>.",
-    "nonUsThreatModel": "Außerhalb der USA? Einige Tools hier, darunter verschlüsselte Messenger-Apps, sind in bestimmten Ländern illegal. Informiere dich über die lokale Rechtslage, bevor du diese Hinweise umsetzt.",
-    "staleGuide": "Diese Anleitung ist mehr als <b>{years, plural, one {# Jahr} other {# Jahre}}</b> alt. Einige Empfehlungen sind möglicherweise veraltet.",
+    "translationUnreviewed": "Diese Seite wurde automatisch übersetzt. Bisher wurden erst {approvalPercent} % dieser Seite von Menschen geprüft. Der restliche Text kann Fehler enthalten. <link>Hilf uns, diese Übersetzung zu prüfen</link>.",
+    "nonUsThreatModel": "Nicht in den USA? Manche der Tools hier, darunter verschlüsselte Messenger-Apps, sind in bestimmten Ländern illegal. Informiere dich über die Gesetze vor Ort, bevor du diese Tipps umsetzt.",
+    "staleGuide": "Diese Anleitung ist älter als <b>{years, plural, one {# Jahr} other {# Jahre}}</b>. Manche Tipps darin sind vielleicht nicht mehr aktuell.",
     "dismiss": "Schließen"
   },
   "languageDetection": {
-    "message": "Diese Website ist auf {language} verfügbar.",
+    "message": "Diese Seite gibt es auch auf {language}.",
     "switchButton": "Zu {language} wechseln",
     "dismiss": "Schließen"
   },
   "languageSwitcher": {
     "ariaLabel": "Sprache wechseln"
+  },
+  "noScript": {
+    "toolNotice": "Für dieses Tool muss JavaScript aktiviert sein."
   },
   "themeSwitcher": {
     "placeholderAriaLabel": "Design umschalten",
@@ -114,39 +136,40 @@
   "meta": {
     "lastUpdatedOn": "Zuletzt aktualisiert am",
     "takesAbout": "Dauert etwa",
-    "viewLatestGuideAt": "Die aktuelle Anleitung findest du unter",
-    "downloadPdf": "PDF herunterladen"
+    "viewLatestGuideAt": "Den aktuellen Leitfaden findest du unter",
+    "downloadPdf": "PDF herunterladen",
+    "jumpToChecklist": "Zur Checkliste springen"
   },
   "printNotice": {
     "madeOn": "Diese Kopie wurde am {date} erstellt.",
-    "updatesOften": "Wir aktualisieren unsere Anleitungen häufig, da sich Bedrohungen ändern und bessere Schutzmöglichkeiten verfügbar werden. Die neueste Version findest du unter",
+    "updatesOften": "Wir aktualisieren unsere Anleitungen regelmäßig, weil sich Bedrohungen verändern und es immer wieder bessere Wege gibt, dich zu schützen. Die aktuelle Version findest du hier:",
     "linksHeading": "Links"
   },
   "footer": {
     "branding": {
       "title": "Activist Checklist",
-      "description": "Verständliche Schritte für digitale Sicherheit und Sicherheit bei Protesten."
+      "description": "Verständliche Schritte für digitale Sicherheit und sicheres Protestieren."
     },
     "stayUpdated": "Bleib auf dem Laufenden",
     "sections": {
       "navigation": "Navigation",
-      "topChecklists": "Top-Checklisten"
+      "topChecklists": "Beliebte Checklisten"
     },
-    "disclaimer": "Wichtiger Hinweis: Wir bieten Informationen und Ressourcen, keine Rechtsberatung. Wende dich für deine konkrete Situation an ein*e Anwält*in",
-    "licenseNotice": "Inhalte verfügbar unter <cc>Creative Commons BY-SA</cc>. Siehe unsere <sources>Quellen</sources>. Der Quellcode ist auf <github>GitHub</github> verfügbar.",
+    "disclaimer": "Wichtig: Wir bieten Infos und Ressourcen, keine Rechtsberatung. Für deine konkrete Situation wende dich an eine*n Anwält*in.",
+    "licenseNotice": "Inhalte verfügbar unter <cc>Creative Commons BY-SA</cc>. Hier findest du unsere <sources>Quellen</sources>. Der Quellcode ist auf <github>GitHub</github> verfügbar.",
     "social": {
       "blueskyAriaLabel": "Folge uns auf Bluesky",
-      "githubAriaLabel": "Unser GitHub-Repository ansehen",
+      "githubAriaLabel": "Zu unserem GitHub-Repository",
       "mastodonAriaLabel": "Folge uns auf Mastodon"
     },
     "onion": {
       "label": "Tor",
-      "ariaLabel": "Unseren Tor-Onion-Dienst besuchen"
+      "ariaLabel": "Besuche unseren Tor-Onion-Dienst"
     }
   },
   "newsletter": {
     "subscribe": "Abonnieren",
-    "successLong": "Du bist angemeldet! Möchtest du eine*r Freund*in per Signal von diesem Projekt erzählen?",
+    "successLong": "Du bist dabei! Willst du einer befreundeten Person auf Signal von diesem Projekt erzählen?",
     "successShort": "Danke fürs Abonnieren!",
     "placeholders": {
       "emailLong": "Gib deine E-Mail-Adresse ein",
@@ -154,59 +177,59 @@
     }
   },
   "inlineCta": {
-    "title": "Erhalte E-Mail-Updates, wenn wir neue Anleitungen veröffentlichen",
+    "title": "Bekomm eine E-Mail, wenn wir neue Anleitungen veröffentlichen",
     "buttonText": "Abonnieren",
     "emailAriaLabel": "E-Mail-Adresse",
     "dismissLabel": "Nicht mehr anzeigen"
   },
   "common": {
-    "loading": "Lädt ...",
-    "error": "Etwas ist schiefgelaufen",
+    "loading": "Wird geladen …",
+    "error": "Da ist etwas schiefgelaufen",
     "viewChecklist": "Checkliste ansehen",
     "menuPathSeparator": "dann"
   },
   "search": {
-    "placeholder": "Suchen ...",
-    "dialogTitle": "Website-Inhalte durchsuchen",
-    "dialogDescription": "Alle Seiten und Anleitungen dieser Website durchsuchen",
+    "placeholder": "Suchen …",
+    "dialogTitle": "Inhalte der Website durchsuchen",
+    "dialogDescription": "Alle Seiten und Anleitungen auf dieser Website durchsuchen",
     "close": "Suche schließen",
-    "mostReadHeading": "Meistgelesene Anleitungen",
+    "mostReadHeading": "Meistgelesene Guides",
     "resultsLabel": "Suchergebnisse",
     "resultCount": "{count, plural, =0 {Keine Ergebnisse} one {# Ergebnis} other {# Ergebnisse}}",
-    "searching": "Suche läuft ...",
+    "searching": "Suche läuft …",
     "noResults": "Keine Ergebnisse für „{query}“ gefunden",
-    "noResultsHint": "Versuche es mit weniger Wörtern oder einem anderen Begriff für dieselbe Sache.",
-    "contactPrompt": "Nicht gefunden? Sag uns, wonach du gesucht hast",
-    "unavailable": "Die Suche ist gerade nicht verfügbar. Versuche, die Seite neu zu laden.",
+    "noResultsHint": "Versuch es mit weniger Wörtern oder einem anderen Wort für dasselbe.",
+    "contactPrompt": "Nichts gefunden? Sag uns, wonach du gesucht hast",
+    "unavailable": "Die Suche ist gerade nicht verfügbar. Lade die Seite neu und versuch es nochmal.",
     "untitled": "Ohne Titel",
-    "keyNavigate": "zum Bewegen",
+    "keyNavigate": "zum Navigieren",
     "keyOpen": "zum Öffnen",
     "keyClose": "zum Schließen"
   },
   "notFound": {
     "title": "Hoppla! Diese Seite gibt es nicht",
     "backToHome": "Zurück zur Startseite",
-    "tryAnother": "Eine andere zufällige „Seite fehlt“-Meldung anzeigen",
+    "tryAnother": "Eine andere zufällige „Seite fehlt“-Nachricht anzeigen",
     "variations": {
       "goneUnderground": {
         "title": "Untergetaucht",
-        "message": "Diese Seite ist verschwunden! Vielleicht organisiert sie gerade etwas ..."
+        "message": "Diese Seite ist verschwunden! Vielleicht organisiert sie gerade etwas …"
       },
       "nothingToSee": {
-        "title": "Hier gibt es nichts zu sehen",
-        "message": "Diese Seite praktiziert gute OPSEC und bleibt unter dem Radar."
+        "title": "Hier gibt's nichts zu sehen",
+        "message": "Diese Seite achtet auf gute OPSEC und bleibt unter dem Radar."
       },
       "solidarity": {
         "title": "Solidarität für immer",
-        "message": "Die Seite, die du suchst, steht gerade am Streikposten."
+        "message": "Die Seite, die du suchst, steht gerade Streikposten."
       },
       "securityCulture": {
-        "title": "Gelebte Sicherheitskultur",
-        "message": "Diese Seite nutzt Ende-zu-Ende-Verschlüsselung ... vielleicht ein bisschen zu gut."
+        "title": "Gute Sicherheitskultur in Aktion",
+        "message": "Diese Seite nutzt Ende-zu-Ende-Verschlüsselung … vielleicht ein bisschen zu gut."
       },
       "whoseStreets": {
-        "title": "Wessen Straßen?",
-        "message": "Unsere Straßen! Aber diese bestimmte URL führt ins Nichts ..."
+        "title": "Wem gehört die Straße?",
+        "message": "Uns gehört die Straße! Aber diese URL führt leider nirgendwohin …"
       },
       "identity": {
         "title": "Identität geschützt",
@@ -214,41 +237,43 @@
       },
       "directAction": {
         "title": "Direkte Aktion",
-        "message": "Diese Seite ist unterwegs und stört den ganz normalen Betrieb."
+        "message": "Diese Seite ist gerade unterwegs und stört den gewohnten Ablauf."
       },
       "firedUp": {
-        "title": "Feuer und Flamme",
+        "title": "Voll entflammt",
         "message": "Diese Seite ist gerade damit beschäftigt, den Funken der Revolution zu entzünden."
       },
       "mutualAid": {
         "title": "Station für gegenseitige Hilfe",
-        "message": "Diese Seite ist umgezogen, um Ressourcen an die Gemeinschaft zu verteilen."
+        "message": "Diese Seite ist umgezogen, um Ressourcen an die Community zu verteilen."
       },
       "beWater": {
         "title": "Sei wie Wasser",
-        "message": "Wie Wasser fließt diese Seite dorthin, wo sie am meisten gebraucht wird."
+        "message": "Wie Wasser fließt diese Seite dorthin, wo sie am dringendsten gebraucht wird."
       }
     }
   },
   "riskLevel": {
     "everyoneLabel": "alle",
-    "mediumLabel": "mittleres Risiko",
-    "highLabel": "hohes Risiko",
-    "everyoneDefault": "Dieser Abschnitt ist für alle, die Aktivismus oder Advocacy-Arbeit betreiben.",
-    "mediumDefault": "Dieser Abschnitt ist für dich, wenn du eine Führungsrolle innehast oder Aktivismus betreibst, der mit höherer Wahrscheinlichkeit vom Staat oder von deinen Gegner*innen ins Visier genommen wird.",
-    "highDefault": "Dieser Abschnitt ist für dich, wenn du eine besonders exponierte Rolle hast oder dein Aktivismus mit hochriskanter Arbeit verbunden ist, die ernste Konsequenzen oder Vergeltung nach sich ziehen könnte.",
+    "mediumLabel": "Menschen mit mittlerem Risiko",
+    "highLabel": "Menschen mit hohem Risiko",
+    "everyoneDefault": "Dieser Abschnitt ist für alle, die aktivistisch tätig sind oder sich für eine Sache einsetzen.",
+    "mediumDefault": "Dieser Abschnitt ist für dich, wenn du eine führende Rolle hast oder dein Aktivismus eher ins Visier des Staates oder deiner Gegner*innen geraten kann.",
+    "highDefault": "Dieser Abschnitt ist für dich, wenn dein Aktivismus riskante Arbeit umfasst, die ernste Konsequenzen oder Vergeltung nach sich ziehen könnte, oder wenn du eine öffentlich sichtbare Rolle hast.",
     "forYouIf": "Dieser Abschnitt ist für dich, wenn:",
     "forYou": "Dieser Abschnitt ist für:",
-    "whoIsThisFor": "Für wen ist dieser Abschnitt?"
+    "whoIsThisFor": "Für wen ist dieser Abschnitt?",
+    "thisSection": "Dieser Abschnitt",
+    "keyFooter": "Jede Stufe baut auf den vorherigen auf – arbeite also auch die Abschnitte für die Stufen unter deiner durch."
   },
   "checklistItem": {
-    "informationalItem": "Informativer Punkt",
+    "informationalItem": "Info-Punkt",
     "copyLink": "Link zu diesem Punkt kopieren",
     "linkCopied": "Link kopiert!",
     "markAsDone": "Als erledigt markieren",
     "completed": "Erledigt",
     "expand": "Aufklappen",
-    "collapse": "Zuklappen",
+    "collapse": "Einklappen",
     "importantBadge": "Wichtig"
   },
   "sectionProgress": {
@@ -274,161 +299,212 @@
     "newPasscode": "Neuer Code",
     "numberOfDigits": "Anzahl der Ziffern",
     "digits": "Ziffern",
-    "sixDigitWarning": "Ein zufällig generierter 6-stelliger Code ist besser als einer, den du dir selbst ausgedacht hast, aber viel leichter zu knacken als einer mit 8 oder mehr Ziffern.",
-    "privacy": "Dieser Code wird auf deinem Gerät erzeugt und niemals an uns gesendet. Du kannst ihn in deinem <link>Passwortmanager</link> speichern (aber nicht in deiner Notiz-App oder in Screenshots). Wenn du ihn auf Papier notierst, vernichte den Zettel, sobald du ihn auswendig kannst.",
+    "sixDigitWarning": "Ein zufällig generierter 6-stelliger Code ist besser als einer, den du dir selbst ausgedacht hast – aber viel leichter zu knacken als einer mit 8 oder mehr Ziffern.",
+    "privacy": "Dieser Code wird auf deinem Gerät erstellt und nie an uns gesendet. Du kannst ihn in deinem <link>Passwortmanager</link> speichern (aber nicht in deiner Notizen-App oder als Screenshot). Wenn du ihn auf Papier aufschreibst, vernichte den Zettel, sobald du ihn auswendig kannst.",
+    "privacyInline": "This passcode is made on your device and is never sent to us.",
     "page": {
-      "metaTitle": "Handy-Code-Generator | Activist Checklist",
-      "metaDescription": "Erhalte einen zufälligen 8- bis 10-stelligen Code für dein Handy, der auf deinem Gerät erzeugt und nie an uns gesendet wird, plus Schritte, um ihn auf einem iPhone oder Android einzurichten.",
-      "title": "Handy-Code-Generator",
-      "intro": "Ein zufällig generierter Code mit 8 oder mehr Ziffern macht es der Polizei deutlich schwerer, in dein Handy einzudringen."
+      "metaTitle": "Code-Generator fürs Handy | Activist Checklist",
+      "metaDescription": "Hol dir einen zufälligen 8- bis 10-stelligen Code für dein Handy – erstellt auf deinem Gerät und nie an uns gesendet – plus eine Anleitung, wie du ihn auf einem iPhone oder Android-Gerät einrichtest.",
+      "title": "Code-Generator fürs Handy",
+      "intro": "Ein zufällig generierter Code mit 8 oder mehr Ziffern macht es den Cops viel schwerer, in dein Handy einzudringen."
     }
   },
+  "passphraseGenerator": {
+    "label": "Zufällig generierte Passphrase",
+    "newPassphrase": "Neue Passphrase",
+    "numberOfWords": "Anzahl der Wörter",
+    "words": "Wörter",
+    "options": "Optionen",
+    "moreOptions": "More options",
+    "privacyInline": "This passphrase is made on your device and is never sent to us.",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "strength": "Stärke",
+    "strengthLabel": "Stärke: etwa {bits} Bit Entropie",
+    "strengthBits": "Etwa <num>{bits} Bit</num> Entropie",
+    "strengthExplainer": "<link>Entropie</link> ist das Maß an Zufälligkeit in deiner Passphrase. Mehr Buchstaben helfen eigentlich nicht weiter (und können das Eintippen erschweren).",
+    "perLetter": "Zufälligkeit pro Buchstabe:",
+    "bitsPerLetter": "{bits, number} Bit pro Buchstabe",
+    "shortWarning": "Eine zufällig generierte Passphrase aus {count} Wörtern ist besser als eine, die du dir selbst ausgedacht hast, aber viel leichter zu knacken als eine längere Passphrase.",
+    "privacy": "Diese Passphrase wird auf deinem Gerät erstellt und nie an uns gesendet. Du kannst sie in deinem <link>Passwort-Manager</link> speichern (aber nicht in deiner Notizen-App oder als Screenshot). Nachdem du sie eingefügt hast, kopiere etwas anderes, um deine Zwischenablage zu leeren. Wenn du sie auf Papier aufschreibst, vernichte den Zettel, sobald du sie auswendig kannst. Wenn du befürchtest, dass jemand deinen Computer kompromittiert haben könnte, kannst du ein Buch immer wieder an einer zufälligen Stelle aufschlagen und zufällige Wörter auf der Seite auswählen, bis du 6–8 Wörter hast.",
+    "optionsPanel": {
+      "wordList": "Wortliste",
+      "listShort": "Kürzere Wörter",
+      "listShortDescription": "1.296 kurze Wörter, die leicht einzutippen sind ({bits, number} Bit Entropie pro Buchstabe).",
+      "listLong": "Längere Wörter",
+      "listLongDescription": "17.576 längere Wörter, sodass du dir weniger Wörter merken musst ({bits, number} Bit Entropie pro Buchstabe).",
+      "listLoadError": "Wir konnten die Liste mit den längeren Wörtern nicht herunterladen. Überprüfe deine Internetverbindung und versuch es noch einmal.",
+      "listCredit": "Beide Listen stammen von <link>Orchard Street Wordlists</link> (CC BY-SA 4.0).",
+      "separator": "Zwischen den Wörtern",
+      "separatorSpace": "Leerzeichen",
+      "separatorHyphen": "Bindestrich",
+      "separatorPeriod": "Punkt",
+      "separatorNone": "Nichts",
+      "extras": "Großbuchstaben, Zahlen und Sonderzeichen",
+      "capitalize": "Jedes Wort großschreiben",
+      "addNumber": "Zahl hinzufügen",
+      "addSymbol": "Sonderzeichen hinzufügen",
+      "reset": "Auf Standardwerte zurücksetzen"
+    },
+    "page": {
+      "metaTitle": "Passphrasen-Generator | Activist Checklist",
+      "metaDescription": "Hol dir eine zufällige Passphrase für deinen Laptop oder Passwort-Manager – direkt auf deinem Gerät erstellt und nie an uns gesendet.",
+      "title": "Passphrasen-Generator",
+      "intro": "Mit einer zufällig erzeugten Passphrase wird es für die Cops viel schwerer, in deinen Laptop oder Passwort-Manager einzudringen.",
+      "whenToUse": "<b>Wann du eine Passphrase brauchst:</b> Eigentlich brauchst du eine Passphrase nur hier: für dein Laptop-Passwort, für das Master-Passwort deines Passwort-Managers und (optional) für den Code deines Handys (wenn du maximale Sicherheit willst). Alles andere sollte dein Passwort-Manager für dich erzeugen."
+    }
+  },
+  "generatorSwitcher": {
+    "ariaLabel": "Generatoren",
+    "passcode": "Handy-Code",
+    "passphrase": "Passphrase"
+  },
   "canaryStatus": {
-    "current": "<b>Aktuell.</b> Unser Warrant Canary wurde zuletzt am {date} aktualisiert und ist bis {validThrough} gültig. (Danach wird diese Anzeige rot, wenn es keinen neueren Canary gibt.)",
-    "overdue": "<b>Überfällig.</b> Unser Warrant Canary wurde zuletzt am {date} aktualisiert und war bis {validThrough} gültig. Das ist ein Zeichen, wie unten beschrieben Fragen zu stellen.",
-    "unknown": "Wir konnten das Datum unseres Warrant Canary nicht prüfen. Du findest ihn am Anfang der Datei <link>canary.txt</link>."
+    "current": "<b>Aktuell.</b> Unser Warrant Canary wurde zuletzt am {date} aktualisiert und ist bis zum {validThrough} gültig. (Wenn es nach diesem Datum keinen neueren Canary gibt, wird diese Anzeige rot.)",
+    "overdue": "<b>Überfällig.</b> Unser Warrant Canary wurde zuletzt am {date} aktualisiert und war bis zum {validThrough} gültig. Das ist ein Zeichen, Fragen zu stellen – wie unten beschrieben.",
+    "unknown": "Wir konnten das Datum unseres Warrant Canary nicht überprüfen. Du findest es ganz oben in <link>canary.txt</link>."
   },
   "contact": {
     "title": "Kontakt",
-    "intro": "Dein Feedback hilft, diese Ressource für alle nützlicher und sicherer zu machen. Wir freuen uns über Vorschläge für:",
-    "suggestion1": "Korrekturen von Ungenauigkeiten oder veralteten Informationen",
-    "suggestion2": "Klarere und leichter verständliche Anleitungen",
-    "suggestion3": "Verbesserte Sicherheitsempfehlungen",
-    "suggestion4": "Neue Themen, die wir behandeln sollten",
+    "intro": "Dein Feedback hilft uns, diese Ressource für alle nützlicher und sicherer zu machen. Wir freuen uns über Vorschläge zu:",
+    "suggestion1": "Korrekturen von Fehlern oder veralteten Infos",
+    "suggestion2": "Wie wir unsere Anleitungen klarer und verständlicher machen können",
+    "suggestion3": "Verbesserungen unserer Sicherheitsempfehlungen",
+    "suggestion4": "Neuen Themen, die wir aufgreifen sollten",
     "sendMessage": "Schick uns eine Nachricht",
     "recommended": "(empfohlen)",
     "successMessage": "Nachricht erfolgreich gesendet! Wir melden uns bald bei dir.",
-    "otherWays": "Weitere Wege, uns zu erreichen",
+    "otherWays": "Andere Wege, uns zu erreichen",
     "githubTitle": "Öffentliches Feedback (GitHub)",
-    "githubDescription": "Wenn es für dich in Ordnung ist, öffentlich zu schreiben, kannst du Feedback, Fragen und Funktionswünsche über unser GitHub-Repository einreichen.",
-    "githubLink": "GitHub-Repository besuchen →",
+    "githubDescription": "Wenn es für dich okay ist, dass alles öffentlich sichtbar ist, kannst du Feedback, Fragen und Feature-Wünsche über unser GitHub-Repository einreichen.",
+    "githubLink": "Zum GitHub-Repository →",
     "emailTitle": "Verschlüsselte E-Mail",
-    "emailDescription": "Nutzt du Proton Mail? Dann werden deine Nachrichten automatisch verschlüsselt. Bei anderen Anbietern kannst du unseren PGP-Schlüssel verwenden. Oder du schreibst einfach unverschlüsselt an diese Adresse.",
+    "emailDescription": "Du nutzt Proton Mail? Dann werden deine Nachrichten automatisch verschlüsselt. Bei anderen Anbietern kannst du unseren PGP-Schlüssel verwenden. Oder du schreibst einfach unverschlüsselt an diese Adresse.",
     "pgpLink": "PGP-Schlüssel ansehen →"
   },
   "contactForm": {
     "messageLabel": "Deine Nachricht",
-    "messagePlaceholder": "Gib deine Nachricht ein ...",
-    "charactersRemaining": "Noch {count} Zeichen",
+    "messagePlaceholder": "Schreib deine Nachricht …",
+    "charactersRemaining": "Noch {count} Zeichen übrig",
     "responseQuestion": "Möchtest du eine Antwort?",
     "emailLabel": "E-Mail-Adresse",
     "emailPlaceholder": "Gib deine E-Mail-Adresse ein",
-    "emailNote": "Hinweis zu E-Mail-Antworten: Wenn du nicht Proton Mail nutzt, kann dein E-Mail-Anbieter alle Antworten lesen, die wir dir schicken.",
+    "emailNote": "Hinweis zu Antworten per E-Mail: Wenn du nicht Proton Mail nutzt, kann dein E-Mail-Anbieter alle Antworten lesen, die wir dir schicken.",
     "signalUsernameLabel": "Signal-Benutzername",
     "signalUsernamePlaceholder": "benutzername.12",
     "signalUsernameExample": "@snowden.04",
-    "signalUsernameHelp": "Dein Benutzername ist nicht dasselbe wie dein Anzeigename. Du findest ihn unter Signal > Profilsymbol (oben rechts) > Einstellungen. Er steht ganz oben, direkt unter deiner Telefonnummer.",
+    "signalUsernameHelp": "Dein Benutzername ist nicht dasselbe wie dein Anzeigename. Du findest deinen Benutzernamen unter Signal > Profilbild (oben rechts) > Einstellungen. Er steht ganz oben, direkt unter deiner Telefonnummer.",
     "signalPhoneLabel": "Signal-Telefonnummer",
     "signalPhonePlaceholder": "Gib deine Signal-Telefonnummer ein",
-    "sending": "Wird gesendet ...",
+    "sending": "Wird gesendet …",
     "sendMessage": "Nachricht senden",
     "privacyLabel": "Datenschutz:",
-    "privacyText": "Deine Nachricht wird sicher verschlüsselt an unser Proton-Mail-Konto gesendet. Wir erheben keine persönlichen Informationen über dich.",
-    "errorMessage": "Nachricht konnte nicht gesendet werden. Bitte versuche es später erneut.",
+    "privacyText": "Deine Nachricht wird sicher verschlüsselt und an unser Proton Mail-Konto geschickt. Wir sammeln keine persönlichen Daten über dich.",
+    "errorMessage": "Nachricht konnte nicht gesendet werden. Bitte versuch es später noch einmal.",
     "responseNone": "Keine Antwort nötig (deine Nachricht bleibt anonym)",
-    "responseSignalUsername": "Antwort per Signal (Benutzername)",
-    "responseSignalPhone": "Antwort per Signal (Telefonnummer)",
+    "responseSignalUsername": "Antwort über Signal (Benutzername)",
+    "responseSignalPhone": "Antwort über Signal (Telefonnummer)",
     "responseEmail": "Antwort per E-Mail",
     "mostSecure": "Am sichersten"
   },
   "feedbackCta": {
     "heading": "Hast du Fragen?",
-    "barText": "Sag uns Bescheid, damit wir diese Anleitungen noch nützlicher machen können.",
+    "barText": "Sag uns Bescheid, damit wir diese Anleitungen noch hilfreicher machen können.",
     "buttonText": "Nachricht senden",
     "dialogTitle": "Schick uns eine Nachricht",
-    "successMessage": "Danke für dein Feedback! Wir werden es prüfen und nutzen, um die Anleitungen zu verbessern. Wenn dir die Website nützt, hilf uns bitte, sie bekannter zu machen!"
+    "successMessage": "Danke für dein Feedback! Wir schauen es uns an und nutzen es, um die Anleitungen zu verbessern. Wenn dir die Seite hilft, erzähl gern anderen davon!"
   },
   "relatedGuides": {
-    "headingBlock": "Lerne weiter mit diesen verwandten Anleitungen",
+    "headingBlock": "Lerne weiter mit diesen passenden Anleitungen",
     "headingFooter": "Wenn dir das geholfen hat, schau dir auch diese Anleitungen an",
     "readMore": "Weiterlesen",
-    "viewPrintable": "Druckversion ansehen"
+    "viewPrintable": "Druckversion anzeigen"
   },
   "checklists": {
     "title": "Checklisten",
-    "intro": "Alle Checklisten und Erklärtexte, nach Situation gruppiert. Neu hier? Beginne mit den <link>Sicherheits-Grundlagen</link>.",
+    "intro": "Alle Checklisten und Erklärtexte, sortiert nach Situation. Neu hier? Fang mit <link>Security Essentials</link> an.",
     "documentTitle": "Checklisten | Activist Checklist"
   },
   "checklistSections": {
     "basics": {
       "title": "Die Grundlagen",
-      "heading": "Das sollten alle tun",
-      "scope": "Grundschutz für dein Handy, deine Konten und deine Gruppenchats."
+      "heading": "Das sollten alle machen",
+      "scope": "Grundschutz für dein Handy, deine Accounts und eure Gruppenchats."
     },
     "goingOut": {
       "title": "Proteste, Aktionen & Reisen",
       "heading": "Proteste, Aktionen & Reisen",
-      "scope": "Wenn du irgendwo teilnimmst oder organisierst, wo Polizei oder Grenzbeamte dein Handy beschlagnahmen könnten."
+      "scope": "Wenn du irgendwo auftauchst oder dich organisierst, wo die Cops oder der Grenzschutz dir dein Handy abnehmen könnten."
     },
     "targeted": {
-      "title": "Wenn du ins Visier genommen wirst",
-      "heading": "Schütze dich davor, ins Visier genommen zu werden",
-      "scope": "Doxxing, Belästigung, Ermittlungen oder Beamte vor deiner Tür."
+      "title": "Im Visier",
+      "heading": "Schütz dich, wenn du ins Visier gerätst",
+      "scope": "Doxxing, Belästigung, Ermittlungen oder Agent*innen vor deiner Tür."
     },
     "allChecklists": "{count, plural, one {Die # Checkliste} other {Alle # Checklisten}}",
     "readMinutes": "{minutes} Min. Lesezeit",
     "explainer": "Erklärtext",
     "howTo": "Schritt-für-Schritt-Anleitung",
-    "readGuide": "Anleitung lesen",
+    "readGuide": "Zur Anleitung",
     "understandWhy": "Verstehen, warum"
   },
   "news": {
-    "title": "Überwachungsnachrichten",
-    "description": "Aktuelle Nachrichten über staatliche Überwachung und Bedrohungen für soziale Bewegungen.",
-    "tipInvitation": "Hast du Nachrichten, die deiner Meinung nach aufgenommen werden sollten?",
+    "title": "News zu Überwachung",
+    "description": "Aktuelle News zu staatlicher Überwachung und Bedrohungen für soziale Bewegungen.",
+    "tipInvitation": "Hast du News, die hier rein sollten?",
     "tipLink": "Schick uns einen Hinweis",
-    "tipSuffix": "und hilf mit, unsere Community informiert zu halten.",
-    "noItems": "Keine Nachrichten gefunden.",
+    "tipSuffix": "und hilf mit, unsere Community auf dem Laufenden zu halten.",
+    "noItems": "Keine Neuigkeiten gefunden.",
     "paywallBypassNotice": "Dieser Link umgeht die Paywall.",
     "seeOriginal": "Original ansehen"
   },
   "changelog": {
-    "title": "Aktuelle Website-Updates",
-    "description": "Eine Übersicht der Änderungen an Checklisten, Seiten und Ressourcen der Website.",
+    "title": "Neueste Updates der Seite",
+    "description": "Ein Verlauf der Änderungen an Checklisten, Seiten und Ressourcen auf dieser Website.",
     "last30Days": "Letzte 30 Tage",
     "previousChanges": "Frühere Änderungen",
-    "noEntries": "Keine Changelog-Einträge gefunden.",
-    "majorUpdate": "Größeres Update"
+    "noEntries": "Keine Einträge im Änderungsprotokoll gefunden.",
+    "majorUpdate": "Großes Update"
   },
   "updates": {
-    "metaTitle": "Erhält dein Gerät noch Sicherheitsupdates? | Activist Checklist",
-    "metaDescription": "Prüfe, ob dein Handy, Tablet, deine Uhr oder dein Laptop noch Sicherheitsupdates erhält. Veraltete Geräte sammeln öffentlich bekannte Schwachstellen an und sind leichter zu hacken, wenn sie beschlagnahmt oder gezielt angegriffen werden.",
-    "title": "Erhält dein Gerät noch Sicherheitsupdates?",
-    "intro": "Wenn dein Gerät nicht das neueste Betriebssystem nutzt, können Hacker und Strafverfolgungsbehörden in es eindringen und auf alle deine Daten zugreifen.",
+    "metaTitle": "Bekommt dein Gerät noch Sicherheitsupdates? | Activist Checklist",
+    "metaDescription": "Prüfe, ob dein Handy, Tablet, deine Smartwatch oder dein Laptop noch Sicherheitsupdates bekommt. Veraltete Geräte sammeln öffentlich bekannte Schwachstellen an und sind leichter zu hacken, wenn sie beschlagnahmt oder gezielt angegriffen werden.",
+    "title": "Bekommt dein Gerät noch Sicherheitsupdates?",
+    "intro": "Wenn auf deinem Gerät nicht das neueste Betriebssystem läuft, können Hacker*innen und die Cops darin eindringen und auf all deine Daten zugreifen.",
     "searchLabel": "Gib dein Gerätemodell ein",
     "searchHelpAriaLabel": "Hilfe beim Finden deines Gerätemodells",
-    "searchHelp": "Brauchst du Hilfe beim Finden? Wähle oben dein Betriebssystem für eine Anleitung.",
+    "searchHelp": "Du weißt nicht, wo du das findest? Wähle oben dein Betriebssystem aus, dann zeigen wir dir, wie es geht.",
     "searchPlaceholder": "z. B. iPhone 12 Pro, Pixel 7, Windows 10",
     "searchAriaLabel": "Nach deinem Gerät oder Betriebssystem suchen",
     "clearAriaLabel": "Suche löschen",
     "editSelectionAriaLabel": "Gerät ändern, zurück zur Suche",
     "noMatches": "Keine Treffer in unserer Liste.",
-    "noMatchesHelp": "Versuche es mit dem Herstellernamen (z. B. „Galaxy A14“ statt nur „A14“).",
-    "noMatchesSupported": "Wir erfassen derzeit Apple, Google, Samsung, Motorola, OnePlus und Nokia sowie iOS, iPadOS, macOS, Android und Windows.",
-    "noMatchesWindowsLaptop": "Hersteller von Windows-Laptops geben nicht bekannt, wann sie keine Sicherheitsupdates mehr anbieten. Das <b>Modell</b> des Laptops zu prüfen, sagt dir daher nichts. Prüfe stattdessen deine Windows-<b>Version</b>. Sie entscheidet darüber, ob du noch Updates erhältst.",
-    "noMatchesWindowsPathLabel": "So prüfst du deine Windows-Version:",
-    "loading": "Geräteliste wird geladen ...",
-    "loadError": "Wir konnten die Geräteliste nicht laden. <retryLink>Versuche es erneut</retryLink> oder sieh direkt auf <link>endoflife.date</link> nach.",
+    "noMatchesHelp": "Versuch es mit dem Namen des Herstellers (z. B. „Galaxy A14“ statt nur „A14“).",
+    "noMatchesSupported": "Wir erfassen derzeit Apple, Google, Samsung, Motorola, OnePlus, Nokia sowie iOS, iPadOS, macOS, Android und Windows.",
+    "noMatchesWindowsLaptop": "Hersteller von Windows-Laptops geben nicht bekannt, wann sie keine Sicherheitsupdates mehr anbieten. Das <b>Modell</b> deines Laptops zu prüfen, hilft dir also nicht weiter. Prüf stattdessen deine Windows-<b>Version</b>. Davon hängt ab, ob du noch Updates bekommst.",
+    "noMatchesWindowsPathLabel": "So findest du deine Windows-Version heraus:",
+    "loading": "Geräteliste wird geladen …",
+    "loadError": "Wir konnten die Geräteliste nicht laden. <retryLink>Versuch es noch mal</retryLink> oder schau direkt auf <link>endoflife.date</link> nach.",
     "snapshotStaleBanner": "Unsere Geräteliste ist möglicherweise veraltet. Zuletzt aktualisiert: {date}. <link>Direkt auf endoflife.date nachsehen</link>",
     "releasedYearHint": "erschienen {year}",
     "categoryPill": {
       "phone": "Handy",
       "tablet": "Tablet",
-      "watch": "Uhr",
+      "watch": "Smartwatch",
       "laptop": "Laptop",
       "desktop": "Desktop",
       "os": "Betriebssystem"
     },
     "platform": {
-      "prompt": "Oder wähle, wo du anfangen möchtest:",
-      "helpPrompt": "Brauchst du Hilfe beim Finden deines Gerätemodells?",
+      "prompt": "Oder wähl aus, wo du anfangen willst:",
+      "helpPrompt": "Brauchst du Hilfe dabei, dein Gerätemodell herauszufinden?",
       "apple": "Apple",
       "android": "Android",
       "windows": "Windows",
       "other": "Andere"
     },
     "subCategory": {
-      "prompt": "Welche Art von {platform}-Gerät?",
+      "prompt": "Welches {platform}-Gerät hast du?",
       "back": "Zurück",
       "iphone": "iPhone",
       "ipad": "iPad",
@@ -445,73 +521,73 @@
       "windows": "Windows"
     },
     "breadcrumb": {
-      "ariaLabel": "Gewählte Kategorie, klicken zum Ändern",
+      "ariaLabel": "Ausgewählte Kategorie, zum Ändern klicken",
       "clear": "Kategorie entfernen"
     },
     "findYourModel": {
-      "label": "So findest du dein Gerätemodell:",
-      "labelWindows": "So prüfst du deine Windows-Version:",
-      "iphone": "<settings>Einstellungen-App</settings> auf dem Home-Bildschirm → Allgemein → Info → Modellname",
-      "ipad": "<settings>Einstellungen-App</settings> auf dem Home-Bildschirm → Allgemein → Info → Modellname",
-      "iphoneIpad": "<settings>Einstellungen-App</settings> auf dem Home-Bildschirm → Allgemein → Info → Modellname",
+      "label": "So findest du dein Gerätemodell heraus:",
+      "labelWindows": "So findest du deine Windows-Version heraus:",
+      "iphone": "<settings>Einstellungen-App</settings> auf deinem Home-Bildschirm → Allgemein → Info → Modellname",
+      "ipad": "<settings>Einstellungen-App</settings> auf deinem Home-Bildschirm → Allgemein → Info → Modellname",
+      "iphoneIpad": "<settings>Einstellungen-App</settings> auf deinem Home-Bildschirm → Allgemein → Info → Modellname",
       "appleWatch": "Watch-App auf dem iPhone → Meine Watch → Allgemein → Info → Modell",
       "mac": "<apple>Apple-Menü</apple> in der oberen Menüleiste → Über diesen Mac → Übersicht",
-      "samsung": "<settings>Einstellungen-App</settings> auf deinem Handy → Über das Telefon → Modellnummer",
+      "samsung": "<settings>Einstellungen-App</settings> auf deinem Handy → Telefoninfo → Modellnummer",
       "pixel": "<settings>Einstellungen-App</settings> auf deinem Handy → Über das Telefon → Modell",
-      "motorola": "<settings>Einstellungen-App</settings> auf deinem Handy → Über das Telefon → Modellnummer",
+      "motorola": "<settings>Einstellungen-App</settings> auf deinem Handy → Telefoninfo → Modellnummer",
       "oneplus": "<settings>Einstellungen-App</settings> auf deinem Handy → Über das Gerät → Modellnummer",
       "nokia": "<settings>Einstellungen-App</settings> auf deinem Handy → Über das Telefon → Modell",
-      "android": "<settings>Einstellungen-App</settings> auf deinem Handy → Über das Telefon → Modellnummer",
+      "android": "<settings>Einstellungen-App</settings> auf deinem Handy → Telefoninfo → Modellnummer",
       "androidOs": "<settings>Einstellungen-App</settings> auf deinem Handy → Über das Telefon → Android-Version",
-      "windows": "Drücke die Windows-Taste + R → gib <code>winver</code> ein → Enter",
-      "windowsCaveat": "Hersteller von Windows-Laptops geben nicht bekannt, wann sie keine Sicherheitsupdates mehr anbieten. Das <b>Modell</b> des Laptops zu prüfen, sagt dir daher nichts. Prüfe stattdessen deine Windows-<b>Version</b>. Sie entscheidet darüber, ob du noch Updates erhältst."
+      "windows": "Drück die Windows-Taste + R → gib <code>winver</code> ein → Eingabetaste",
+      "windowsCaveat": "Hersteller von Windows-Laptops geben nicht bekannt, wann sie keine Sicherheitsupdates mehr anbieten. Das <b>Modell</b> deines Laptops zu prüfen, hilft dir also nicht weiter. Prüf stattdessen deine Windows-<b>Version</b>. Davon hängt ab, ob du noch Updates bekommst."
     },
     "otherInfo": {
       "title": "Andere Geräte",
-      "body": "Wir erfassen derzeit Geräte von Apple, Google, Samsung, Motorola, OnePlus und Nokia sowie iOS, iPadOS, macOS, Android und Windows. Für alles andere <link>suche online</link> nach „erhält [GERÄTEMODELL] noch Sicherheitsupdates“."
+      "body": "Wir decken aktuell Geräte von Apple, Google, Samsung, Motorola, OnePlus und Nokia ab, außerdem iOS, iPadOS, macOS, Android und Windows. Für alles andere <link>such online</link> nach „bekommt [GERÄTEMODELL] noch Sicherheitsupdates“."
     },
     "result": {
       "checkAnother": "Anderes Gerät prüfen",
       "source": "Quelle: <link>endoflife.date</link>",
       "settingsPath": {
-        "ios": "<settings>Einstellungen-App</settings> auf dem Home-Bildschirm → Allgemein → Softwareupdate → Jetzt aktualisieren",
-        "ipados": "<settings>Einstellungen-App</settings> auf dem Home-Bildschirm → Allgemein → Softwareupdate → Jetzt aktualisieren",
-        "macos": "<apple>Apple-Menü</apple> in der oberen Menüleiste → Systemeinstellungen → Allgemein → Softwareupdate → Jetzt aktualisieren",
-        "android": "<settings>Einstellungen-App</settings> auf deinem Handy → System → Systemupdate → Nach Updates suchen",
+        "ios": "<settings>Einstellungen-App</settings> auf deinem Home-Bildschirm → Allgemein → Softwareupdate → Jetzt aktualisieren",
+        "ipados": "<settings>Einstellungen-App</settings> auf deinem Home-Bildschirm → Allgemein → Softwareupdate → Jetzt aktualisieren",
+        "macos": "<apple>Apple-Menü</apple> in der Menüleiste oben → Systemeinstellungen → Allgemein → Softwareupdate → Jetzt aktualisieren",
+        "android": "<settings>Einstellungen-App</settings> auf deinem Handy → System → Softwareupdates → Nach Updates suchen",
         "windows": "<windows>Startmenü</windows> → <settings>Einstellungen</settings> → Windows Update → Nach Updates suchen",
         "watchos": "Watch-App auf deinem iPhone → Meine Watch → Allgemein → Softwareupdate → Installieren",
-        "oneplus": "<settings>Einstellungen-App</settings> auf deinem Handy → System → Systemupdates → Nach Updates suchen"
+        "oneplus": "<settings>Einstellungen-App</settings> auf deinem Handy → System → Systemaktualisierungen → Nach Updates suchen"
       },
       "osVersionPath": {
-        "ios": "<settings>Einstellungen-App</settings> auf dem Home-Bildschirm → Allgemein → Info → Softwareversion",
-        "ipados": "<settings>Einstellungen-App</settings> auf dem Home-Bildschirm → Allgemein → Info → Softwareversion",
-        "macos": "<apple>Apple-Menü</apple> in der oberen Menüleiste → Über diesen Mac",
+        "ios": "<settings>Einstellungen-App</settings> auf deinem Home-Bildschirm → Allgemein → Info → Softwareversion",
+        "ipados": "<settings>Einstellungen-App</settings> auf deinem Home-Bildschirm → Allgemein → Info → Softwareversion",
+        "macos": "<apple>Apple-Menü</apple> in der Menüleiste oben → Über diesen Mac",
         "android": "<settings>Einstellungen-App</settings> auf deinem Handy → Über das Telefon → Android-Version",
-        "windows": "Drücke die Windows-Taste + R → gib <code>winver</code> ein → Enter",
+        "windows": "Drück die Windows-Taste + R → gib <code>winver</code> ein → Eingabetaste",
         "watchos": "Watch-App auf deinem iPhone → Meine Watch → Allgemein → Info → Version"
       },
-      "deviceSupportedTitle": "{label} erhält weiterhin Sicherheitsupdates.",
-      "deviceSupportedSubtitleUntil": "Updates werden voraussichtlich bis <b>{date}</b> bereitgestellt.",
-      "deviceSupportedSubtitleRecent": "Das Ende der Unterstützung wurde noch nicht bekannt gegeben.",
-      "deviceUnsupportedTitle": "{label} erhält keine Sicherheitsupdates mehr.",
-      "deviceUnsupportedTitleAgoMonths": "{label} erhält seit <nowrap><mark>{months, plural, one {1 Monat} other {# Monaten}}</mark> keine Sicherheitsupdates mehr</nowrap>.",
-      "deviceUnsupportedTitleAgoYears": "{label} erhält seit <nowrap><mark>{years, plural, one {1 Jahr} other {# Jahren}}</mark> keine Sicherheitsupdates mehr</nowrap>.",
-      "deviceUnsupportedSubtitleEnded": "Der Sicherheitssupport endete am <b>{date}</b>.",
+      "deviceSupportedTitle": "{label} bekommt weiterhin Sicherheitsupdates.",
+      "deviceSupportedSubtitleUntil": "Updates voraussichtlich bis <b>{date}</b>.",
+      "deviceSupportedSubtitleRecent": "Ende des Supports noch nicht angekündigt.",
+      "deviceUnsupportedTitle": "{label} bekommt keine Sicherheitsupdates mehr.",
+      "deviceUnsupportedTitleAgoMonths": "{label} bekommt <nowrap><mark>seit {months, plural, one {1 Monat} other {# Monaten}}</mark></nowrap> keine Sicherheitsupdates mehr.",
+      "deviceUnsupportedTitleAgoYears": "{label} bekommt <nowrap><mark>seit {years, plural, one {1 Jahr} other {# Jahren}}</mark></nowrap> keine Sicherheitsupdates mehr.",
+      "deviceUnsupportedSubtitleEnded": "Sicherheitssupport beendet: <b>{date}</b>.",
       "deviceUnsupportedSubtitleUnmaintained": "{manufacturer} stellt keine Sicherheitsupdates mehr bereit.",
-      "deviceUnsupportedSubtitleAge": "Erschienen {age}. Es gibt kein veröffentlichtes Support-Ende, und {manufacturer} scheint keine Updates mehr bereitzustellen.",
+      "deviceUnsupportedSubtitleAge": "Erschienen {age}. Es gibt kein veröffentlichtes Support-Ende, und {manufacturer} scheint keine Updates mehr herauszugeben.",
       "manufacturerFallback": "Der Hersteller",
       "manufacturerFallbackLower": "der Hersteller",
-      "ageYearsAgo": "{years, plural, =0 {in diesem Jahr} =1 {vor 1 Jahr} other {vor # Jahren}}",
-      "deviceUncertainTitle": "Wir können nicht bestätigen, ob {label} weiterhin Updates erhält.",
-      "deviceUncertainSubtitle": "Erschienen {age}. {manufacturer} hat kein Support-Ende veröffentlicht, und Geräte dieses Alters erhalten möglicherweise noch Updates – oder auch nicht.",
-      "deviceUncertainCheck": "Sieh auf der Support-Seite des Herstellers nach: <link></link>.",
+      "ageYearsAgo": "{years, plural, =0 {dieses Jahr} =1 {vor 1 Jahr} other {vor # Jahren}}",
+      "deviceUncertainTitle": "Wir können nicht bestätigen, ob {label} weiterhin Updates bekommt.",
+      "deviceUncertainSubtitle": "Erschienen {age}. {manufacturer} hat kein Support-Ende veröffentlicht, und Geräte in diesem Alter bekommen vielleicht noch Updates – oder auch nicht.",
+      "deviceUncertainCheck": "Schau auf der Support-Seite des Herstellers nach: <link></link>.",
       "manufacturerSupport": {
         "apple": {
           "label": "Apple Support",
           "url": "https://support.apple.com/"
         },
         "google": {
-          "label": "Google Pixel Support",
+          "label": "Google-Pixel-Support",
           "url": "https://support.google.com/pixelphone/answer/4457705"
         },
         "samsung": {
@@ -519,42 +595,42 @@
           "url": "https://security.samsungmobile.com/workScope.smsb"
         },
         "motorola": {
-          "label": "Motorola Software-Updates",
+          "label": "Motorola-Softwareupdates",
           "url": "https://en-us.support.motorola.com/app/software-security-update"
         },
         "oneplus": {
-          "label": "OnePlus Community",
+          "label": "OnePlus-Community",
           "url": "https://www.oneplus.com/support"
         },
         "nokia": {
-          "label": "Nokia Sicherheitsupdates",
+          "label": "Nokia-Sicherheitsupdates",
           "url": "https://www.nokia.com/phones/en_int/security-updates"
         }
       },
-      "osConfirmedShort": "{label} erhält weiterhin Sicherheitsupdates.",
-      "osConfirmedShortYears": "{label} erhält noch <nowrap>für <mark>{years, plural, one {1 weiteres Jahr} other {# weitere Jahre}}</mark> Sicherheitsupdates</nowrap>.",
-      "osConfirmedShortMonths": "{label} erhält noch <nowrap>für <mark>{months, plural, one {1 weiteren Monat} other {# weitere Monate}}</mark> Sicherheitsupdates</nowrap>.",
-      "osConfirmedSubtitleUntil": "Updates werden voraussichtlich bis <b>{date}</b> bereitgestellt.",
+      "osConfirmedShort": "{label} bekommt weiterhin Sicherheitsupdates.",
+      "osConfirmedShortYears": "{label} bekommt noch Sicherheitsupdates <nowrap>für <mark>{years, plural, one {1 weiteres Jahr} other {# weitere Jahre}}</mark></nowrap>.",
+      "osConfirmedShortMonths": "{label} bekommt noch Sicherheitsupdates <nowrap>für <mark>{months, plural, one {1 weiteren Monat} other {# weitere Monate}}</mark></nowrap>.",
+      "osConfirmedSubtitleUntil": "Updates voraussichtlich bis <b>{date}</b>.",
       "osEolSoon": {
-        "titleMonths": "{label} verliert <nowrap><mark>in etwa {months, plural, =1 {1 Monat} other {# Monaten}}</mark> den Sicherheitssupport</nowrap>.",
-        "titleSoon": "{label} verliert <nowrap><mark>bald</mark> den Sicherheitssupport</nowrap>.",
-        "subtitleDate": "Die Updates enden voraussichtlich am <b>{date}</b>."
+        "titleMonths": "Bei {label} enden die Sicherheitsupdates <nowrap><mark>in etwa {months, plural, =1 {1 Monat} other {# Monaten}}</mark></nowrap>.",
+        "titleSoon": "Bei {label} enden die Sicherheitsupdates <nowrap><mark>bald</mark></nowrap>.",
+        "subtitleDate": "Voraussichtliches Ende der Updates: <b>{date}</b>."
       },
-      "osEoasNote": "Der Hersteller hat diese Version auf reine Sicherheitsupdates umgestellt. Plane ein Upgrade, sobald es passt.",
-      "osUnsupportedTitle": "{label} erhält keine Sicherheitsupdates mehr.",
-      "osUnsupportedSubtitleEnded": "Der Support endete am <b>{date}</b>.",
+      "osEoasNote": "Der Hersteller liefert für diese Version nur noch Sicherheitsupdates. Plane ein Upgrade, wenn es für dich passt.",
+      "osUnsupportedTitle": "{label} bekommt keine Sicherheitsupdates mehr.",
+      "osUnsupportedSubtitleEnded": "Support endete am <b>{date}</b>.",
       "osUpgradeAdvice": {
         "ios": "Aktualisiere auf das neueste iOS.",
         "ipados": "Aktualisiere auf das neueste iPadOS.",
-        "macos": "Aktualisiere auf ein neueres macOS.",
-        "android": "Aktualisiere auf ein neueres Android.",
-        "windows": "Wechsle auf Windows 11."
+        "macos": "Aktualisiere auf eine neuere macOS-Version.",
+        "android": "Aktualisiere auf eine neuere Android-Version.",
+        "windows": "Steig auf Windows 11 um."
       },
-      "osCheckDeviceHint": "Oder gib oben dein Gerätemodell ein, um zu sehen, ob es noch Sicherheitsupdates erhalten kann.",
-      "latestOsReminderTitle": "Achte darauf, auf dem neuesten Stand zu sein",
-      "latestOsReminderWithVersion": "Stelle sicher, dass du {os} {version} nutzt.",
-      "latestOsReminderFamilyLatest": "Stelle sicher, dass du das neueste {os} nutzt (derzeit {version}).",
-      "latestOsReminderGeneric": "Stelle sicher, dass dein Gerät vollständig aktualisiert ist.",
+      "osCheckDeviceHint": "Oder gib oben dein Gerätemodell ein, um zu sehen, ob es noch Sicherheitsupdates bekommt.",
+      "latestOsReminderTitle": "Bleib auf dem neuesten Stand",
+      "latestOsReminderWithVersion": "Stell sicher, dass du {os} {version} verwendest.",
+      "latestOsReminderFamilyLatest": "Stell sicher, dass du das neueste {os} verwendest (aktuell {version}).",
+      "latestOsReminderGeneric": "Stell sicher, dass dein Gerät komplett aktualisiert ist.",
       "supportedOsLabel": {
         "ios": "iOS",
         "ipados": "iPadOS",
@@ -563,20 +639,20 @@
         "windows": "Windows"
       },
       "deviceMaxOsWarningTitle": "Ein Hinweis zum Betriebssystem deines Geräts",
-      "deviceMaxOsWarning": "Dein {label} unterstützt höchstens {os} {maxVersion}. {os} {maxVersion} erhält früher keine Sicherheitsupdates mehr als {os} {latestVersion}. Neuere Geräte werden länger mit Updates versorgt.",
-      "deviceMaxOsWarningWithDate": "Dein {label} unterstützt höchstens {os} {maxVersion}, das voraussichtlich etwa {eolDate} keine Sicherheitsupdates mehr erhält. Neuere Geräte, auf denen {os} {latestVersion} läuft, werden länger mit Updates versorgt.",
-      "deviceMaxOsEolWarning": "Dein {label} unterstützt höchstens {os} {maxVersion}, dessen Support offiziell beendet ist. Möglicherweise erhältst du noch gelegentlich Updates, aber betrachte dieses Gerät für sensible Arbeit als wenig vertrauenswürdig und plane den Austausch.",
-      "deviceUpgradePlan": "Wenn langfristige Sicherheit für deine Arbeit wichtig ist, plane ein Hardware-Upgrade.",
+      "deviceMaxOsWarning": "Dein {label} unterstützt höchstens {os} {maxVersion}. {os} {maxVersion} bekommt früher keine Sicherheitsupdates mehr als {os} {latestVersion}. Neuere Geräte erhalten länger Updates.",
+      "deviceMaxOsWarningWithDate": "Dein {label} unterstützt höchstens {os} {maxVersion}. Diese Version bekommt voraussichtlich ab etwa {eolDate} keine Sicherheitsupdates mehr. Neuere Geräte, auf denen {os} {latestVersion} läuft, erhalten länger Updates.",
+      "deviceMaxOsEolWarning": "Dein {label} unterstützt maximal {os} {maxVersion}, und dafür gibt es offiziell keinen Support mehr. Vielleicht bekommst du noch gelegentlich Updates, aber betrachte dieses Gerät für sensible Arbeit als nicht vertrauenswürdig und plane, es zu ersetzen.",
+      "deviceUpgradePlan": "Wenn langfristige Sicherheit für deine Arbeit wichtig ist, plane ein neues Gerät ein.",
       "threatModelHeader": "Warum das wichtig ist",
-      "threatModel": "Mit jeder Woche ohne Update werden mehr Wege bekannt, in dein Gerät einzudringen. Wenn die Polizei dein Handy bei einem <protestLink>Protest</protestLink> oder an einer <borderLink>Grenzkontrolle</borderLink> beschlagnahmt (oder wenn jemand dich mit <spywareLink>Spyware</spywareLink> angreift), nutzt sie genau diese bekannten Schwachstellen, um hineinzukommen und alles darauf zu lesen.  ",
-      "threatModelSoft": "Behandle dieses Gerät bis zur Bestätigung für sensible Arbeit als möglicherweise veraltet.",
-      "viewEssentialsCta": "Unsere Grundlagen der digitalen Sicherheit ansehen →",
+      "threatModel": "Mit jeder Woche, in der du dein Gerät nicht aktualisierst, werden mehr Wege bekannt, in dein Gerät einzudringen. Wenn die Cops dein Handy bei einer <protestLink>Demo</protestLink> oder an einem <borderLink>Grenzübergang</borderLink> beschlagnahmen (oder wenn jemand dich mit <spywareLink>Spyware</spywareLink> angreift), sind es genau diese bekannten Schwachstellen, die sie nutzen, um reinzukommen und alles darauf zu lesen.  ",
+      "threatModelSoft": "Bis du das überprüft hast, behandle dieses Gerät bei sensibler Arbeit so, als könnte es veraltet sein.",
+      "viewEssentialsCta": "Zu unseren Grundlagen der digitalen Sicherheit →",
       "essentialsNextSteps": {
-        "title": "Weitere leicht umsetzbare Schritte zum Schutz deiner Daten und Geräte"
+        "title": "Weitere einfache Schritte, um deine Daten und Geräte zu schützen"
       },
-      "startOver": "Von vorn beginnen",
+      "startOver": "Von vorne beginnen",
       "deviceInfo": {
-        "manufacturerLine": "{manufacturer} · Erschienen {date}",
+        "manufacturerLine": "{manufacturer} · Erschienen am {date}",
         "manufacturerLineNoDate": "{manufacturer}",
         "manufacturer": {
           "apple": "Apple",
@@ -589,65 +665,65 @@
         }
       },
       "eolSoon": {
-        "titleMonths": "{label} verliert <nowrap><mark>in etwa {months, plural, =1 {1 Monat} other {# Monaten}}</mark> den Sicherheitssupport</nowrap>.",
-        "titleSoon": "{label} verliert <nowrap><mark>bald</mark> den Sicherheitssupport</nowrap>.",
-        "subtitleDate": "Die Updates enden voraussichtlich am <b>{date}</b>.",
-        "actionHeading": "Was zu tun ist",
-        "action": "Beginne jetzt, einen Ersatz zu planen. Sobald die Updates enden, sammelt dein Gerät öffentlich bekannte Schwachstellen an."
+        "titleMonths": "Bei {label} enden die Sicherheitsupdates <nowrap><mark>in etwa {months, plural, =1 {1 Monat} other {# Monaten}}</mark></nowrap>.",
+        "titleSoon": "Bei {label} enden die Sicherheitsupdates <nowrap><mark>bald</mark></nowrap>.",
+        "subtitleDate": "Voraussichtliches Ende der Updates: <b>{date}</b>.",
+        "actionHeading": "Was du tun kannst",
+        "action": "Fang jetzt an, einen Ersatz zu planen. Sobald keine Updates mehr kommen, sammeln sich auf deinem Gerät öffentlich bekannte Sicherheitslücken an."
       },
       "buyingGuidance": {
         "heading": "Wenn du es ersetzt",
-        "yearsPattern": "Die meisten {deviceLabel} erhalten {min}–{max} Jahre ab Erscheinungsdatum Sicherheitsupdates.",
+        "yearsPattern": "Die meisten {deviceLabel} bekommen ab ihrem Erscheinungsdatum {min}–{max} Jahre lang Sicherheitsupdates.",
         "deviceLabel": {
           "phone": "Handys",
           "laptop": "Laptops",
           "tablet": "Tablets",
           "watch": "Smartwatches"
         },
-        "checkBeforeBuying": "Wenn du gebraucht kaufst, suche hier zuerst nach dem Modell, um zu sehen, wie lange es noch Updates erhält."
+        "checkBeforeBuying": "Wenn du gebraucht kaufst, such vorher hier nach dem Modell, um zu sehen, wie lange es noch Updates bekommt."
       },
       "ctaReplace": {
-        "phone": "Wir empfehlen, ein neues Handy zu kaufen.",
-        "tablet": "Wir empfehlen, ein neues Tablet zu kaufen.",
-        "laptop": "Wir empfehlen, einen neuen Laptop zu kaufen.",
-        "desktop": "Wir empfehlen, einen neuen Mac zu kaufen.",
-        "watch": "Wir empfehlen, eine neue Uhr zu kaufen.",
-        "generic": "Wir empfehlen, ein neues Gerät zu kaufen."
+        "phone": "Wir empfehlen dir, dir ein neues Handy zu besorgen.",
+        "tablet": "Wir empfehlen dir, dir ein neues Tablet zu besorgen.",
+        "laptop": "Wir empfehlen dir, dir einen neuen Laptop zu besorgen.",
+        "desktop": "Wir empfehlen dir, dir einen neuen Mac zu besorgen.",
+        "watch": "Wir empfehlen dir, dir eine neue Uhr zu besorgen.",
+        "generic": "Wir empfehlen dir, dir ein neues Gerät zu besorgen."
       },
       "ctaPlan": {
-        "phone": "Beginne, dein nächstes Handy zu planen.",
-        "tablet": "Beginne, dein nächstes Tablet zu planen.",
-        "laptop": "Beginne, deinen nächsten Laptop zu planen.",
-        "desktop": "Beginne, deinen nächsten Mac zu planen.",
-        "watch": "Beginne, deine nächste Uhr zu planen.",
-        "generic": "Beginne, dein nächstes Gerät zu planen."
+        "phone": "Fang an, dein nächstes Handy zu planen.",
+        "tablet": "Fang an, dein nächstes Tablet zu planen.",
+        "laptop": "Fang an, deinen nächsten Laptop zu planen.",
+        "desktop": "Fang an, deinen nächsten Mac zu planen.",
+        "watch": "Fang an, deine nächste Uhr zu planen.",
+        "generic": "Fang an, dein nächstes Gerät zu planen."
       },
-      "deviceConfirmedShort": "{label} erhält weiterhin Sicherheitsupdates.",
-      "deviceConfirmedShortYears": "{label} erhält noch <nowrap>für <mark>{years, plural, one {1 weiteres Jahr} other {# weitere Jahre}}</mark> Sicherheitsupdates</nowrap>.",
-      "deviceConfirmedShortMonths": "{label} erhält noch <nowrap>für <mark>{months, plural, one {1 weiteren Monat} other {# weitere Monate}}</mark> Sicherheitsupdates</nowrap>.",
-      "deviceConfirmedShortApproxYears": "{label} erhält noch <nowrap>für <mark>etwa {years, plural, one {1 weiteres Jahr} other {# weitere Jahre}}</mark> Sicherheitsupdates</nowrap>.",
-      "deviceConfirmedShortApproxMonths": "{label} erhält noch <nowrap>für <mark>etwa {months, plural, one {1 weiteren Monat} other {# weitere Monate}}</mark> Sicherheitsupdates</nowrap>.",
+      "deviceConfirmedShort": "{label} bekommt weiterhin Sicherheitsupdates.",
+      "deviceConfirmedShortYears": "{label} bekommt noch Sicherheitsupdates <nowrap>für <mark>{years, plural, one {1 weiteres Jahr} other {# weitere Jahre}}</mark></nowrap>.",
+      "deviceConfirmedShortMonths": "{label} bekommt noch Sicherheitsupdates <nowrap>für <mark>{months, plural, one {1 weiteren Monat} other {# weitere Monate}}</mark></nowrap>.",
+      "deviceConfirmedShortApproxYears": "{label} bekommt <nowrap><mark>noch etwa {years, plural, one {1 Jahr} other {# Jahre}}</mark></nowrap> lang Sicherheitsupdates.",
+      "deviceConfirmedShortApproxMonths": "{label} bekommt <nowrap><mark>noch etwa {months, plural, one {1 Monat} other {# Monate}}</mark></nowrap> lang Sicherheitsupdates.",
       "appleEstimate": {
-        "intro": "Apple veröffentlicht keine Support-Enddaten, aber {deviceLabel} erhalten in der Regel {min} bis {max} Jahre lang Sicherheitsupdates ab Markteinführung."
+        "intro": "Apple veröffentlicht keine Daten zum Support-Ende, aber {deviceLabel} bekommen normalerweise ab Marktstart {min} bis {max} Jahre lang Sicherheitsupdates."
       },
       "osCheckStep": {
         "headingForOs": "Welche Version von {os} nutzt du?",
         "headingForOsRelease": "Welche Version von {label} nutzt du?",
         "headingGeneric": "Welche Version läuft auf deinem Gerät?",
-        "headingUpdatesAvailable": "Sind Updates für dein {device} verfügbar?",
+        "headingUpdatesAvailable": "Sind auf deinem {device} Updates verfügbar?",
         "headingUpdatesAvailableForRelease": "Sind Updates für {label} verfügbar?",
         "subheadingHelp": "Öffne es auf deinem Gerät, um nachzusehen:",
-        "subheadingUpdatesHelp": "Suche auf deinem Gerät nach Updates:",
-        "optionLatestShort": "Ich nutze {version}",
-        "optionLatestVersion": "Ich nutze {version} (neueste)",
+        "subheadingUpdatesHelp": "Such auf deinem Gerät nach Updates:",
+        "optionLatestShort": "Ich habe {version}",
+        "optionLatestVersion": "Ich habe {version} (neueste)",
         "optionOlderShort": "Älter als {version}",
         "optionOlderVersion": "Älter als {version}",
         "optionBetweenShort": "Zwischen {major}.0.0 und {previousVersion}",
-        "optionThisVersion": "Ich nutze diese Version",
+        "optionThisVersion": "Ich habe diese Version",
         "optionNoUpdatesAvailable": "Ich sehe keine verfügbaren Updates",
         "optionNoUpdatesAvailableByOs": {
-          "windows": "Dort steht „Du bist auf dem neuesten Stand“",
-          "android": "Dort steht „Deine Software ist auf dem neuesten Stand“"
+          "windows": "Da steht „Sie sind auf dem neuesten Stand“",
+          "android": "Da steht „Ihre Software ist auf dem neuesten Stand“"
         },
         "optionUpdatesAvailable": "Ich sehe verfügbare Updates",
         "optionUnknown": "Ich bin mir nicht sicher"
@@ -657,267 +733,273 @@
         "tablet": "Tablet",
         "laptop": "Laptop",
         "desktop": "Computer",
-        "watch": "Uhr",
+        "watch": "Smartwatch",
         "generic": "Gerät"
       },
       "osNeedsUpdate": {
         "heading": "Dein Betriebssystem braucht ein Update",
-        "headingMaybe": "Dein Betriebssystem braucht möglicherweise ein Update",
-        "body": "Aktualisiere auf die neueste Version, um die aktuellsten Sicherheitsupdates zu erhalten.",
-        "newerMajorAvailable": "{os} {latestMajor} ist jetzt verfügbar. Du bist unter {os} {currentMajor} vollständig gepatcht, aber diese Version wurde abgelöst, und Korrekturen für aktiv ausgenutzte Schwachstellen erscheinen zuerst für die neueste Version.",
+        "headingMaybe": "Dein Betriebssystem braucht vielleicht ein Update",
+        "body": "Aktualisiere auf die neueste Version, um die aktuellsten Sicherheitsupdates zu bekommen.",
+        "newerMajorAvailable": "{os} {latestMajor} ist jetzt verfügbar. Auf {os} {currentMajor} hast du zwar alle Patches, aber diese Version ist überholt – und Fixes für aktiv ausgenutzte Sicherheitslücken kommen zuerst für die neueste Version.",
         "howToHeading": "So aktualisierst du:",
         "didUpdateButton": "Fertig, ich habe aktualisiert",
-        "noUpdatesAvailableButton": "Keine Updates verfügbar und ich nutze eine Version älter als {os} {major}",
-        "noUpdatesAvailableButtonCodename": "Keine Updates verfügbar und ich nutze eine Version älter als {os} {major} ({codename})"
+        "noUpdatesAvailableButton": "Keine Updates verfügbar und meine Version ist älter als {os} {major}",
+        "noUpdatesAvailableButtonCodename": "Keine Updates verfügbar und meine Version ist älter als {os} {major} ({codename})"
       },
-      "deviceUnsupportedSubtitleStuckOnOs": "Auf diesem Gerät kannst du keine neueren Sicherheitsupdates erhalten. Es bekommt daher die Patches, die deine Daten schützen, nicht mehr.",
+      "deviceUnsupportedSubtitleStuckOnOs": "Du kannst auf diesem Gerät keine neueren Sicherheitsupdates mehr bekommen. Es erhält also keine Patches mehr, die deine Daten schützen.",
       "finalSuccess": {
         "heading": "Du bist auf dem neuesten Stand.",
-        "deviceCheck": "{label} erhält weiterhin Sicherheitsupdates.",
+        "deviceCheck": "{label} bekommt weiterhin Sicherheitsupdates.",
         "deviceCheckUntil": "{label} erhält Sicherheitsupdates bis {date}.",
         "osCheck": "{os} ist auf der neuesten Version ({version}).",
         "osCheckCodename": "{os} {version} ({codename}) ist die neueste Version.",
-        "osCheckDeviceMax": "{os} {version} ist die neueste Version, die dieses Gerät ausführen kann.",
-        "osCheckDeviceMaxCodename": "{os} {version} ({codename}) ist die neueste Version, die dieses Gerät ausführen kann.",
+        "osCheckDeviceMax": "{os} {version} ist die neueste Version, die auf diesem Gerät läuft.",
+        "osCheckDeviceMaxCodename": "{os} {version} ({codename}) ist die neueste Version, die auf diesem Gerät läuft.",
         "osCheckNoVersion": "Das Betriebssystem ist auf dem neuesten Stand.",
         "osLatestUpdates": "Du hast die neuesten Sicherheitsupdates für {label} installiert.",
         "osLatestUpdatesWithVersion": "Du hast die neuesten Sicherheitsupdates installiert ({os} {version}).",
-        "checkPhoneNext": "Prüfe als Nächstes dein Handy",
-        "checkLaptopNext": "Prüfe als Nächstes deinen Laptop",
+        "checkPhoneNext": "Als Nächstes dein Handy checken",
+        "checkLaptopNext": "Als Nächstes deinen Laptop checken",
         "checkAnotherDevice": "Anderes Gerät prüfen"
       }
     },
-    "footer": "Bereitgestellt von <eolLink>endoflife.date</eolLink> und <sofaLink>SOFA</sofaLink> · Aktualisiert {date}."
+    "footer": "Quelle: <eolLink>endoflife.date</eolLink> und <sofaLink>SOFA</sofaLink> · Aktualisiert am {date}."
   },
   "tools": {
     "metaTitle": "Unsere Tools | Activist Checklist",
-    "metaDescription": "Tools, die wir zu unseren Checklisten entwickelt haben: Kartiere deine Risiken vor einer Aktion, prüfe, ob dein Handy noch Sicherheitsupdates erhält, und lösche alte KI-Chats.",
+    "metaDescription": "Tools, die wir passend zu unseren Checklisten gebaut haben: Schätz vor einer Aktion eure Risiken ein, prüf, ob dein Handy noch Sicherheitsupdates bekommt, sichere deine Social-Media-Konten ab und räum alte KI-Chats auf.",
     "documentTitle": "Unsere Tools | Activist Checklist",
     "title": "Unsere Tools",
-    "intro": "Drei Tools, die wir zu den Checklisten entwickelt haben. Jedes deckt einen Schritt ab, der sich allein anhand schriftlicher Anleitungen schwer abschließen lässt.",
+    "intro": "Tools, die wir passend zu den Checklisten gebaut haben. Jedes hilft bei einem Schritt, der sich allein mit schriftlichen Anleitungen nur schwer erledigen lässt.",
     "items": {
       "riskMapper": {
-        "eyebrow": "Eine Aktion planen",
         "name": "Risk Mapper",
-        "short": "Kartiere die Risiken deiner Arbeit und mögliche Vorsichtsmaßnahmen.",
-        "lede": "Überlege vor einer Aktion, was schiefgehen könnte, und entscheidet gemeinsam, was eure Gruppe dagegen tut.",
-        "bullet1": "Alle tragen die Risiken ein, die ihnen Sorgen machen. Dann zieht ihr jedes auf ein Raster: Wie wahrscheinlich ist es, und wie schlimm wäre es?",
-        "bullet2": "Für die Risiken oben rechts haltet ihr zwei Dinge fest: wie man sie unwahrscheinlicher macht und wie man den Schaden begrenzt, falls sie trotzdem eintreten.",
-        "bullet3": "Teile das Ergebnis mit deiner Gruppe über einen Ende-zu-Ende-verschlüsselten Link oder exportiere ein PDF für Menschen, die beim Treffen nicht dabei waren.",
+        "short": "Verschaff dir einen Überblick über die Risiken deiner Arbeit und darüber, welche Vorkehrungen du treffen kannst.",
+        "lede": "Überlegt vor einer Aktion, was schiefgehen könnte, und entscheidet als Gruppe, was ihr dagegen tun wollt.",
+        "bullet1": "Alle tragen die Risiken ein, die ihnen Sorgen machen. Dann sortiert ihr sie danach, wie wahrscheinlich und wie schlimm sie sind.",
+        "bullet2": "Teil es mit deiner Gruppe über einen Ende-zu-Ende-verschlüsselten Link oder exportiere es als PDF.",
         "cta": "Risk Mapper öffnen",
-        "shotAlt": "Risk Mapper mitten in einer Sitzung, mit Risiken auf einem Raster nach Wahrscheinlichkeit und Schwere."
+        "shotAlt": "Der Risk Mapper während einer Sitzung: Risiken sind in einem Raster danach eingeordnet, wie wahrscheinlich sie sind und wie schlimm sie wären."
       },
       "updates": {
-        "eyebrow": "Dein Gerät prüfen",
-        "name": "Sicherheitsupdate-Prüfer",
-        "short": "Prüfe, ob dein Handy noch Sicherheitsupdates erhält.",
-        "lede": "Finde heraus, ob dein Handy, Tablet oder Laptop noch Sicherheitsupdates erhält.",
-        "bullet1": "Gib dein Modell ein. Wenn du es nicht kennst, zeigt dir die Seite, wo du es in den Einstellungen findest.",
-        "bullet2": "Sobald ein Gerät keine Updates mehr bekommt, bleibt jede neue Sicherheitslücke offen. Das macht es für Spyware, Hacker oder forensische Werkzeuge der Polizei viel leichter, einzudringen.",
-        "bullet3": "Deckt Geräte von Apple, Google, Samsung, Motorola, OnePlus und Nokia sowie iOS, Android, macOS und Windows ab.",
+        "name": "Sicherheitsupdate-Check",
+        "short": "Prüf, ob dein Handy noch Sicherheitsupdates bekommt.",
+        "lede": "Find heraus, ob dein Handy, Tablet oder Laptop noch Sicherheitsupdates bekommt.",
+        "bullet1": "Gib dein Modell ein. Wenn du es nicht kennst, zeigt dir die Seite, wo du es findest.",
+        "bullet2": "Sobald ein Gerät keine Updates mehr bekommt, bleiben neue Sicherheitslücken offen – für Spyware und die Forensik-Tools der Cops.",
         "cta": "Mein Gerät prüfen",
-        "shotAlt": "Der Update-Prüfer meldet, dass ein gesuchtes Handy keine Sicherheitsupdates mehr erhält, mit Hinweisen, was zu tun ist."
+        "shotAlt": "Der Update-Checker meldet, dass ein gesuchtes Handy keine Sicherheitsupdates mehr bekommt, und gibt Tipps, was du dagegen tun kannst."
+      },
+      "socialScrub": {
+        "name": "Social Scrub",
+        "short": "Behalte den Überblick, welche Social-Media-Profile du schon abgesichert hast.",
+        "lede": "Eine Tabelle, mit der du den Überblick behältst, welche Social-Media-Profile du schon abgesichert hast.",
+        "bullet1": "Markiere die Seiten, auf denen du ein Konto hast (auch ein altes), und hake dann jeden Privatsphäre-Schritt ab, sobald du ihn erledigt hast.",
+        "bullet2": "Sie merkt sich, wo du aufgehört hast – so kannst du dir jeweils ein paar Konten vornehmen.",
+        "cta": "Social Scrub öffnen",
+        "shotAlt": "Die Liste der Social-Media-Konten in Social Scrub mit einer Spalte für jeden Privatsphäre-Schritt. Facebook ist erledigt und LinkedIn ist als gelöscht markiert."
       },
       "autoDelete": {
-        "eyebrow": "Alte KI-Chats löschen",
-        "name": "KI-Chat-Autolöschung",
-        "short": "Lösche deine alten Claude-Chats nach Zeitplan.",
-        "lede": "Eine Chrome-Erweiterung, die deine alten Claude-Unterhaltungen nach einem von dir festgelegten Zeitplan löscht.",
-        "bullet1": "Du legst fest, wie lange sie aufbewahrt werden. Standard ist: alles, was älter als 30 Tage ist.",
-        "bullet2": "Markiere Chats, die du behalten möchtest, mit einem Stern, dann lässt die Erweiterung sie in Ruhe. Sie kann vorher nachfragen oder automatisch laufen.",
-        "bullet3": "Sie speichert, wie viele Chats gelöscht wurden, nicht welche. Nichts wird an uns gesendet.",
+        "name": "KI-Chats automatisch löschen",
+        "short": "Lösch deine alten Claude-Chats automatisch nach Zeitplan.",
+        "lede": "Eine Browser-Erweiterung für Chrome und Firefox, die deine alten Claude-Unterhaltungen nach einem Zeitplan löscht, den du selbst festlegst.",
+        "bullet1": "Du bestimmst, wie lange sie aufbewahrt werden. Standardmäßig wird alles gelöscht, was älter als 30 Tage ist.",
+        "bullet2": "Markiere die Chats, die du behalten willst, mit einem Stern – die bleiben dann unangetastet.",
         "cta": "Zu Chrome hinzufügen",
-        "shotAlt": "Die Erweiterung, eingestellt auf wöchentliches Löschen von Chats, die älter als 30 Tage sind, mit der Leiste, die sie auf claude.ai anzeigt, wenn Löschungen anstehen."
+        "shotAlt": "Die Erweiterung ist so eingestellt, dass sie jede Woche Chats löscht, die älter als 30 Tage sind."
       }
     },
     "closing": {
-      "title": "Unsicher, welches du brauchst?",
-      "body": "Jedes dieser Tools stammt aus einer unserer Checklisten. Beginne mit der Checkliste, sie verweist dich an der passenden Stelle auf das Tool.",
+      "title": "Mehr Tipps zur digitalen Sicherheit",
+      "body": "Wenn du neu dabei bist, fang mit unserer Checkliste „Sicherheitsgrundlagen“ an. Dort findest du die Schritte, mit denen sich alle vor Überwachung und Angriffen schützen sollten.",
       "primaryCta": "Grundlagen der digitalen Sicherheit",
       "secondaryCta": "Alle Checklisten ansehen",
-      "openSource": "Alle drei sind <repos>Open Source</repos>. Wenn eines nicht funktioniert oder du etwas brauchst, das wir noch nicht gebaut haben, <contact>sag uns Bescheid</contact>."
+      "openSource": "Alle sind <repos>Open Source</repos>. Wenn eins nicht funktioniert oder du etwas brauchst, das wir noch nicht gebaut haben, <contact>sag uns Bescheid</contact>."
+    },
+    "generators": {
+      "title": "Generatoren für Handy-Codes und Passphrasen"
     }
   },
   "terms": {
     "metaTitle": "Begriffe & Definitionen | Activist Checklist",
-    "metaDescription": "Verständliche Definitionen der Begriffe aus digitaler Sicherheit und Überwachung, denen Aktivist*innen begegnen, von Doxxing und Datenhändlern bis zu Stingrays und Geofence-Beschlüssen.",
+    "metaDescription": "Verständliche Erklärungen zu Begriffen aus digitaler Sicherheit und Überwachung, auf die Aktivist*innen stoßen – von Doxxing und Datenhändlern bis zu Stingrays und Geofence Warrants.",
     "title": "Begriffe & Definitionen",
-    "intro": "Verständliche Definitionen der Sicherheits- und Überwachungsbegriffe, die in unseren Checklisten und Anleitungen vorkommen. Auf der übrigen Website öffnen Begriffe mit gepunkteter Unterstreichung diese Definitionen in einem Popup.",
+    "intro": "Verständliche Erklärungen zu den Sicherheits- und Überwachungsbegriffen aus unseren Checklisten und Guides. Überall sonst auf der Seite öffnen gepunktet unterstrichene Begriffe diese Definitionen in einem Popup.",
     "copyLink": "Link zu diesem Begriff kopieren"
   },
   "definitions": {
     "closeAriaLabel": "Schließen",
     "backAriaLabel": "Zurück zu {term}",
-    "learnMore": "Mehr erfahren: <link>{source}</link>",
+    "learnMore": "Mehr dazu: <link>{source}</link>",
     "doxxing": {
       "term": "Doxxing (oder Doxing)",
-      "definition": "Wenn jemand deine privaten Informationen veröffentlicht, etwa deinen echten Namen, deine Wohnadresse, Telefonnummer oder deinen Arbeitsplatz, damit andere dich online (und manchmal auch persönlich) belästigen oder einschüchtern können. Es ist eine zunehmend verbreitete Taktik gegen Aktivist*innen.",
-      "source": "Doxxing-Schutz-Checkliste",
+      "definition": "Wenn jemand deine privaten Infos veröffentlicht, zum Beispiel deinen amtlichen Namen, deine Wohnadresse, Telefonnummer oder deinen Arbeitsplatz, damit andere dich online (und manchmal auch persönlich) belästigen oder einschüchtern können. Diese Taktik wird immer häufiger gegen Aktivist*innen eingesetzt.",
+      "source": "Checkliste zum Schutz vor Doxxing",
       "url": "/doxxing/"
     },
     "data-broker": {
       "term": "Datenhändler",
-      "definition": "Ein Unternehmen, das persönliche Informationen wie deine Adresse, Telefonnummer und Verwandte aus öffentlichen Registern und anderen Quellen sammelt und verkauft. Polizei, Stalker und Menschen, die versuchen, dich zu [doxxen](term:doxxing), können diese Daten kaufen.",
-      "source": "Doxxing-Schutz-Checkliste",
+      "definition": "Eine Firma, die persönliche Infos wie deine Adresse, Telefonnummer und Verwandten aus öffentlichen Registern und anderen Quellen sammelt und dann verkauft. Die Cops, Stalker*innen und Leute, die dich [doxxen](term:doxxing) wollen, können diese Daten kaufen.",
+      "source": "Checkliste zum Schutz vor Doxxing",
       "url": "/doxxing/"
     },
     "people-search-sites": {
       "term": "Personensuchseiten",
-      "definition": "Websites, die persönliche Informationen (wie deine Adresse, Telefonnummer und Verwandte) sammeln und an jeden verkaufen, der dafür zahlt. Polizei, Stalker und Menschen, die versuchen, dich zu [doxxen](term:doxxing), können diese Daten kaufen.",
-      "source": "Doxxing-Schutz-Checkliste",
+      "definition": "Websites, die persönliche Infos (wie deine Adresse, Telefonnummer und Verwandten) sammeln und an alle verkaufen, die dafür zahlen. Die Cops, Stalker*innen und Leute, die dich [doxxen](term:doxxing) wollen, können diese Daten kaufen.",
+      "source": "Checkliste zum Schutz vor Doxxing",
       "url": "/doxxing/"
     },
     "encryption": {
       "term": "Verschlüsselung",
-      "definition": "Informationen so zu verschleiern, dass nur jemand mit dem richtigen Schlüssel, etwa deinem Passwort oder Code, sie lesen kann. Für alle anderen sehen verschlüsselte Daten wie zufälliger, unlesbarer Text aus.",
+      "definition": "Informationen so umwandeln, dass nur jemand mit dem richtigen Schlüssel, zum Beispiel deinem Passwort oder Code, sie lesen kann. Für alle anderen sehen verschlüsselte Daten aus wie zufälliger, unlesbarer Text.",
       "source": "EFF Surveillance Self-Defense",
       "url": "https://ssd.eff.org/module/what-should-i-know-about-encryption"
     },
     "end-to-end-encryption": {
       "term": "Ende-zu-Ende-Verschlüsselung",
-      "definition": "Eine Art der [Verschlüsselung](term:encryption), bei der nur du und die Menschen, mit denen du schreibst, deine Nachrichten lesen können. Das Unternehmen hinter der App kann sie nicht lesen und hat deshalb nichts herauszugeben, wenn die Polizei danach fragt. Sie verbirgt in der Regel nicht, mit wem und wann du kommunizierst, und kann Nachrichten auf einem entsperrten oder gehackten Handy nicht schützen.",
+      "definition": "Eine Art der [Verschlüsselung](term:encryption), bei der nur du und die Leute, mit denen du schreibst, eure Nachrichten lesen könnt. Die Firma hinter der App kann sie nicht lesen, also hat sie auch nichts, was sie den Cops aushändigen könnte, wenn die danach fragen. Meistens verbirgt diese Verschlüsselung aber nicht, mit wem oder wann du kommunizierst, und sie kann keine Nachrichten auf einem Handy schützen, das entsperrt oder gehackt wurde.",
       "source": "EFF Surveillance Self-Defense",
       "url": "https://ssd.eff.org/module/key-concepts-encryption"
     },
     "disappearing-messages": {
-      "term": "Verschwindende Nachrichten",
-      "definition": "Eine Einstellung in Signal und WhatsApp, die Nachrichten nach einer festgelegten Zeit automatisch von den Handys aller Beteiligten löscht. Wird ein Handy später beschlagnahmt oder gehackt, gibt es deutlich weniger zu finden. Sie kann nicht verhindern, dass jemand vorher einen Screenshot macht.",
-      "source": "Signal-Sicherheits-Checkliste",
+      "term": "Selbstlöschende Nachrichten",
+      "definition": "Eine Einstellung in Signal und WhatsApp, die Nachrichten nach einer festgelegten Zeit automatisch von allen Handys löscht. Wenn ein Handy später beschlagnahmt oder gehackt wird, gibt es viel weniger zu finden. Sie kann aber niemanden daran hindern, vorher einen Screenshot zu machen.",
+      "source": "Signal-Sicherheitscheckliste",
       "url": "/signal/#signal-disappearing"
     },
     "password-manager": {
-      "term": "Passwortmanager",
-      "definition": "Eine App, die für jedes deiner Konten ein starkes, einzigartiges Passwort erstellt und sich merkt, sodass du dir nur ein Master-Passwort merken musst. Wird eine Seite gehackt, kann die angreifende Person das Passwort nicht für viele deiner Konten wiederverwenden, weil du überall ein anderes nutzt.",
+      "term": "Passwort-Manager",
+      "definition": "Eine App, die für jeden deiner Accounts ein starkes, einzigartiges Passwort erstellt und sich merkt, sodass du dir nur noch ein Master-Passwort merken musst. Wenn eine Website gehackt wird, können Angreifer*innen das Passwort nicht bei einem Haufen deiner anderen Accounts benutzen, weil du überall unterschiedliche Passwörter hast.",
       "source": "Sicherheits-Grundlagen",
       "url": "/essentials/#password-manager"
     },
     "two-factor-authentication": {
       "term": "Zwei-Faktor-Authentifizierung (2FA)",
-      "definition": "Ein zusätzlicher Anmeldeschritt: Nach deinem Passwort bestätigst du deine Identität ein zweites Mal. Das kann ein 6-stelliger Code aus einer [Authentifizierungs-App](term:authenticator-app) sein, eine SMS oder manchmal ein [Passkey](term:passkey). Es ist, als bräuchtest du sowohl einen Schlüssel als auch einen Alarmcode, um in dein Haus zu kommen. Selbst wenn jemand dein Passwort stiehlt, kommt diese Person ohne den zweiten Schritt nicht in dein Konto.",
+      "definition": "Ein zusätzlicher Anmeldeschritt: Nach deinem Passwort bestätigst du deine Identität noch auf eine zweite Art. Das kann ein 6-stelliger Code aus einer [Authenticator-App](term:authenticator-app) sein, eine SMS oder manchmal ein [Passkey](term:passkey). Selbst wenn jemand dein Passwort klaut, kommt die Person ohne den zweiten Schritt nicht in deinen Account.",
       "source": "Sicherheits-Grundlagen",
       "url": "/essentials/#mfa"
     },
     "authenticator-app": {
-      "term": "Authentifizierungs-App",
-      "definition": "Eine App auf deinem Handy, die die Anmeldecodes für die [Zwei-Faktor-Authentifizierung](term:two-factor-authentication) erzeugt. Sie ist sicherer als Codes per SMS, die Angreifer abfangen können. [Ente Auth](https://ente.io/auth/) und [1Password](https://1password.com/) bieten beide eine solche App an.",
+      "term": "Authenticator-App",
+      "definition": "Eine App auf deinem Handy, die die Login-Codes für die [Zwei-Faktor-Authentifizierung](term:two-factor-authentication) erzeugt. Das ist sicherer, als Codes per SMS zu bekommen, denn die können Angreifer*innen abfangen. [Ente Auth](https://ente.io/auth/) und [1Password](https://1password.com/) haben beide so eine Funktion.",
       "source": "Sicherheits-Grundlagen",
       "url": "/essentials/#mfa"
     },
     "passkey": {
       "term": "Passkey",
-      "definition": "Eine neuere Art der Anmeldung, die dein Passwort ersetzt. Dein Handy, Computer oder [Passwortmanager](term:password-manager) speichert einen geheimen Schlüssel für das Konto und entsperrt ihn mit deinem Gesicht, Fingerabdruck oder Code. Es gibt kein Passwort zum Eintippen, also nichts, was eine [Phishing](term:phishing)-Seite stehlen könnte. [Sicherheitsschlüssel](term:security-key) funktionieren ähnlich, sind aber physische Geräte, die du einsteckst oder antippst.",
+      "definition": "Eine neuere Art, dich anzumelden, die dein Passwort ersetzt. Dein Handy, dein Computer oder dein [Passwort-Manager](term:password-manager) speichert einen geheimen Schlüssel für das Konto und entsperrt ihn mit deinem Gesicht, deinem Fingerabdruck oder deinem Code. Es gibt kein Passwort zum Eintippen, also gibt es auch nichts, was eine [Phishing](term:phishing)-Seite stehlen könnte. [Sicherheitsschlüssel](term:security-key) funktionieren ähnlich, sind aber physische Geräte, die du einsteckst oder antippst.",
       "source": "EFF",
       "url": "https://www.eff.org/deeplinks/2023/10/what-passkey"
     },
     "security-key": {
       "term": "Sicherheitsschlüssel",
-      "definition": "Ein kleines physisches Gerät (wie ein [YubiKey](https://www.yubico.com/)), das du zur Anmeldung bei einem Konto einsteckst oder antippst. Wer dein Passwort stiehlt, kommt ohne dieses Gerät trotzdem nicht hinein, was es zu einem der stärksten Schutzmittel gegen [Phishing](term:phishing) macht. [Passkeys](term:passkey) funktionieren ähnlich, liegen aber auf deinem Handy oder in deinem Passwortmanager.",
+      "definition": "Ein kleines physisches Gerät (wie ein [YubiKey](https://www.yubico.com/)), das du einsteckst oder antippst, um dich bei einem Konto anzumelden. Wer dein Passwort klaut, kommt ohne den Schlüssel trotzdem nicht rein. Deshalb gehört er zu den stärksten Schutzmaßnahmen gegen [Phishing](term:phishing). [Passkeys](term:passkey) funktionieren ähnlich, sind aber auf deinem Handy oder in deinem Passwort-Manager gespeichert.",
       "source": "EFF Surveillance Self-Defense",
       "url": "https://ssd.eff.org/module/how-enable-two-factor-authentication"
     },
     "phishing": {
       "term": "Phishing",
-      "definition": "Eine Betrugsmasche, die dich dazu bringt, dein Passwort und deinen Zwei-Faktor-Code preiszugeben. Sie sieht oft aus wie eine echte Nachricht von jemandem, dem du vertraust, etwa eine gefälschte E-Mail von Google oder eine gefälschte Nachricht vom „Signal-Support“.",
+      "definition": "Eine Betrugsmasche, die dich dazu bringen soll, dein Passwort und deinen Code für die Zwei-Faktor-Authentifizierung preiszugeben. Sie sieht oft aus wie eine echte Nachricht von jemandem, dem du vertraust, zum Beispiel eine gefälschte E-Mail von Google oder eine gefälschte Nachricht vom „Signal Support“.",
       "source": "EFF Surveillance Self-Defense",
       "url": "https://ssd.eff.org/module/how-avoid-phishing-attacks"
     },
     "sim-swapping": {
       "term": "SIM-Swapping",
-      "definition": "Wenn ein Angreifer deinen Mobilfunkanbieter dazu bringt, deine Telefonnummer auf eine SIM-Karte zu übertragen, die er kontrolliert. Er erhält dann deine Anrufe und SMS, einschließlich Anmeldecodes, und kann damit deine Konten übernehmen.",
+      "definition": "Wenn Angreifer*innen deinen Mobilfunkanbieter dazu bringen, deine Telefonnummer auf eine SIM-Karte zu übertragen, die sie kontrollieren. Dann bekommen sie deine Anrufe und SMS, einschließlich Anmeldecodes, und können damit deine Konten übernehmen.",
       "source": "Yubico",
       "url": "https://www.yubico.com/resources/glossary/sim-swap/"
     },
     "spyware": {
       "term": "Spyware",
-      "definition": "Software, die dein Handy oder deinen Computer heimlich infiziert, um deine Daten zu stehlen. Sie kann oft deine Nachrichten lesen (sogar bei Signal), deinen Standort verfolgen und Kamera oder Mikrofon einschalten. Die fortschrittlichste Spyware ist teuer und wird vor allem gegen prominente Aktivist*innen, Journalist*innen und Anwält*innen eingesetzt.",
+      "definition": "Software, die heimlich dein Handy oder deinen Computer infiziert, um deine Daten zu stehlen. Sie kann oft deine Nachrichten mitlesen (sogar bei Signal), deinen Standort verfolgen und deine Kamera oder dein Mikrofon einschalten. Die fortschrittlichste Spyware ist teuer und wird vor allem gegen bekannte Aktivist*innen, Journalist*innen und Anwält*innen eingesetzt.",
       "source": "Schutz vor Spyware",
       "url": "/spyware/"
     },
     "malware": {
       "term": "Malware",
-      "definition": "Jede Software, die darauf ausgelegt ist, dein Gerät zu schädigen oder dich zu bestehlen. Sie wird oft installiert, indem man dich dazu bringt, auf einen Link zu klicken oder eine Datei zu öffnen. [Spyware](term:spyware) ist eine Art von Malware.",
+      "definition": "Jede Software, die dazu gemacht ist, deinem Gerät zu schaden oder dich zu bestehlen. Sie wird oft installiert, indem du dazu gebracht wirst, auf einen Link zu klicken oder eine Datei zu öffnen. [Spyware](term:spyware) ist eine Art von Malware.",
       "source": "EFF Surveillance Self-Defense",
       "url": "https://ssd.eff.org/module/how-do-i-protect-myself-against-malware"
     },
     "forensic-extraction-tools": {
-      "term": "Handy-Knack-Tools (forensische Extraktionswerkzeuge)",
-      "definition": "Geräte, mit denen Polizei und Grenzbeamte beschlagnahmte Handys knacken und die Daten darauf kopieren, manchmal einschließlich gelöschter Nachrichten. Cellebrite und GrayKey sind die bekanntesten Marken. Ein langer, zufälliger Code und ein aktuelles Handy machen sie deutlich weniger wirksam.",
+      "term": "Tools zum Knacken von Handys (forensische Extraktionstools)",
+      "definition": "Geräte, mit denen die Cops und Grenzbeamt*innen in beschlagnahmte Handys einbrechen und die Daten davon kopieren, manchmal sogar gelöschte Nachrichten. Cellebrite und GrayKey sind die bekanntesten Marken. Ein langer, zufälliger Code und ein aktuelles Handy machen sie deutlich weniger wirksam.",
       "source": "EFF Street Level Surveillance",
       "url": "https://sls.eff.org/technologies/forensic-extraction-tools"
     },
     "biometrics": {
       "term": "Biometrie",
-      "definition": "Dein Handy mit Gesicht oder Fingerabdruck statt mit einem Code zu entsperren. Das ist bequem, aber die Polizei kann dich zwingen, in dein Handy zu schauen oder deinen Finger darauf zu legen. Bei einem Code hast du mehr rechtlichen Schutz.",
-      "source": "Auf einen Protest vorbereiten",
+      "definition": "Dein Handy mit deinem Gesicht oder Fingerabdruck statt mit einem Code entsperren. Das ist bequem, aber die Cops können dich zwingen, auf dein Handy zu schauen oder deinen Finger draufzulegen. Mit einem Code bist du rechtlich besser geschützt.",
+      "source": "Vorbereitung auf eine Demo",
       "url": "/protest/#biometrics-disable"
     },
     "secondary-phone": {
-      "term": "Zweithandy („Burner-Phone“ light)",
-      "definition": "Ein zweites Handy mit so wenig persönlichen Daten wie möglich, das du für Proteste und sensible Organisierungsarbeit nutzt. Wird es von der Polizei beschlagnahmt, gibt es deutlich weniger zu finden. Es ist nicht wirklich anonym wie ein [Burner-Phone](term:burner-phone), und du kannst es bei vielen Aktionen wiederverwenden.",
-      "source": "Zweithandy-Checkliste",
+      "term": "Zweithandy („Burner Phone“ light)",
+      "definition": "Ein zweites Handy mit so wenig persönlichen Daten wie möglich, das du für Proteste und sensible Organisierung nutzt. Wenn die Cops es beschlagnahmen, finden sie viel weniger. Es ist nicht wirklich anonym wie ein [Burner Phone](term:burner-phone), und du kannst es bei vielen Aktionen wiederverwenden.",
+      "source": "Checkliste Zweithandy",
       "url": "/secondary/"
     },
     "burner-phone": {
-      "term": "Burner-Phone",
-      "definition": "Ein Handy, das völlig von deiner Identität getrennt ist, bar bezahlt wird und nur ein paar Mal benutzt wird, bevor es vernichtet wird. Ein Burner wirklich anonym zu halten, ist sehr aufwendig, daher empfehlen wir den meisten Menschen stattdessen ein [Zweithandy](term:secondary-phone).",
-      "source": "Zweithandy-Checkliste",
+      "term": "Burner Phone (Wegwerfhandy)",
+      "definition": "Ein Handy, das komplett von deiner Identität getrennt ist: bar bezahlt und nur ein paar Mal benutzt, bevor es zerstört wird. Ein Burner Phone wirklich anonym zu halten, ist sehr viel Arbeit. Deshalb empfehlen wir den meisten Leuten stattdessen ein [Zweithandy](term:secondary-phone).",
+      "source": "Checkliste Zweithandy",
       "url": "/secondary/"
     },
     "pattern-of-life": {
-      "term": "Lebensmuster (Pattern of Life)",
-      "definition": "Die Routine, die in deinen Standort- und Aktivitätsdaten sichtbar wird: wo du schläfst, arbeitest und dich aufhältst und in wessen Nähe du oft bist. Wenn du ein Zweithandy hast, das du von deiner Hauptidentität getrennt halten willst, und es an denselben Orten und zu denselben Zeiten einschaltest wie deine Hauptgeräte, können diese Lebensmuster-Korrelationen deine Identität verraten.",
-      "source": "Zweithandy-Checkliste",
+      "term": "Bewegungs- und Verhaltensmuster (Pattern of Life)",
+      "definition": "Die Routine, die in deinen Standort- und Aktivitätsdaten sichtbar wird: wo du schläfst, arbeitest und abhängst und in wessen Nähe du oft bist. Wenn du ein Zweithandy hast, das du von deiner eigentlichen Identität getrennt halten willst, und du es an denselben Orten und zu denselben Zeiten einschaltest wie deine Hauptgeräte, können diese Übereinstimmungen in deinen Mustern deine Identität verraten.",
+      "source": "Checkliste Zweithandy",
       "url": "/secondary/#true-burner-steps"
     },
     "advertising-id": {
       "term": "Werbe-ID",
-      "definition": "Eine eindeutige ID, die dein Handy an Apps weitergibt, damit Werbetreibende dich über sie hinweg verfolgen können. Standortdaten, die daran gekoppelt sind, werden über [Datenhändler](term:data-broker) verkauft, und ICE und andere Behörden nutzen darauf aufbauende Werkzeuge, um Handys zu orten. Sie ist unter Android standardmäßig aktiviert.",
+      "definition": "Eine eindeutige ID, die dein Handy an Apps weitergibt, damit Werbefirmen dich über alle Apps hinweg verfolgen können. Damit verknüpfte Standortdaten werden über [Datenhändler](term:data-broker) verkauft, und ICE (die US-Einwanderungsbehörde) und andere Behörden nutzen Tools, die auf diesen Daten aufbauen, um Handys zu tracken. Auf Android ist sie standardmäßig aktiviert.",
       "source": "Sicherheits-Grundlagen",
       "url": "/essentials/#ad-id"
     },
     "geofence-warrant": {
-      "term": "Geofence-Beschluss",
-      "definition": "Ein [Gerichtsbeschluss](term:warrant-subpoena), der ein Unternehmen wie Google dazu verpflichtet, Daten zu allen Geräten herauszugeben, die sich in einem bestimmten Zeitraum in einem bestimmten Gebiet befanden. Die Polizei hat sie genutzt, um Menschen zu identifizieren, die in der Nähe eines Protests waren.",
+      "term": "Geofence Warrant (Geofence-Beschluss)",
+      "definition": "Ein [Gerichtsbeschluss](term:warrant-subpoena), der eine Firma wie Google zwingt, Daten über jedes Gerät herauszugeben, das zu einer bestimmten Zeit in einem bestimmten Gebiet war. Die Cops haben damit schon Leute identifiziert, die in der Nähe einer Demo waren.",
       "source": "EFF",
       "url": "https://www.eff.org/deeplinks/2021/09/geofence-warrants-threaten-civil-liberties-and-free-speech-rights-kenosha-and"
     },
     "css": {
-      "term": "IMSI-Catcher („Stingray“)",
-      "definition": "Ein Gerät, das sich als Funkmast ausgibt und Handys in der Nähe dazu bringt, sich mit ihm zu verbinden. Die Polizei kann damit jedes Handy bei einem Protest erfassen, den Standort eines bestimmten Handys verfolgen und Anrufe und SMS abfangen.",
+      "term": "IMSI-Catcher (\"Stingray\")",
+      "definition": "Ein Gerät, das sich als Mobilfunkmast ausgibt. Es bringt Handys in der Nähe dazu, sich damit zu verbinden. Die Cops können damit jedes Handy auf einem Protest erfassen, den Standort eines bestimmten Handys verfolgen und Anrufe und SMS abfangen.",
       "source": "EFF Street Level Surveillance",
       "url": "https://sls.eff.org/technologies/cell-site-simulators-imsi-catchers"
     },
     "alpr": {
-      "term": "Automatische Kennzeichenerfassung (ALPR)",
-      "definition": "Kameras, die automatisch jedes vorbeifahrende Kennzeichen fotografieren und Zeit und Ort speichern. Flock ist die beliebteste Marke. Sie sind an Autobahnen, Mautstellen, Brücken und in Polizeiautos verbreitet. Sie geben der Polizei die Möglichkeit, dein Auto ohne Durchsuchungsbeschluss zu verfolgen. Die Daten werden oft mit anderen Strafverfolgungsbehörden geteilt.",
+      "term": "Automatische Kennzeichenerfassung (ALPRs)",
+      "definition": "Kameras, die automatisch jedes vorbeifahrende Nummernschild fotografieren und Zeit und Ort speichern. Flock ist die bekannteste Marke. Sie sind weit verbreitet an Highways, Mautstellen, Brücken und an Polizeiautos. Damit können die Cops dein Auto ohne Durchsuchungsbeschluss (Warrant) tracken. Die Daten werden oft mit anderen Polizeibehörden geteilt.",
       "source": "EFF Street Level Surveillance",
       "url": "https://sls.eff.org/technologies/automated-license-plate-readers-alprs"
     },
     "ip-address": {
       "term": "IP-Adresse",
-      "definition": "Eine Nummer, die deine Internetverbindung identifiziert, ähnlich wie deine Wohnadresse im Internet. Jede Website und App, mit der du dich verbindest, kann sie sehen. Eine IP-Adresse lässt sich oft auf dich persönlich zurückführen. Mit einem Gerichtsbeschluss kann dein Internetanbieter sie deinem Namen und Standort zuordnen. Ein VPN gibt dir eine IP-Adresse, die von Tausenden Menschen geteilt wird, sodass deine Aktivitäten schwerer zuzuordnen sind.",
+      "definition": "Eine Nummer, die deine Internetverbindung identifiziert, so ähnlich wie deine Wohnadresse im Internet. Jede Website und jede App, mit der du dich verbindest, kann sie sehen. Eine IP-Adresse kann oft direkt auf dich zurückführen. Mit einem Gerichtsbeschluss kann dein Internetanbieter sie deinem Namen und Standort zuordnen. Ein VPN gibt dir eine IP-Adresse, die Tausende Leute gemeinsam nutzen, sodass deine Aktivitäten schwerer zuzuordnen sind.",
       "source": "VPNs für Aktivist*innen",
       "url": "/vpn/"
     },
     "vpn": {
       "term": "VPN (Virtual Private Network)",
-      "definition": "Eine App auf deinem Handy oder Computer, die deinen gesamten Internetverkehr über ihre Server umleitet und verschlüsselt. Das verbirgt dein Surfverhalten vor deinem Internetanbieter und deine [IP-Adresse](term:ip-address) vor den Websites, die du besuchst. Es verbirgt nicht, wer du bist, vor Websites und Apps, bei denen du angemeldet bist. Und es bietet weder völlige Anonymität noch umfassende Internetsicherheit.",
+      "definition": "Eine App auf deinem Handy oder Computer, die deinen gesamten Internetverkehr verschlüsselt und über ihre Server umleitet. So bleibt dein Surfen vor deinem Internetanbieter verborgen, und deine [IP-Adresse](term:ip-address) bleibt vor den Websites verborgen, die du besuchst. Es verbirgt aber nicht, wer du bist, vor Seiten und Apps, bei denen du eingeloggt bist. Und es bietet weder totale Anonymität noch umfassende Sicherheit im Internet.",
       "source": "VPNs für Aktivist*innen",
       "url": "/vpn/"
     },
     "browser-fingerprinting": {
       "term": "Browser-Fingerprinting",
-      "definition": "Eine Methode, dich anhand der einzigartigen Kombination deiner Browsereinstellungen wie Bildschirmgröße, Schriftarten und Sprache zu verfolgen. Sie funktioniert auch, wenn du Cookies löschst oder ein [VPN](term:vpn) nutzt. Der [Tor Browser](https://www.torproject.org/download/) ist so konzipiert, dass der Fingerabdruck aller Nutzenden gleich aussieht.",
+      "definition": "Eine Methode, dich über die einzigartige Kombination deiner Browsereinstellungen zu tracken, etwa Bildschirmgröße, Schriftarten und Sprache. Das funktioniert sogar, wenn du deine Cookies löschst oder ein [VPN](term:vpn) nutzt. [Tor Browser](https://www.torproject.org/download/) ist so gebaut, dass der Fingerabdruck bei allen gleich aussieht.",
       "source": "EFF Surveillance Self-Defense",
       "url": "https://ssd.eff.org/module/what-fingerprinting"
     },
     "warrant-subpoena": {
-      "term": "Durchsuchungsbeschluss vs. Vorladung (Warrant vs. Subpoena)",
-      "definition": "Beides sind rechtliche Anordnungen, die ein Unternehmen zwingen können, deine Daten herauszugeben. Ein Durchsuchungsbeschluss (Warrant) muss von einer Richterin oder einem Richter unterschrieben sein, die oder der einen hinreichenden Tatverdacht sieht, und er kann der Polizei auch erlauben, dein Zuhause oder Handy zu durchsuchen. Viele Vorladungen (Subpoenas) brauchen gar keine richterliche Entscheidung, geben den Ermittelnden dafür aber nicht so viel Zugriff auf Informationen. ICE nutzt oft „administrative warrants“, die von einem ICE-Beamten statt von einem Gericht unterschrieben werden. Sie geben ihnen nicht das Recht, ohne deine Erlaubnis dein Zuhause zu betreten."
+      "term": "Warrant vs. Subpoena (Durchsuchungsbeschluss vs. Herausgabeanordnung)",
+      "definition": "Beides sind rechtliche Anordnungen, die ein Unternehmen zwingen können, deine Daten herauszugeben. Ein Warrant (Durchsuchungsbeschluss) muss von einer Richterin oder einem Richter unterschrieben werden, die bzw. der einen hinreichenden Tatverdacht (\"probable cause\") sieht. Damit können die Cops auch deine Wohnung oder dein Handy durchsuchen. Viele Subpoenas brauchen gar keine richterliche Unterschrift, geben den Ermittelnden aber auch nicht Zugriff auf so viele Informationen. ICE nutzt oft sogenannte \"administrative warrants\", die von ICE-Beamt*innen unterschrieben sind, nicht von einem Gericht. Die geben ihnen nicht das Recht, ohne deine Erlaubnis deine Wohnung zu betreten."
     },
     "jail-support": {
-      "term": "Jail Support (Knastbetreuung)",
-      "definition": "Eine unterstützende Rolle bei einer Aktion oder einem Protest, bei dem Festnahmen möglich sind. Diese Menschen unterstützen Festgenommene während und nach einer Aktion. Sie halten fest, wer festgenommen wurde, bleiben in Kontakt mit Anwält*innen, warten vor dem Gefängnis und bringen den Menschen nach ihrer Freilassung ihre Handys, Essen und eine Mitfahrgelegenheit nach Hause."
+      "term": "Jail Support (Gefangenen-Support)",
+      "definition": "Eine unterstützende Rolle bei Aktionen oder Protesten, bei denen Festnahmen möglich sind. Diese Leute unterstützen Festgenommene während und nach einer Aktion. Sie behalten im Blick, wer festgenommen wurde, halten Kontakt zu Anwält*innen, warten vor dem Gefängnis und bringen den Leuten nach ihrer Freilassung ihre Handys, Essen und eine Mitfahrgelegenheit nach Hause."
     }
   }
 }

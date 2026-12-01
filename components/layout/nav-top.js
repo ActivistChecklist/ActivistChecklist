@@ -24,6 +24,8 @@ import {
 import { cn } from '@/lib/utils';
 import { createIntlTranslator, translateMainNavigation } from '@/lib/navigation-i18n';
 import ChecklistsMenu from '@/components/layout/ChecklistsMenu';
+import MobileNavLinks from '@/components/layout/MobileNavLinks';
+import NoScriptMenu from '@/components/layout/NoScriptMenu';
 import NewTabMarker from '@/components/layout/NewTabMarker';
 
 const TopNav = ({ hideOnScroll = false, maxWidth }) => {
@@ -92,13 +94,14 @@ const TopNav = ({ hideOnScroll = false, maxWidth }) => {
         <div className={cn(maxWidth, 'mx-auto px-4')}>
           <div className="flex h-14 items-center justify-between">
             <div className="flex min-w-0 items-center topnav:shrink-0">
+              <NoScriptMenu items={translatedMainNav} pathname={pathname} />
               <Sheet>
                 <SheetTrigger asChild>
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="topnav:hidden -ml-2 mr-2 shrink-0 text-foreground hover:text-foreground/80"
-                    aria-label="Open navigation menu"
+                    className="topnav:hidden no-js:hidden -ml-2 mr-2 shrink-0 text-foreground hover:text-foreground/80"
+                    aria-label={t('nav.openMenu')}
                   >
                     <Menu className="h-6 w-6" aria-hidden="true" />
                   </Button>
@@ -122,70 +125,7 @@ const TopNav = ({ hideOnScroll = false, maxWidth }) => {
                     <LanguageSwitcher />
                     <DarkModeToggle className="h-9 w-9 hover:bg-muted" />
                   </div>
-                  <nav className="flex flex-col">
-                    {translatedMainNav.map((item) =>
-                      item.type === 'link' ? (
-                        <Link
-                          key={item.key}
-                          href={item.href}
-                          className={cn(
-                            'text-lg font-semibold border-l-2 border-l-transparent hover:border-l-foreground/20 pl-2 py-2',
-                            isNavItemActive(item, pathname) && 'border-primary',
-                          )}
-                        >
-                          {item.label}
-                        </Link>
-                      ) : (
-                        <div key={item.key} className="space-y-2">
-                          {item.href ? (
-                            <Link
-                              href={item.href}
-                              className={cn(
-                                'block text-lg font-semibold pl-2 py-2 border-l-2 border-l-transparent hover:border-l-foreground/20',
-                                isNavItemActive(item, pathname) && 'border-link text-link',
-                              )}
-                            >
-                              {item.label}
-                            </Link>
-                          ) : (
-                            // A menu with no landing page of its own (Resources) gets a plain
-                            // heading, in the body font so it matches the linked labels.
-                            <h3
-                              className={cn(
-                                'font-body text-lg font-semibold pl-2 py-2 border-l-2 border-l-transparent',
-                                isNavItemActive(item, pathname) && 'border-link text-link',
-                              )}
-                            >
-                              {item.label}
-                            </h3>
-                          )}
-                          {item.key === 'checklists' ? (
-                            <ChecklistsMenu
-                              variant="mobile"
-                              pathname={pathname}
-                              footerLink={item.footerLink}
-                            />
-                          ) : (
-                            item.items.map((subItem) => (
-                              <Link
-                                key={subItem.key}
-                                href={subItem.href}
-                                className={cn(
-                                  'flex items-center gap-2 pl-4 py-1 text-md border-l-2 border-l-transparent hover:border-l-foreground/20',
-                                  isSubItemActive(subItem, pathname) &&
-                                    'border-link font-bold text-link',
-                                )}
-                              >
-                                {subItem.icon && <subItem.icon className="h-4 w-4" />}
-                                {subItem.title}
-                                {subItem.external && <NewTabMarker />}
-                              </Link>
-                            ))
-                          )}
-                        </div>
-                      ),
-                    )}
-                  </nav>
+                  <MobileNavLinks items={translatedMainNav} pathname={pathname} />
                 </SheetContent>
               </Sheet>
               <Link
@@ -214,7 +154,9 @@ const TopNav = ({ hideOnScroll = false, maxWidth }) => {
               </Link>
             </div>
             <div className="flex shrink-0 items-center gap-4 topnav:min-w-0 topnav:shrink">
-              <div className="hidden topnav:flex items-center space-x-4">
+              {/* Without scripts the dropdowns, search, language and theme buttons
+                  can't open, so only the NoScriptMenu button shows. */}
+              <div className="hidden topnav:flex no-js:hidden items-center space-x-4">
                 <NavigationMenu>
                   <NavigationMenuList>
                     {translatedMainNav.map((item, mainIndex) => (
@@ -315,7 +257,7 @@ const TopNav = ({ hideOnScroll = false, maxWidth }) => {
                   </NavigationMenuList>
                 </NavigationMenu>
               </div>
-              <div className="flex min-w-0 items-center md:gap-2">
+              <div className="flex min-w-0 items-center md:gap-2 no-js:hidden">
                 <Search variant="header" />
                 <LanguageSwitcher className="h-10 w-10 shrink-0 topnav:h-9 topnav:w-9" />
                 <DarkModeToggle className="-mr-2 h-10 w-10 shrink-0 hover:bg-muted topnav:mr-0 topnav:h-9 topnav:w-9" />

@@ -10,7 +10,8 @@ import { parseShowCount } from '@/lib/expandable-list';
  * A bullet list that shows its first few items and hides the rest behind a
  * "Show 4 more" button under the list. Opening it reveals the hidden items in
  * the same list, and the button (still under the list) becomes "Show less".
- * Hidden items stay in the HTML, so site search indexes them and print shows them.
+ * Hidden items stay in the HTML, so site search indexes them, and print and
+ * pages with scripts blocked show them.
  *
  * Usage in MDX (attribute values must be strings: MDX strips `{expressions}`):
  *   <ExpandableList show="2" label="Go deeper">
@@ -53,7 +54,7 @@ export default function ExpandableList({ show = '1', label, children }) {
           expanded || i < visibleCount
             ? item
             : React.cloneElement(item, {
-                className: cn(item.props.className, 'hidden print:list-item'),
+                className: cn(item.props.className, 'hidden print:list-item no-js:list-item'),
               }),
         )}
       </ul>
@@ -63,7 +64,7 @@ export default function ExpandableList({ show = '1', label, children }) {
         aria-controls={listId}
         onClick={() => setExpanded((open) => !open)}
         className={cn(
-          'print:hidden mt-2 mb-4 flex w-fit items-center rounded-sm cursor-pointer',
+          'print:hidden no-js:hidden mt-2 mb-4 flex w-fit items-center rounded-sm cursor-pointer',
           'text-sm font-medium text-link hover:underline',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
         )}

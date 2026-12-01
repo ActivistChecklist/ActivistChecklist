@@ -94,7 +94,7 @@ export default async function PassphraseGeneratorPage({ params }) {
 
         {/* Links to the generator from content use /passphrase/#generator, so a
             reader who is already on this page gets scrolled back up to it */}
-        <PassphraseGenerator anchorId="generator" />
+        <PassphraseGenerator variant="hero" anchorId="generator" />
 
         {/* role="note": the Alert component defaults to role="alert", which is
             for messages that need announcing right away */}
@@ -109,6 +109,9 @@ export default async function PassphraseGeneratorPage({ params }) {
             slug={ITEM_SLUG}
             frontmatter={serializeFrontmatter(item.frontmatter)}
             serializedBody={serializedBody}
+            // The item has its own small generator, and this page already
+            // shows the large one above it
+            hide={['PassphraseGenerator']}
           />
         )}
 

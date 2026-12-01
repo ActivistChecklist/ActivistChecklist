@@ -1,0 +1,35 @@
+---
+title: Verhindere, dass KI deinen Bildschirm liest, während du Signal nutzt
+preview: |
+  Hält deine Nachrichten privat, damit sie nicht von deinem Gerät weggeschickt und von KI verarbeitet werden
+---
+
+**Warum das wichtig ist:** KI-Assistenten, die in Handys und Computer eingebaut sind (wie Apples Siri AI und Googles Gemini), können inzwischen lesen, was auf deinem Bildschirm ist. Dadurch können deine Nachrichten dein Gerät verlassen und auf deren Servern landen. [Signal blockiert das inzwischen](https://signal.org/blog/protecting-your-privacy/): Auf iPhones mit iOS 27 werden Screenshots in der App blockiert. Auf Android schaltet Signal automatisch den Bildschirmschutz ein, wenn es erkennt, dass ein KI-Assistent den Bildschirm liest.
+
+<HowTo title="So schaltest du die KI-Blockierung in Signal ein">
+  <MenuPath>*iPhone:* (iOS 27 oder neuer) Öffne Signal > Tippe auf dein Profilbild > **Einstellungen** > **Datenschutz** > Aktiviere **Block Siri AI**</MenuPath>
+
+  <MenuPath>*Android:* Öffne Signal > Tippe auf dein Profilbild, um die **Einstellungen** zu öffnen > **Datenschutz** > Aktiviere **Bildschirmschutz**</MenuPath>
+</HowTo>
+
+<HowTo title="So blockierst du KI-Tools auf Betriebssystemebene, damit sie Signal nicht lesen können">
+  **iPhone:** Die Funktion zum Ausschließen von Apps blockiert mehr als nur KI-Screenshots, deshalb lohnt es sich, sie zu aktivieren.
+
+  <MenuPath>*iPhone:* (iOS 27.2 oder neuer) Öffne die App **Einstellungen** > **Siri** > **Excluded Apps** > **Add Apps** > Wähle **Signal** aus</MenuPath>
+
+  **Mac:** Signal Desktop für Mac hat keinen Standardschutz (anders als auf dem iPhone), deshalb ist diese Einstellung der wichtigste Weg, deine Nachrichten zu schützen.
+
+  <MenuPath>*Mac:* **Systemeinstellungen** > **Siri** > **Excluded Apps** > Füge **Signal** hinzu</MenuPath>
+
+  **Android Gemini:** Bei Gemini kannst du nicht einzelne Apps vom Bildschirmlesen ausschließen. Diese Einstellung schaltet das Bildschirmlesen deshalb für alle Apps aus.
+
+  <MenuPath>*Android:* Öffne die App **Gemini** > **Settings** > **Device controls** > **Screen context** > Schalte **Use screen and app data** aus</MenuPath>
+
+  **Windows:** **Recall** ist eine Funktion auf manchen neueren PCs, die alle paar Sekunden Screenshots von deinem Bildschirm macht. Wenn du in den Einstellungen nichts zu **Recall & Momentaufnahmen** findest, hat dein PC kein Recall.
+
+  <MenuPath>*Windows:* Signal Desktop > **Einstellungen** > **Datenschutz** > **Bildschirmschutz** > Aktiviere **Bildschirmschutz**. (Das verhindert, dass Recall und andere Screenshot-Tools das Signal-Fenster aufnehmen. Unter Windows 11 ist das standardmäßig aktiviert.)</MenuPath>
+
+  <MenuPath>*Windows:* *Recall ausschalten:* **Einstellungen** > **Datenschutz und Sicherheit** > **Recall & Momentaufnahmen** > Schalte **Momentaufnahmen speichern** aus. Lösche auf derselben Seite alle Momentaufnahmen, die Recall schon gespeichert hat.</MenuPath>
+
+  <MenuPath>*Windows:* *Recall komplett entfernen (optional):* Öffne das **Start**-Menü > suche nach **Windows-Features aktivieren oder deaktivieren** > Entferne das Häkchen bei **Recall**</MenuPath>
+</HowTo>
