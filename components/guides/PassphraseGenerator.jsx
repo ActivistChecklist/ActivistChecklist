@@ -14,6 +14,7 @@ import { useChecklistItem } from '@/contexts/ChecklistItemContext';
 import { useAnalytics } from '@/hooks/use-analytics';
 import { useIsPrinting } from '@/hooks/use-is-printing';
 import { cn } from '@/lib/utils';
+import NoScriptNotice from '@/components/NoScriptNotice';
 import {
   DEFAULT_OPTIONS,
   DEFAULT_WORD_COUNT,
@@ -70,16 +71,10 @@ const SEGMENT_CLASSES =
   'grid h-10 min-w-11 place-items-center rounded-md px-2.5 font-heading font-bold text-foreground transition-colors peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary peer-[:not(:checked):hover]:bg-muted';
 
 // Same as PasscodeGenerator: without JavaScript no passphrase can be made, so
-// hide the generator rather than leave buttons that do nothing.
+// the generator hides under `no-js:` and NoScriptNotice says why.
 // The list size travels with the draw, so the strength shown always matches
 // the words on screen, even while a newly picked list is still loading.
 const makeDraw = (words, n) => ({ ...drawPassphrase(words, n), listSize: words.length });
-
-const hideWithoutJs = (
-  <noscript>
-    <style>{'[data-passphrase-generator]{display:none}'}</style>
-  </noscript>
-);
 
 /**
  * The words with their separators, as plain text so a selection copies
@@ -668,136 +663,142 @@ export default function PassphraseGenerator({ variant = 'inline', anchorId }) {
   // step short.
   if (!isHero) {
     return (
-      <div
-        data-passphrase-generator
-        data-pagefind-ignore
-        className="not-prose mb-1 mt-3 grid w-full max-w-xl gap-2 print:hidden"
-      >
-        {hideWithoutJs}
-        {/* A group, not a section: a landmark for every generator in a
+      <>
+        <NoScriptNotice className="mb-1 mt-3 max-w-xl" />
+        <div
+          data-passphrase-generator
+          data-pagefind-ignore
+          className="not-prose mb-1 mt-3 grid w-full max-w-xl gap-2 print:hidden no-js:hidden"
+        >
+          {/* A group, not a section: a landmark for every generator in a
             guide would crowd the page's landmark list */}
-        <div role="group" aria-labelledby={`${id}-label`} className={INLINE_CARD_CLASSES}>
-          {label}
-          <div className="relative flex min-h-12 items-center gap-1 rounded-lg border border-primary/20 bg-muted pl-3.5">
-            {copiedPill}
-            <div
-              {...clickToCopyProps}
-              className={cn('min-w-0 flex-1 py-2.5', clickToCopy && 'cursor-pointer')}
-            >
-              {phrase('block min-h-7 text-lg sm:text-xl')}
+          <div role="group" aria-labelledby={`${id}-label`} className={INLINE_CARD_CLASSES}>
+            {label}
+            <div className="relative flex min-h-12 items-center gap-1 rounded-lg border border-primary/20 bg-muted pl-3.5">
+              {copiedPill}
+              <div
+                {...clickToCopyProps}
+                className={cn('min-w-0 flex-1 py-2.5', clickToCopy && 'cursor-pointer')}
+              >
+                {phrase('block min-h-7 text-lg sm:text-xl')}
+              </div>
+              {announcement}
+              <GeneratorRefreshButton
+                label={t('passphraseGenerator.newPassphrase')}
+                onClick={refresh}
+                disabled={!draw}
+              >
+                {refreshIcon}
+              </GeneratorRefreshButton>
             </div>
-            {announcement}
-            <GeneratorRefreshButton
-              label={t('passphraseGenerator.newPassphrase')}
-              onClick={refresh}
-              disabled={!draw}
-            >
-              {refreshIcon}
-            </GeneratorRefreshButton>
+            {shortWarning}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5">
+              {countPicker}
+              {copyButton}
+              <Link href={MORE_OPTIONS_HREF} className="link text-sm">
+                {t('passphraseGenerator.moreOptions')}
+              </Link>
+            </div>
+            {copiedAnnouncement}
           </div>
-          {shortWarning}
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5">
-            {countPicker}
-            {copyButton}
-            <Link href={MORE_OPTIONS_HREF} className="link text-sm">
-              {t('passphraseGenerator.moreOptions')}
-            </Link>
-          </div>
-          {copiedAnnouncement}
+          <p className="m-0 flex items-start gap-2 px-1 text-sm text-muted-foreground">
+            <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>{t('passphraseGenerator.privacyInline')}</span>
+          </p>
         </div>
-        <p className="m-0 flex items-start gap-2 px-1 text-sm text-muted-foreground">
-          <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span>{t('passphraseGenerator.privacyInline')}</span>
-        </p>
-      </div>
+      </>
     );
   }
 
   return (
-    <div
-      id={anchorId}
-      data-passphrase-generator
-      data-pagefind-ignore
-      className="not-prose mx-auto grid w-full max-w-2xl gap-3.5 print:hidden"
-    >
-      {hideWithoutJs}
-      <section
-        aria-labelledby={`${id}-label`}
-        className="grid justify-items-center gap-4 rounded-2xl border border-primary/20 bg-card p-4 shadow-sm sm:p-6"
+    <>
+      <NoScriptNotice className="mx-auto max-w-2xl" />
+      <div
+        id={anchorId}
+        data-passphrase-generator
+        data-pagefind-ignore
+        className="not-prose mx-auto grid w-full max-w-2xl gap-3.5 print:hidden no-js:hidden"
       >
-        {label}
-        <div
-          {...clickToCopyProps}
-          className={cn(
-            'relative grid min-h-[6.25rem] w-full place-items-center rounded-xl border border-primary/20 bg-muted px-3 py-4 transition-colors sm:min-h-[7.5rem] sm:px-6',
-            clickToCopy && 'cursor-pointer hover:border-primary/60',
-          )}
+        <section
+          aria-labelledby={`${id}-label`}
+          className="grid justify-items-center gap-4 rounded-2xl border border-primary/20 bg-card p-4 shadow-sm sm:p-6"
         >
-          {copiedPill}
-          {phrase('text-center text-2xl sm:text-[2rem]')}
-          {announcement}
-        </div>
-        {strengthMeter}
-        {shortWarning}
-        <Collapsible
-          open={optionsOpen}
-          onOpenChange={setOptionsOpen}
-          className="grid w-full justify-items-center gap-4"
-        >
-          {/* One row: actions on the left, settings on the right. On phones it
+          {label}
+          <div
+            {...clickToCopyProps}
+            className={cn(
+              'relative grid min-h-[6.25rem] w-full place-items-center rounded-xl border border-primary/20 bg-muted px-3 py-4 transition-colors sm:min-h-[7.5rem] sm:px-6',
+              clickToCopy && 'cursor-pointer hover:border-primary/60',
+            )}
+          >
+            {copiedPill}
+            {phrase('text-center text-2xl sm:text-[2rem]')}
+            {announcement}
+          </div>
+          {strengthMeter}
+          {shortWarning}
+          <Collapsible
+            open={optionsOpen}
+            onOpenChange={setOptionsOpen}
+            className="grid w-full justify-items-center gap-4"
+          >
+            {/* One row: actions on the left, settings on the right. On phones it
             wraps into those two groups, with Copy and Options as icons. */}
-          <div className="flex w-full flex-wrap items-center justify-center gap-x-3 gap-y-2.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <Button
-                type="button"
-                onClick={refresh}
-                disabled={!draw}
-                className={TOOLBAR_BUTTON_CLASSES}
-              >
-                {refreshIcon}
-                {t('passphraseGenerator.newPassphrase')}
-              </Button>
-              {copyButton}
-            </div>
-            <div aria-hidden="true" className="hidden h-6 w-px bg-border md:block" />
-            <div className="flex flex-wrap items-center gap-2">
-              {countPicker}
-              <CollapsibleTrigger asChild>
+            <div className="flex w-full flex-wrap items-center justify-center gap-x-3 gap-y-2.5">
+              <div className="flex flex-wrap items-center gap-2">
                 <Button
                   type="button"
-                  variant="outline"
-                  title={t('passphraseGenerator.options')}
-                  className={cn(
-                    TOOLBAR_BUTTON_CLASSES,
-                    'px-3 data-[state=open]:bg-accent data-[state=open]:text-accent-foreground sm:px-3.5',
-                  )}
+                  onClick={refresh}
+                  disabled={!draw}
+                  className={TOOLBAR_BUTTON_CLASSES}
                 >
-                  <SlidersHorizontal aria-hidden="true" />
-                  <span className="sr-only sm:not-sr-only">{t('passphraseGenerator.options')}</span>
+                  {refreshIcon}
+                  {t('passphraseGenerator.newPassphrase')}
                 </Button>
-              </CollapsibleTrigger>
+                {copyButton}
+              </div>
+              <div aria-hidden="true" className="hidden h-6 w-px bg-border md:block" />
+              <div className="flex flex-wrap items-center gap-2">
+                {countPicker}
+                <CollapsibleTrigger asChild>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    title={t('passphraseGenerator.options')}
+                    className={cn(
+                      TOOLBAR_BUTTON_CLASSES,
+                      'px-3 data-[state=open]:bg-accent data-[state=open]:text-accent-foreground sm:px-3.5',
+                    )}
+                  >
+                    <SlidersHorizontal aria-hidden="true" />
+                    <span className="sr-only sm:not-sr-only">
+                      {t('passphraseGenerator.options')}
+                    </span>
+                  </Button>
+                </CollapsibleTrigger>
+              </div>
+              {copiedAnnouncement}
             </div>
-            {copiedAnnouncement}
-          </div>
-          {optionsPanel}
-        </Collapsible>
-      </section>
-      <p className="m-0 flex items-start gap-2 px-1 text-sm text-muted-foreground">
-        <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        <span>
-          {t.rich('passphraseGenerator.privacy', {
-            // The password manager checklist item is pinned open further down
-            // /passphrase/, so jump to it there. A bare hash keeps the reader
-            // on the current page in every locale, so this isn't the Link
-            // component.
-            link: (chunks) => (
-              <a href="#password-manager" className="link">
-                {chunks}
-              </a>
-            ),
-          })}
-        </span>
-      </p>
-    </div>
+            {optionsPanel}
+          </Collapsible>
+        </section>
+        <p className="m-0 flex items-start gap-2 px-1 text-sm text-muted-foreground">
+          <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>
+            {t.rich('passphraseGenerator.privacy', {
+              // The password manager checklist item is pinned open further down
+              // /passphrase/, so jump to it there. A bare hash keeps the reader
+              // on the current page in every locale, so this isn't the Link
+              // component.
+              link: (chunks) => (
+                <a href="#password-manager" className="link">
+                  {chunks}
+                </a>
+              ),
+            })}
+          </span>
+        </p>
+      </div>
+    </>
   );
 }

@@ -228,21 +228,23 @@ const ChecklistItem = ({
   return (
     <Card
       ref={cardRef}
+      // The open look lives on `item-open:` classes (styles/globals.css), which
+      // also apply with scripts blocked, where every item shows open.
+      data-item-open={expanded ? '' : undefined}
       className={cn(
         'checklist-item',
         'transform mb-0 shadow-none bg-none rounded-none border-muted border-b-0 border-r-0 border-l-0 border-t',
         'hover:z-20 relative',
         !expanded && !isChecked && 'hover:bg-muted/40',
-        expanded && 'mb-4 rounded-lg border-transparent',
-        expanded && 'bg-muted',
+        'item-open:mb-4 item-open:rounded-lg item-open:border-transparent item-open:bg-muted',
         '[transition:margin_300ms,border-radius_300ms,border_300ms,box-shadow_300ms]',
       )}
     >
       <CardHeader
         className={cn(
           'p-3 pl-3 md:pl-5 print:break-after-avoid',
-          !alwaysExpanded && 'cursor-pointer',
-          expanded && 'rounded-t-lg',
+          !alwaysExpanded && 'cursor-pointer no-js:cursor-auto',
+          'in-item-open:rounded-t-lg',
         )}
         aria-expanded={alwaysExpanded ? undefined : expanded}
         onClick={alwaysExpanded ? undefined : toggleExpanded}
@@ -253,7 +255,8 @@ const ChecklistItem = ({
             {itemType === 'info' ? (
               <InfoItemIcon />
             ) : (
-              <div onClick={(e) => e.stopPropagation()}>
+              // Without scripts the box can't be ticked, so keep its space but hide it
+              <div onClick={(e) => e.stopPropagation()} className="no-js:invisible">
                 <Checkbox
                   checked={isChecked}
                   onCheckedChange={handleCheckboxChange}
@@ -318,7 +321,7 @@ const ChecklistItem = ({
                     'text-muted-foreground hover:text-primary',
                     expanded && 'text-primary',
                     'transition-[background-color,color] duration-300 ease-out',
-                    'print:hidden',
+                    'print:hidden no-js:hidden',
                     isChecked && `opacity-${checkedOpacity}`,
                   )}
                 >
@@ -346,7 +349,7 @@ const ChecklistItem = ({
                   'flex h-9 w-full justify-start gap-2 px-2 sm:hidden',
                   '-ml-2',
                   'text-muted-foreground hover:bg-primary/10 hover:text-muted-foreground',
-                  'print:hidden',
+                  'print:hidden no-js:hidden',
                   enableTransitions ? 'transition-colors duration-300' : 'transition-none',
                   isChecked && `opacity-${checkedOpacity}`,
                 )}
@@ -373,7 +376,8 @@ const ChecklistItem = ({
           enableTransitions ? 'transition-all duration-300' : 'transition-none',
           expanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
           // Print every item open: a printed checklist is read, not clicked.
-          'print:grid-rows-[1fr]',
+          // Same without scripts, since nothing could open it.
+          'print:grid-rows-[1fr] no-js:grid-rows-[1fr]',
           isChecked && `opacity-${checkedOpacity}`,
         )}
       >
@@ -409,7 +413,7 @@ const ChecklistItem = ({
               <div
                 data-pagefind-ignore
                 className={cn(
-                  'pt-4 border-muted-foreground/20 print:hidden',
+                  'pt-4 border-muted-foreground/20 print:hidden no-js:hidden',
                   'flex flex-row items-center gap-3',
                   'w-full',
                 )}

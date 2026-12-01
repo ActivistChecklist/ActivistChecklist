@@ -14,6 +14,7 @@ import FamilyCategorySelector from './FamilyCategorySelector';
 import ResultCard from './ResultCard';
 import { UpdateCheckerSurfaceProvider } from './checker-surface';
 import PageNotices from '@/components/layout/PageNotices';
+import NoScriptNotice from '@/components/NoScriptNotice';
 
 // Snapshot is regenerated daily by the cron prebuild. Anything older than this
 // has missed at least a few cron windows — surface a warning so users know the
@@ -161,7 +162,12 @@ export function UpdateChecker({ inline = false }) {
     return (
       <div className={inline ? 'space-y-4' : 'space-y-6'}>
         {inline ? null : <PageHero />}
-        <LoadingSkeleton label={t('updates.loading')} />
+        {/* The server renders this state, so it is what readers with scripts
+            blocked see: the notice instead of a skeleton that never fills in. */}
+        {inline ? null : <NoScriptNotice />}
+        <div className="no-js:hidden">
+          <LoadingSkeleton label={t('updates.loading')} />
+        </div>
       </div>
     );
   }

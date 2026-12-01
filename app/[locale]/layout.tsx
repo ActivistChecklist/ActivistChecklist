@@ -11,6 +11,7 @@ import {
   type ReviewCommentsProviderProps,
 } from '@activistchecklist/react-review-comments';
 import ReviewCommentsDbStatusLogger from '@/components/review-comments/ReviewCommentsDbStatusLogger';
+import RemoveNoJsClass from '@/components/layout/RemoveNoJsClass';
 import '@/styles/globals.css';
 
 export function generateStaticParams() {
@@ -31,8 +32,17 @@ export default async function LocaleLayout({ children, params }) {
   } satisfies Pick<ReviewCommentsProviderProps, 'enabled'>;
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} className="no-js" suppressHydrationWarning>
       <head>
+        {/* Runs before the body paints, so readers with scripts on never see the
+            no-js styles. With scripts blocked the class stays; see the no-js
+            variant in styles/globals.css. RemoveNoJsClass covers the client
+            remount when the language changes. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.remove('no-js')",
+          }}
+        />
         {/* Preload the font weights every page renders heavily — Source Sans 3
             400 for body copy, Libre Franklin 600 (font-semibold, e.g. HowTo
             titles) and 700 (default heading bold) for headings. Without preload
@@ -71,6 +81,7 @@ export default async function LocaleLayout({ children, params }) {
         />
       </head>
       <body className="min-h-screen bg-background font-body antialiased">
+        <RemoveNoJsClass />
         <AnnouncementProvider value={announcement}>
           <NextIntlClientProvider locale={locale} messages={messages}>
             <ThemeProvider attribute="class" defaultTheme="system" enableSystem>

@@ -47,8 +47,10 @@ const TableOfContentsContext = createContext({
   setTocLeadScrollTargetId: () => {},
 });
 
-export function TableOfContentsProvider({ children }) {
-  const [headers, setHeaders] = useState([]);
+export function TableOfContentsProvider({ children, initialHeaders = [] }) {
+  // Server-rendered list first (works with scripts blocked); the TOC sidebar
+  // replaces it with the headings it finds on the page once scripts run.
+  const [headers, setHeaders] = useState(initialHeaders);
   const [activeId, setActiveId] = useState('');
   const [tocLeadScrollTargetId, setTocLeadScrollTargetId] = useState(null);
 

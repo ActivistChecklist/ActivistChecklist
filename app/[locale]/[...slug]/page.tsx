@@ -9,6 +9,7 @@ import Guide from '@/components/guides/Guide';
 import ContentPage from '@/components/pages/Page';
 import { ChecklistItemsProvider } from '@/contexts/ChecklistItemsContext';
 import { serializeMdx } from '@/lib/serialize-mdx';
+import { createTocState } from '@/lib/mdx-toc-headings';
 import { firstChecklistSectionSlug, splitGuideBodyForCta } from '@/lib/inline-cta-split';
 import {
   getRouteTranslationStatus,
@@ -212,7 +213,10 @@ export default async function SlugPage({ params }) {
       firstSectionIndex === -1 ? content : content.slice(0, firstSectionIndex).trim();
     const sectionContent = firstSectionIndex === -1 ? '' : content.slice(firstSectionIndex).trim();
 
-    const serializedIntro = introContent ? await serializeMdx(introContent) : null;
+    // One state for the whole body, in page order, so heading ids stay unique
+    // and toc.headings lists them as they appear (see lib/mdx-toc-headings.js).
+    const toc = createTocState();
+    const serializedIntro = introContent ? await serializeMdx(introContent, { toc }) : null;
 
     // Split body around the auto-inserted inline CTA. Suppressed when the
     // guide frontmatter opts out or the body already contains a manual <InlineCta />.
@@ -221,8 +225,8 @@ export default async function SlugPage({ params }) {
       ? { beforeCta: sectionContent, afterCta: '', didSplit: false }
       : splitGuideBodyForCta(sectionContent);
     const checklistAnchor = firstChecklistSectionSlug(sectionContent);
-    const serializedBodyBeforeCta = beforeCta ? await serializeMdx(beforeCta) : null;
-    const serializedBodyAfterCta = afterCta ? await serializeMdx(afterCta) : null;
+    const serializedBodyBeforeCta = beforeCta ? await serializeMdx(beforeCta, { toc }) : null;
+    const serializedBodyAfterCta = afterCta ? await serializeMdx(afterCta, { toc }) : null;
     const showInlineCta = didSplit && !hideInlineCta;
 
     // Resolve all referenced checklist items
@@ -280,6 +284,7 @@ export default async function SlugPage({ params }) {
     }
 
     const guideFm = serializeFrontmatter(frontmatter);
+    const guideTocDepth = normalizeTocDepth(guideFm.tocDepth);
 
     const guideImageUrl = resolveOgImageUrl(guideFm, slug, baseUrl, ogCard);
     const howToGraph = TOP_GUIDE_SLUGS.includes(slug)
@@ -305,8 +310,9 @@ export default async function SlugPage({ params }) {
     return (
       <Layout
         sidebarType="toc"
-        tocDepth={normalizeTocDepth(guideFm.tocDepth)}
+        tocDepth={guideTocDepth}
         tocPageTitle={guideFm.title}
+        initialHeaders={toc.headings.filter((h) => h.level <= guideTocDepth)}
       >
         <JsonLd data={guideGraph} />
         <Guide
@@ -334,7 +340,8 @@ export default async function SlugPage({ params }) {
 
     // Pages do not get the auto-inserted newsletter CTA (guides do). Editors can
     // still place a manual <InlineCta /> in the page body if they want one.
-    const serializedBody = content ? await serializeMdx(content) : null;
+    const toc = createTocState();
+    const serializedBody = content ? await serializeMdx(content, { toc }) : null;
 
     // Resolve any checklist items embedded in the page via <ChecklistItem slug="…" />
     const pageItemSlugs = extractChecklistItems(content);
@@ -374,6 +381,7 @@ export default async function SlugPage({ params }) {
 
     const fm = serializeFrontmatter(frontmatter);
     const pageSidebarType = fm.showToc === true ? 'toc' : 'navigation';
+    const pageTocDepth = normalizeTocDepth(fm.tocDepth);
 
     const pageGraph = buildContentPageGraph({
       baseUrl,
@@ -387,8 +395,9 @@ export default async function SlugPage({ params }) {
     return (
       <Layout
         sidebarType={pageSidebarType}
-        tocDepth={normalizeTocDepth(fm.tocDepth)}
+        tocDepth={pageTocDepth}
         tocPageTitle={fm.title}
+        initialHeaders={toc.headings.filter((h) => h.level <= pageTocDepth)}
       >
         <JsonLd data={pageGraph} />
         <ChecklistItemsProvider items={pageChecklistItems}>
