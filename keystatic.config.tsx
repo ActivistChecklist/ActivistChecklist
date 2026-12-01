@@ -531,6 +531,20 @@ const passcodeGeneratorComponent = block({
   },
 });
 
+/** Random passphrase made in the reader's browser (components/guides/PassphraseGenerator.jsx). */
+const passphraseGeneratorComponent = block({
+  label: 'Passphrase generator',
+  description: "Random 5 to 8-word passphrase, made in the reader's browser",
+  schema: {},
+  ContentView() {
+    return (
+      <div style={{ fontSize: 13, color: '#64748b' }}>
+        🔑 Passphrase generator (hidden in print)
+      </div>
+    );
+  },
+});
+
 /** The /updates/ checker, inline in a checklist item (components/updates/InlineUpdateChecker.jsx). */
 const updateCheckerComponent = block({
   label: 'Update checker',
@@ -1022,6 +1036,7 @@ export default config({
             ...contentComponents,
             Badge: badgeComponent,
             PasscodeGenerator: passcodeGeneratorComponent,
+            PassphraseGenerator: passphraseGeneratorComponent,
             UpdateChecker: updateCheckerComponent,
           },
         }),

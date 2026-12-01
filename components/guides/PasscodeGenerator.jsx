@@ -5,6 +5,7 @@ import { flushSync } from 'react-dom';
 import { useTranslations } from 'next-intl';
 import { Lock, RefreshCw, TriangleAlert } from 'lucide-react';
 import Link from '@/components/Link';
+import GeneratorRefreshButton from '@/components/guides/GeneratorRefreshButton';
 import { Button } from '@/components/ui/button';
 import { useAnalytics } from '@/hooks/use-analytics';
 import { useIsPrinting } from '@/hooks/use-is-printing';
@@ -181,17 +182,21 @@ export default function PasscodeGenerator({ variant = 'inline' }) {
       </p>
     );
 
+  // The inline note is one sentence, like the inline PassphraseGenerator's,
+  // since the checklist item's own steps cover saving and writing it down
   const privacyNote = (className) => (
     <p className={cn('m-0 flex items-start gap-2 text-sm text-muted-foreground', className)}>
       <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       <span>
-        {t.rich('passcodeGenerator.privacy', {
-          link: (chunks) => (
-            <Link href="/essentials/#password-manager" className="link">
-              {chunks}
-            </Link>
-          ),
-        })}
+        {variant === 'hero'
+          ? t.rich('passcodeGenerator.privacy', {
+              link: (chunks) => (
+                <Link href="/essentials/#password-manager" className="link">
+                  {chunks}
+                </Link>
+              ),
+            })
+          : t('passcodeGenerator.privacyInline')}
       </span>
     </p>
   );
@@ -246,61 +251,59 @@ export default function PasscodeGenerator({ variant = 'inline' }) {
     );
   }
 
+  // The same card as the inline PassphraseGenerator (INLINE_CARD_CLASSES
+  // there), so the two look alike inside checklist items
   return (
     <div
       data-passcode-generator
       data-pagefind-ignore
-      className="not-prose mt-3 mb-1 grid gap-2 print:hidden"
+      className="not-prose mb-1 mt-3 grid w-full max-w-xl gap-2 print:hidden"
     >
       {hideWithoutJs}
-      <span
-        id={`${id}-label`}
-        className="font-heading text-xs font-bold uppercase tracking-wider text-muted-foreground"
-      >
-        {t('passcodeGenerator.label')}
-      </span>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5">
-        <div
-          role="group"
-          aria-labelledby={`${id}-label`}
-          className="inline-flex min-h-12 items-center gap-0.5 rounded-lg border border-primary/20 bg-muted pl-3.5"
+      <div className="grid gap-3 rounded-xl border border-primary/20 bg-card p-3 shadow-sm sm:p-4">
+        <span
+          id={`${id}-label`}
+          className="font-heading text-xs font-bold uppercase tracking-wider text-muted-foreground"
         >
-          {/* An invisible longest code shares the grid cell, so the box is
+          {t('passcodeGenerator.label')}
+        </span>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5">
+          <div
+            role="group"
+            aria-labelledby={`${id}-label`}
+            className="inline-flex min-h-12 items-center gap-0.5 rounded-lg border border-primary/20 bg-muted pl-3.5"
+          >
+            {/* An invisible longest code shares the grid cell, so the box is
               always 10 digits wide and the controls don't move when the
               reader switches length */}
-          <span
-            translate="no"
-            aria-hidden="true"
-            className="grid font-mono text-xl font-semibold tabular-nums tracking-wide text-foreground sm:text-2xl"
-          >
-            <span className="invisible col-start-1 row-start-1 flex flex-wrap gap-x-[0.4em]">
-              <DigitGroups digits={LONGEST_PLACEHOLDER} />
-            </span>
             <span
-              key={codeKey}
-              className={cn(
-                'col-start-1 row-start-1 flex flex-wrap gap-x-[0.4em] justify-self-start',
-                codeClasses,
-              )}
+              translate="no"
+              aria-hidden="true"
+              className="grid font-mono text-xl font-semibold tabular-nums tracking-wide text-foreground sm:text-2xl"
             >
-              {shownDigits}
+              <span className="invisible col-start-1 row-start-1 flex flex-wrap gap-x-[0.4em]">
+                <DigitGroups digits={LONGEST_PLACEHOLDER} />
+              </span>
+              <span
+                key={codeKey}
+                className={cn(
+                  'col-start-1 row-start-1 flex flex-wrap gap-x-[0.4em] justify-self-start',
+                  codeClasses,
+                )}
+              >
+                {shownDigits}
+              </span>
             </span>
-          </span>
-          {announcement}
-          <button
-            type="button"
-            onClick={refresh}
-            aria-label={t('passcodeGenerator.newPasscode')}
-            title={t('passcodeGenerator.newPasscode')}
-            className="grid h-12 w-12 shrink-0 place-items-center rounded-md text-primary transition-colors hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            {refreshIcon}
-          </button>
+            {announcement}
+            <GeneratorRefreshButton label={t('passcodeGenerator.newPasscode')} onClick={refresh}>
+              {refreshIcon}
+            </GeneratorRefreshButton>
+          </div>
+          {lengthPicker}
         </div>
-        {lengthPicker}
+        {sixDigitWarning()}
       </div>
-      {sixDigitWarning()}
-      {privacyNote()}
+      {privacyNote('px-1')}
     </div>
   );
 }
