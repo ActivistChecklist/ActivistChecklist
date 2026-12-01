@@ -12,7 +12,11 @@
     "news": "Noticias",
     "resources": "Recursos",
     "about": "Acerca de",
-    "browseAllChecklists": "Ver todas las listas"
+    "browseAllChecklists": "Ver todas las listas",
+    "opensInNewTab": "(se abre en una pestaña nueva)",
+    "openMenu": "Abrir menú de navegación",
+    "closeMenu": "Cerrar menú de navegación",
+    "menuLabel": "Navegación"
   },
   "navItems": {
     "search": {
@@ -27,6 +31,22 @@
     "updates": {
       "title": "Verificador de actualizaciones de seguridad",
       "label": "Verificador de actualizaciones de seguridad"
+    },
+    "passcode": {
+      "title": "Generador de códigos para tu celular",
+      "label": "Generador de códigos para tu celular"
+    },
+    "passphrase": {
+      "title": "Generador de frases de contraseña",
+      "label": "Generador de frases de contraseña"
+    },
+    "riskMapper": {
+      "title": "Risk Mapper",
+      "label": "Risk Mapper"
+    },
+    "socialScrub": {
+      "title": "Limpieza de redes sociales",
+      "label": "Limpieza de redes sociales"
     },
     "tools": {
       "title": "Herramientas que hicimos",
@@ -101,6 +121,9 @@
   "languageSwitcher": {
     "ariaLabel": "Cambiar idioma"
   },
+  "noScript": {
+    "toolNotice": "Para usar esta herramienta, necesitas tener JavaScript activado."
+  },
   "themeSwitcher": {
     "placeholderAriaLabel": "Alternar tema",
     "ariaLabel": "Tema: {theme}. Cambiar tema",
@@ -114,7 +137,8 @@
     "lastUpdatedOn": "Última actualización",
     "takesAbout": "Toma unos",
     "viewLatestGuideAt": "Consulta la versión más reciente de esta guía en",
-    "downloadPdf": "Descargar PDF"
+    "downloadPdf": "Descargar PDF",
+    "jumpToChecklist": "Ir a la lista"
   },
   "printNotice": {
     "madeOn": "Esta copia se hizo el {date}.",
@@ -277,6 +301,7 @@
     "digits": "dígitos",
     "sixDigitWarning": "Un código de 6 dígitos generado al azar es mejor que uno que inventes tú, pero es mucho más fácil de descifrar que uno de 8 dígitos o más.",
     "privacy": "Este código se crea en tu dispositivo y nunca nos llega. Puedes guardarlo en tu <link>gestor de contraseñas</link> (pero no en tu app de notas ni en capturas de pantalla). Si lo escribes en papel, destrúyelo cuando te lo aprendas de memoria.",
+    "privacyInline": "This passcode is made on your device and is never sent to us.",
     "page": {
       "metaTitle": "Generador de códigos para tu celular | Activist Checklist",
       "metaDescription": "Obtén un código aleatorio de 8 a 10 dígitos para tu celular, creado en tu dispositivo y que nunca nos llega, además de los pasos para configurarlo en un iPhone o Android.",
@@ -290,6 +315,8 @@
     "numberOfWords": "Número de palabras",
     "words": "palabras",
     "options": "Opciones",
+    "moreOptions": "More options",
+    "privacyInline": "This passphrase is made on your device and is never sent to us.",
     "copy": "Copiar",
     "copied": "Copiado",
     "strength": "Seguridad",
@@ -740,7 +767,7 @@
   },
   "tools": {
     "metaTitle": "Herramientas que hicimos | Activist Checklist",
-    "metaDescription": "Herramientas que creamos para acompañar nuestras listas de verificación: mapea tus riesgos antes de una acción, revisa si tu teléfono todavía recibe actualizaciones de seguridad y borra tus chats viejos con IA.",
+    "metaDescription": "Herramientas que creamos para acompañar nuestras listas: mapea tus riesgos antes de una acción, revisa si tu teléfono todavía recibe actualizaciones de seguridad, protege tus redes sociales y borra tus chats viejos con IA.",
     "documentTitle": "Herramientas que creamos | Activist Checklist",
     "title": "Herramientas que creamos",
     "intro": "Herramientas que creamos para acompañar las listas de verificación. Cada una te ayuda con un paso que es difícil de completar solo con instrucciones escritas.",
@@ -749,9 +776,8 @@
         "name": "Risk Mapper",
         "short": "Mapea los riesgos en tu trabajo y las precauciones que puedes tomar.",
         "lede": "Piensa qué podría salir mal antes de una acción y decidan en grupo qué harán al respecto.",
-        "bullet1": "Cada quien agrega los riesgos que le preocupan. Después arrastran cada uno a una cuadrícula: ¿qué tan probable es? ¿qué tan grave sería?",
-        "bullet2": "Para los riesgos que caen en la esquina superior derecha, anotan dos cosas: cómo hacerlos menos probables, y cómo limitar el daño si pasan igual.",
-        "bullet3": "Compártelo con tu grupo por un enlace cifrado de extremo a extremo, o exporta un PDF para las personas que no estuvieron en la reunión.",
+        "bullet1": "Cada quien agrega los riesgos que le preocupan. Luego los ordenan según qué tan probables y qué tan graves son.",
+        "bullet2": "Compártelo con tu grupo con un enlace cifrado de extremo a extremo, o expórtalo en PDF.",
         "cta": "Abrir Risk Mapper",
         "shotAlt": "Risk Mapper a mitad de sesión, con riesgos ubicados en una cuadrícula de qué tan probables son y qué tan graves serían."
       },
@@ -759,19 +785,26 @@
         "name": "Verificador de actualizaciones de seguridad",
         "short": "Revisa si tu teléfono sigue recibiendo actualizaciones de seguridad.",
         "lede": "Averigua si tu teléfono, tableta o laptop sigue recibiendo actualizaciones de seguridad.",
-        "bullet1": "Escribe tu modelo. Si no lo sabes, la página te indica dónde encontrarlo en tus ajustes.",
-        "bullet2": "Cuando un dispositivo deja de recibir actualizaciones, cada nueva vulnerabilidad en él queda abierta. Eso hace mucho más fácil que entren spyware, hackers o herramientas forenses de la cops.",
-        "bullet3": "Cubre dispositivos de Apple, Google, Samsung, Motorola, OnePlus y Nokia, además de iOS, Android, macOS y Windows.",
+        "bullet1": "Escribe tu modelo. Si no lo sabes, la página te muestra dónde encontrarlo.",
+        "bullet2": "Cuando un dispositivo deja de recibir actualizaciones, sus nuevas fallas de seguridad quedan abiertas para el spyware y las herramientas forenses de la policía.",
         "cta": "Verificar mi dispositivo",
         "shotAlt": "El verificador de actualizaciones reportando que un teléfono buscado dejó de recibir actualizaciones de seguridad, con consejos sobre qué hacer."
+      },
+      "socialScrub": {
+        "name": "Limpieza de redes sociales",
+        "short": "Lleva la cuenta de qué perfiles de redes sociales ya protegiste.",
+        "lede": "Una hoja de cálculo para ayudarte a llevar la cuenta de qué perfiles de redes sociales ya protegiste.",
+        "bullet1": "Marca los sitios donde tienes una cuenta (aunque sea vieja) y luego ve tachando cada paso de privacidad a medida que avanzas.",
+        "bullet2": "Recuerda dónde te quedaste, así que puedes hacer unas cuantas cuentas a la vez.",
+        "cta": "Abrir Social Scrub",
+        "shotAlt": "La lista de cuentas de redes sociales de Social Scrub, con una columna para cada paso de privacidad. Facebook está listo y LinkedIn está marcado como eliminado."
       },
       "autoDelete": {
         "name": "Autoeliminación de chats de IA",
         "short": "Elimina tus chats viejos de Claude de forma programada.",
         "lede": "Una extensión de navegador para Chrome y Firefox que borra tus conversaciones viejas de Claude según el calendario que tú elijas.",
         "bullet1": "Tú eliges por cuánto tiempo guardarlos. Por defecto, cualquier cosa de más de 30 días.",
-        "bullet2": "Marca con estrella los chats que quieras conservar y los dejará en paz. Puede preguntarte antes, o correr solo.",
-        "bullet3": "Registra cuántos chats eliminó, no cuáles. No se nos envía nada.",
+        "bullet2": "Marca con una estrella los chats que quieres conservar y no los tocará.",
         "cta": "Agregar a Chrome",
         "shotAlt": "La extensión configurada para borrar cada semana los chats de más de 30 días."
       }

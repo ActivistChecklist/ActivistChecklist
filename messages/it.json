@@ -12,7 +12,11 @@
     "news": "Notizie",
     "resources": "Risorse",
     "about": "Chi siamo",
-    "browseAllChecklists": "Vedi tutte le checklist"
+    "browseAllChecklists": "Vedi tutte le checklist",
+    "opensInNewTab": "(si apre in una nuova scheda)",
+    "openMenu": "Apri il menu di navigazione",
+    "closeMenu": "Chiudi il menu di navigazione",
+    "menuLabel": "Navigazione"
   },
   "navItems": {
     "search": {
@@ -27,6 +31,22 @@
     "updates": {
       "title": "Verifica aggiornamenti di sicurezza",
       "label": "Verifica aggiornamenti di sicurezza"
+    },
+    "passcode": {
+      "title": "Generatore di codici di sblocco per il telefono",
+      "label": "Generatore di codici di sblocco per il telefono"
+    },
+    "passphrase": {
+      "title": "Generatore di passphrase",
+      "label": "Generatore di passphrase"
+    },
+    "riskMapper": {
+      "title": "Mappa dei rischi",
+      "label": "Mappa dei rischi"
+    },
+    "socialScrub": {
+      "title": "Social Scrub",
+      "label": "Social Scrub"
     },
     "tools": {
       "title": "Strumenti che abbiamo creato",
@@ -101,6 +121,9 @@
   "languageSwitcher": {
     "ariaLabel": "Cambia lingua"
   },
+  "noScript": {
+    "toolNotice": "Per funzionare, questo strumento ha bisogno che JavaScript sia attivo."
+  },
   "themeSwitcher": {
     "placeholderAriaLabel": "Cambia tema",
     "ariaLabel": "Tema: {theme}. Cambia tema",
@@ -114,7 +137,8 @@
     "lastUpdatedOn": "Ultimo aggiornamento:",
     "takesAbout": "Tempo stimato: circa",
     "viewLatestGuideAt": "Trovi la versione più recente della guida su",
-    "downloadPdf": "Scarica il PDF"
+    "downloadPdf": "Scarica il PDF",
+    "jumpToChecklist": "Vai alla checklist"
   },
   "printNotice": {
     "madeOn": "Questa copia è stata creata il {date}.",
@@ -277,6 +301,7 @@
     "digits": "cifre",
     "sixDigitWarning": "Un codice di 6 cifre generato a caso è meglio di uno inventato da te, ma è molto più facile da craccare di uno con 8 o più cifre.",
     "privacy": "Questo codice di sblocco viene creato sul tuo dispositivo e non ci viene mai inviato. Puoi salvarlo nel tuo <link>gestore di password</link> (ma non nell'app delle note o in uno screenshot). Se lo scrivi su un foglio, distruggilo dopo averlo memorizzato.",
+    "privacyInline": "This passcode is made on your device and is never sent to us.",
     "page": {
       "metaTitle": "Generatore di codici di sblocco per il telefono | Activist Checklist",
       "metaDescription": "Ottieni un codice di sblocco casuale da 8 a 10 cifre per il tuo telefono, creato sul tuo dispositivo e mai inviato a noi, con i passaggi per impostarlo su iPhone o Android.",
@@ -290,6 +315,8 @@
     "numberOfWords": "Numero di parole",
     "words": "parole",
     "options": "Opzioni",
+    "moreOptions": "More options",
+    "privacyInline": "This passphrase is made on your device and is never sent to us.",
     "copy": "Copia",
     "copied": "Copiato",
     "strength": "Robustezza",
@@ -740,7 +767,7 @@
   },
   "tools": {
     "metaTitle": "Strumenti che abbiamo creato | Activist Checklist",
-    "metaDescription": "Strumenti che abbiamo creato da usare con le nostre checklist: mappa i rischi prima di un'azione, controlla se il tuo telefono riceve ancora gli aggiornamenti di sicurezza e cancella le vecchie chat con l'IA.",
+    "metaDescription": "Strumenti che abbiamo creato da usare con le nostre checklist: mappa i rischi prima di un'azione, controlla se il tuo telefono riceve ancora gli aggiornamenti di sicurezza, blinda i tuoi social e cancella le vecchie chat con l'IA.",
     "documentTitle": "Strumenti che abbiamo creato | Activist Checklist",
     "title": "Strumenti che abbiamo creato",
     "intro": "Strumenti che abbiamo creato da usare insieme alle checklist. Ognuno copre un passaggio difficile da completare seguendo solo istruzioni scritte.",
@@ -749,9 +776,8 @@
         "name": "Mappa dei rischi",
         "short": "Mappa i rischi del tuo lavoro e le precauzioni che puoi prendere.",
         "lede": "Capisci cosa potrebbe andare storto prima di un'azione e decidi cosa farà il tuo gruppo al riguardo.",
-        "bullet1": "Ognunə aggiunge i rischi che lə preoccupano. Poi trascinate ciascuno su una griglia: quanto è probabile, e quanto sarebbe grave?",
-        "bullet2": "Per i rischi che finiscono in alto a destra, scrivete due cose: come renderli meno probabili e come limitare i danni se succedono comunque.",
-        "bullet3": "Condividila con il tuo gruppo tramite un link con crittografia end-to-end, oppure esporta un PDF per chi non era alla riunione.",
+        "bullet1": "Ognunə aggiunge i rischi che lə preoccupano. Poi li ordinate in base a quanto sono probabili e quanto sarebbero gravi.",
+        "bullet2": "Condividila con il tuo gruppo tramite un link con crittografia end-to-end, oppure esporta un PDF.",
         "cta": "Apri Risk Mapper",
         "shotAlt": "Risk Mapper durante una sessione, con i rischi posizionati su una griglia in base a quanto sono probabili e a quanto sarebbero gravi."
       },
@@ -759,19 +785,26 @@
         "name": "Verifica aggiornamenti di sicurezza",
         "short": "Controlla se il tuo telefono riceve ancora gli aggiornamenti di sicurezza.",
         "lede": "Scopri se il tuo telefono, tablet o laptop riceve ancora gli aggiornamenti di sicurezza.",
-        "bullet1": "Scrivi il tuo modello. Se non lo conosci, la pagina ti mostra dove trovarlo nelle impostazioni.",
-        "bullet2": "Quando un dispositivo smette di ricevere aggiornamenti, ogni nuova falla di sicurezza resta aperta. Così diventa molto più facile per uno spyware, un hacker o gli strumenti forensi degli sbirri entrarci.",
-        "bullet3": "Copre i dispositivi Apple, Google, Samsung, Motorola, OnePlus e Nokia, oltre a iOS, Android, macOS e Windows.",
+        "bullet1": "Scrivi il tuo modello. Se non lo conosci, la pagina ti mostra dove trovarlo.",
+        "bullet2": "Quando un dispositivo smette di ricevere aggiornamenti, le nuove falle di sicurezza restano aperte a spyware e strumenti forensi degli sbirri.",
         "cta": "Controlla il mio dispositivo",
         "shotAlt": "Lo strumento di controllo aggiornamenti che segnala che il telefono cercato non riceve più aggiornamenti di sicurezza, con consigli su cosa fare."
+      },
+      "socialScrub": {
+        "name": "Social Scrub",
+        "short": "Tieni traccia dei profili social che hai già blindato.",
+        "lede": "Un foglio di calcolo per aiutarti a tenere traccia dei profili social che hai già blindato.",
+        "bullet1": "Segna i siti dove hai un account (anche vecchio), poi spunta ogni passaggio per la privacy man mano che vai avanti.",
+        "bullet2": "Si ricorda dove eri rimastə, così puoi fare qualche account alla volta.",
+        "cta": "Apri Social Scrub",
+        "shotAlt": "L'elenco degli account social di Social Scrub, con una colonna per ogni passaggio per la privacy. Facebook è completato e LinkedIn è segnato come eliminato."
       },
       "autoDelete": {
         "name": "Eliminazione automatica delle chat con l'IA",
         "short": "Elimina automaticamente le tue vecchie chat di Claude a intervalli regolari.",
         "lede": "Un'estensione per Chrome e Firefox che elimina le tue vecchie conversazioni con Claude secondo una pianificazione che scegli tu.",
         "bullet1": "Scegli tu per quanto tempo tenerle. Di default viene eliminato tutto ciò che ha più di 30 giorni.",
-        "bullet2": "Metti la stella alle chat che vuoi tenere e le lascia stare. Può chiederti conferma prima o fare tutto da sola.",
-        "bullet3": "Registra quante chat ha eliminato, non quali. Non ci viene inviato niente.",
+        "bullet2": "Metti una stella alle chat che vuoi tenere e non le tocca.",
         "cta": "Aggiungi a Chrome",
         "shotAlt": "L'estensione impostata per eliminare ogni settimana le chat più vecchie di 30 giorni."
       }

@@ -12,7 +12,11 @@
     "news": "Actus",
     "resources": "Ressources",
     "about": "À propos",
-    "browseAllChecklists": "Voir toutes les checklists"
+    "browseAllChecklists": "Voir toutes les checklists",
+    "opensInNewTab": "(s'ouvre dans un nouvel onglet)",
+    "openMenu": "Ouvrir le menu de navigation",
+    "closeMenu": "Fermer le menu de navigation",
+    "menuLabel": "Navigation"
   },
   "navItems": {
     "search": {
@@ -27,6 +31,22 @@
     "updates": {
       "title": "Vérificateur de mises à jour de sécurité",
       "label": "Vérificateur de mises à jour de sécurité"
+    },
+    "passcode": {
+      "title": "Générateur de code de téléphone",
+      "label": "Générateur de code de téléphone"
+    },
+    "passphrase": {
+      "title": "Générateur de phrases de passe",
+      "label": "Générateur de phrases de passe"
+    },
+    "riskMapper": {
+      "title": "Risk Mapper",
+      "label": "Risk Mapper"
+    },
+    "socialScrub": {
+      "title": "Nettoyage des réseaux sociaux",
+      "label": "Nettoyage des réseaux sociaux"
     },
     "tools": {
       "title": "Nos outils",
@@ -101,6 +121,9 @@
   "languageSwitcher": {
     "ariaLabel": "Changer de langue"
   },
+  "noScript": {
+    "toolNotice": "Cet outil a besoin que JavaScript soit activé pour fonctionner."
+  },
   "themeSwitcher": {
     "placeholderAriaLabel": "Changer de thème",
     "ariaLabel": "Thème : {theme}. Changer de thème",
@@ -114,7 +137,8 @@
     "lastUpdatedOn": "Dernière mise à jour le",
     "takesAbout": "Durée : environ",
     "viewLatestGuideAt": "Consulte la dernière version du guide sur",
-    "downloadPdf": "Télécharger le PDF"
+    "downloadPdf": "Télécharger le PDF",
+    "jumpToChecklist": "Aller à la checklist"
   },
   "printNotice": {
     "madeOn": "Cette copie a été faite le {date}.",
@@ -277,6 +301,7 @@
     "digits": "chiffres",
     "sixDigitWarning": "Un code d'accès à 6 chiffres généré aléatoirement vaut mieux qu'un code que tu as inventé toi-même, mais il est beaucoup plus facile à craquer qu'un code de 8 chiffres ou plus.",
     "privacy": "Ce code est créé sur ton appareil et ne nous est jamais envoyé. Tu peux l'enregistrer dans ton <link>gestionnaire de mots de passe</link> (mais pas dans ton appli de notes ni en capture d'écran). Si tu l'écris sur papier, détruis-le une fois que tu l'as mémorisé.",
+    "privacyInline": "This passcode is made on your device and is never sent to us.",
     "page": {
       "metaTitle": "Générateur de code de téléphone | Activist Checklist",
       "metaDescription": "Obtiens un code aléatoire de 8 à 10 chiffres pour ton téléphone, créé sur ton appareil sans jamais nous être envoyé, avec les étapes pour le configurer sur un iPhone ou un Android.",
@@ -290,6 +315,8 @@
     "numberOfWords": "Nombre de mots",
     "words": "mots",
     "options": "Options",
+    "moreOptions": "More options",
+    "privacyInline": "This passphrase is made on your device and is never sent to us.",
     "copy": "Copier",
     "copied": "Copié",
     "strength": "Robustesse",
@@ -740,7 +767,7 @@
   },
   "tools": {
     "metaTitle": "Nos outils | Activist Checklist",
-    "metaDescription": "Des outils qu'on a créés pour accompagner nos checklists : évaluer tes risques avant une action, vérifier si ton téléphone reçoit encore des mises à jour de sécurité et faire le ménage dans tes vieilles conversations avec l'IA.",
+    "metaDescription": "Des outils qu'on a créés pour accompagner nos checklists : cartographie tes risques avant une action, vérifie si ton téléphone reçoit encore des mises à jour de sécurité, verrouille tes réseaux sociaux et fais le ménage dans tes vieilles conversations avec l'IA.",
     "documentTitle": "Nos outils | Activist Checklist",
     "title": "Nos outils",
     "intro": "Des outils qu'on a créés pour accompagner les checklists. Chacun t'aide à faire une étape difficile à terminer avec de simples instructions écrites.",
@@ -749,9 +776,8 @@
         "name": "Risk Mapper",
         "short": "Cartographie les risques liés à tes activités et les précautions possibles.",
         "lede": "Identifie ce qui pourrait mal tourner avant une action et décide ce que ton groupe fera pour y répondre.",
-        "bullet1": "Chaque personne ajoute les risques qui l'inquiètent. Ensuite, vous placez chacun sur une grille : quelle probabilité, et quelle gravité ?",
-        "bullet2": "Pour les risques qui atterrissent en haut à droite, vous notez deux choses : comment les rendre moins probables, et comment limiter les dégâts s'ils arrivent quand même.",
-        "bullet3": "Partage-la avec ton groupe via un lien chiffré de bout en bout, ou exporte un PDF pour les personnes absentes de la réunion.",
+        "bullet1": "Chaque personne ajoute les risques qui l'inquiètent. Ensuite, vous les classez selon leur probabilité et leur gravité.",
+        "bullet2": "Partage-la avec ton groupe via un lien chiffré de bout en bout, ou exporte-la en PDF.",
         "cta": "Ouvrir Risk Mapper",
         "shotAlt": "Risk Mapper en cours de session, avec des risques placés sur une grille selon leur probabilité et leur gravité."
       },
@@ -759,19 +785,26 @@
         "name": "Vérificateur de mises à jour de sécurité",
         "short": "Vérifie si ton téléphone reçoit encore des mises à jour de sécurité.",
         "lede": "Découvre si ton téléphone, ta tablette ou ton ordinateur portable reçoit encore des mises à jour de sécurité.",
-        "bullet1": "Saisis ton modèle. Si tu ne le connais pas, la page te montre où le trouver dans tes paramètres.",
-        "bullet2": "Dès qu'un appareil ne reçoit plus de mises à jour, chaque nouvelle faille de sécurité reste ouverte. C'est beaucoup plus facile pour des logiciels espions, un hacker ou les outils d'extraction des flics d'y entrer.",
-        "bullet3": "Couvre les appareils Apple, Google, Samsung, Motorola, OnePlus et Nokia, ainsi qu'iOS, Android, macOS et Windows.",
+        "bullet1": "Tape le nom de ton modèle. Si tu ne le connais pas, la page te montre où le trouver.",
+        "bullet2": "Dès qu'un appareil ne reçoit plus de mises à jour, ses nouvelles failles de sécurité restent ouvertes aux logiciels espions et aux outils d'analyse forensique des flics.",
         "cta": "Vérifier mon appareil",
         "shotAlt": "Le vérificateur de mises à jour indiquant qu'un téléphone recherché ne reçoit plus de mises à jour de sécurité, avec des conseils sur quoi faire."
+      },
+      "socialScrub": {
+        "name": "Nettoyage des réseaux sociaux",
+        "short": "Garde une trace des profils de réseaux sociaux que tu as déjà verrouillés.",
+        "lede": "Un tableur pour t'aider à garder une trace des profils de réseaux sociaux que tu as déjà verrouillés.",
+        "bullet1": "Coche les sites où tu as un compte (même ancien), puis valide chaque étape de confidentialité au fur et à mesure.",
+        "bullet2": "Il se souvient de là où tu t'es arrêté·e, donc tu peux traiter quelques comptes à la fois.",
+        "cta": "Ouvrir Social Scrub",
+        "shotAlt": "La liste des comptes de réseaux sociaux de Social Scrub, avec une colonne pour chaque étape de confidentialité. Facebook est terminé et LinkedIn est marqué comme supprimé."
       },
       "autoDelete": {
         "name": "Suppression auto des conversations IA",
         "short": "Supprime automatiquement tes anciennes conversations Claude.",
         "lede": "Une extension de navigateur pour Chrome et Firefox qui supprime tes anciennes conversations Claude selon le calendrier que tu choisis.",
         "bullet1": "Tu choisis combien de temps les garder. Par défaut, tout ce qui a plus de 30 jours.",
-        "bullet2": "Mets une étoile aux conversations que tu veux garder et elle n'y touchera pas. Elle peut te demander avant, ou fonctionner toute seule.",
-        "bullet3": "Elle enregistre combien de conversations elle a supprimées, pas lesquelles. Rien ne nous est envoyé.",
+        "bullet2": "Mets une étoile aux conversations que tu veux garder, et l'outil n'y touchera pas.",
         "cta": "Ajouter à Chrome",
         "shotAlt": "L'extension configurée pour supprimer chaque semaine les conversations de plus de 30 jours."
       }
