@@ -12,11 +12,9 @@ import InlineCta from '@/components/InlineCta';
 import { useLayout } from '@/contexts/LayoutContext';
 import { getGuideIcon } from '@/config/icons';
 import RelatedGuides from '@/components/RelatedGuides';
-import SectionReadLinks from '@/components/SectionReadLinks';
 import SectionBreadcrumb from '@/components/SectionBreadcrumb';
 import { CHECKLIST_SECTIONS, CHECKLIST_SECTION_KEYS, NAV_ITEM_DATA } from '@/config/navigation';
 import {
-  findPairedExplainer,
   findSectionForGuide,
   findSectionForPage,
   getNextInSection,
@@ -73,23 +71,19 @@ export default function Guide({
   const GuideIcon = getGuideIcon(slug);
   const curatedRelated = parseRelatedGuides(frontmatter.relatedGuides);
 
-  // Section wayfinding: a breadcrumb back to the guide's section, one
-  // "Understand why" explainer near the top, and the section's explainers at
-  // the end. Editors' relatedGuides win; without them, suggest the next
-  // checklists in the same section. A how-to guide (the security party) isn't
-  // among a section's checklists, only featured in it, so it's found like a page.
+  // Section wayfinding: a breadcrumb back to the guide's section and the
+  // section's explainers at the end. Editors' relatedGuides win; without them,
+  // suggest the next checklists in the same section. A how-to guide (the
+  // security party) isn't among a section's checklists, only featured in it, so
+  // it's found like a page.
   const sectionKeys =
     findSectionForGuide(CHECKLIST_SECTION_KEYS, slug) ||
     findSectionForPage(CHECKLIST_SECTION_KEYS, NAV_ITEM_DATA, slug);
   const section = sectionKeys && CHECKLIST_SECTIONS.find((s) => s.key === sectionKeys.key);
-  const pairedKey = findPairedExplainer(NAV_ITEM_DATA, slug);
-  const pairedExplainer = CHECKLIST_SECTIONS.flatMap((s) => s.reads).find(
-    (item) => item.key === pairedKey,
-  );
   const relatedGuideSlugs = curatedRelated.length
     ? curatedRelated
     : getNextInSection(sectionKeys, slug, 2);
-  const endReads = (section?.reads || []).filter((item) => item.key !== pairedKey);
+  const endReads = section?.reads || [];
 
   const metaBarItems = [];
 
@@ -164,15 +158,6 @@ export default function Guide({
       <PrintNotice />
       <PageNotices initialNotices={notices} />
       <MobileTableOfContents />
-
-      {pairedExplainer && (
-        <SectionReadLinks
-          label={t('checklistSections.understandWhy')}
-          items={[pairedExplainer]}
-          readMinutes={readMinutes}
-          className="mb-6 print:hidden"
-        />
-      )}
 
       {/* Body */}
       <div className="mx-auto">
