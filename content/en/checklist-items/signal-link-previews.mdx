@@ -1,10 +1,14 @@
 ---
 title: Disable link previews
 preview: |
-  Can protect you against your approximate location being revealed
+  Can protect you against your IP address being shared
 ---
-This protects you from certain attacks. But make sure you always take a close look at the URL that you're being sent to see if it's from a site you feel comfortable opening.
+When you paste a link into a Signal message, your device loads that website to build the preview. That means the website can see your IP address, which can reveal your approximate location (unless you're using a VPN or Tor). 
+
+This only matters if you share links to sites run by people you don't trust and it isn't a link you've already viewed in your browser. If you've already opened it in your browser, they have your IP address anyway. Disabling link previews therefore provides a very narrow amount of protection.
+
+(Side note: Rumors have gone around that link previews could be used to hack your phone or install [spyware](term:spyware). There's no evidence that was true.)
 
 <HowTo title="How to disable link previews">
-  <MenuPath inline>Open Signal > Tap your profile picture > **Settings** > **Chats** > **Disable Generate Link Previews**</MenuPath>
+  <MenuPath inline>Open Signal > Tap your profile picture > **Settings** > **Chats** > Disable **Generate link previews**</MenuPath>
 </HowTo>
