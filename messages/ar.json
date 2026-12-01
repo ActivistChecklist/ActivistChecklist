@@ -445,8 +445,7 @@
     "readMinutes": "قراءة في {minutes} دقيقة",
     "explainer": "شرح",
     "howTo": "دليل عملي",
-    "readGuide": "اقرأ الدليل",
-    "understandWhy": "افهم السبب"
+    "readGuide": "اقرأ الدليل"
   },
   "news": {
     "title": "أخبار المراقبة",
