@@ -445,8 +445,7 @@
     "readMinutes": "{minutes}分で読めます",
     "explainer": "解説",
     "howTo": "ハウツーガイド",
-    "readGuide": "ガイドを読む",
-    "understandWhy": "理由を知る"
+    "readGuide": "ガイドを読む"
   },
   "news": {
     "title": "監視に関するニュース",
