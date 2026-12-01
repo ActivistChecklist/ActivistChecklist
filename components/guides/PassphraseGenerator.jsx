@@ -4,10 +4,13 @@ import { Fragment, useEffect, useId, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useTranslations } from 'next-intl';
 import { Check, Copy, Info, Lock, RefreshCw, SlidersHorizontal, TriangleAlert } from 'lucide-react';
+import Link from '@/components/Link';
+import GeneratorRefreshButton from '@/components/guides/GeneratorRefreshButton';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { useChecklistItem } from '@/contexts/ChecklistItemContext';
 import { useAnalytics } from '@/hooks/use-analytics';
 import { useIsPrinting } from '@/hooks/use-is-printing';
 import { cn } from '@/lib/utils';
@@ -53,6 +56,15 @@ const PENDING_PLACEHOLDER = ' '.repeat(28);
 const PENDING_CLASSES = 'rounded-md bg-foreground/10 motion-safe:animate-pulse';
 const NEW_PHRASE_CLASSES =
   'motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1 motion-safe:duration-300';
+// Where the inline generator's "More options" link goes: the hero on
+// /passphrase/, with its Options panel already open.
+const OPTIONS_PARAM = 'options';
+const OPTIONS_PARAM_OPEN = 'open';
+const MORE_OPTIONS_HREF = `/passphrase/?${OPTIONS_PARAM}=${OPTIONS_PARAM_OPEN}#generator`;
+// The card around the inline generator. PasscodeGenerator's inline card uses
+// the same classes, so the two look alike inside checklist items.
+const INLINE_CARD_CLASSES =
+  'grid gap-3 rounded-xl border border-primary/20 bg-card p-3 shadow-sm sm:p-4';
 // Every control in the toolbar is the same height as the word count picker.
 const TOOLBAR_BUTTON_CLASSES = 'h-10 px-4 font-heading text-[0.9375rem] font-semibold';
 const SEGMENT_CLASSES =
@@ -109,13 +121,20 @@ function Segments({ name, choices, value, onChange, labelClassName, className, .
 }
 
 /**
- * Random passphrase for /passphrase/. Laid out like the hero PasscodeGenerator
- * so the two pages feel the same: a large result, a New passphrase button and a
- * word count picker, with everything else behind Options.
+ * Random passphrase. Laid out like the hero PasscodeGenerator so the two pages
+ * feel the same: a large result, a New passphrase button and a word count
+ * picker, with everything else behind Options.
  *
+ * - `variant="hero"` is the centered card at the top of /passphrase/.
+ *   `variant="inline"` (the default) sits inside a checklist item as
+ *   <PassphraseGenerator />: a slim card like the inline PasscodeGenerator,
+ *   with no strength meter or Options panel and a one-sentence privacy note.
+ *   Its "More options" link goes to /passphrase/ with the Options panel open.
  * - Made only in the reader's browser, once the word list has loaded after
  *   mount, for the same reasons as the passcode: no passphrase in the static
- *   HTML or the search index.
+ *   HTML or the search index. Inside a checklist item, the list doesn't load
+ *   (and no passphrase is made) until the item is opened, so a guide view
+ *   that never opens it downloads nothing.
  * - Renders nothing while printing.
  * - Unlike the passcode, this one can be copied, since password managers and
  *   laptop setup screens accept paste: with the Copy button, or by clicking
@@ -129,7 +148,8 @@ function Segments({ name, choices, value, onChange, labelClassName, className, .
  *   the passcode's event, which carries no data. The first passphrase, made
  *   on load, isn't counted.
  */
-export default function PassphraseGenerator({ anchorId }) {
+export default function PassphraseGenerator({ variant = 'inline', anchorId }) {
+  const isHero = variant === 'hero';
   const t = useTranslations();
   const isPrinting = useIsPrinting();
   const { trackEvent } = useAnalytics();
@@ -160,7 +180,34 @@ export default function PassphraseGenerator({ anchorId }) {
   // Undefined until the chosen list has loaded
   const wordlist = loadedLists[options.list];
 
+  // Checklist item bodies stay mounted while collapsed, so inside one, wait
+  // until the item is opened before loading the word list, like
+  // InlineUpdateChecker. Once started it stays started, so closing and
+  // reopening the item keeps the same passphrase.
+  const item = useChecklistItem();
+  const itemExpanded = item ? item.expanded : true;
+  const [started, setStarted] = useState(itemExpanded);
   useEffect(() => {
+    if (itemExpanded) setStarted(true);
+  }, [itemExpanded]);
+
+  useEffect(() => {
+    if (!navigator.clipboard?.writeText) setClipboardMissing(true);
+    return () => clearTimeout(copiedTimer.current);
+  }, []);
+
+  // The inline generator's "More options" link (MORE_OPTIONS_HREF) asks the
+  // hero to open its Options panel. Read in the browser: the site is a static
+  // export, so the query string never reaches the page's HTML.
+  useEffect(() => {
+    if (!isHero) return;
+    const value = new URLSearchParams(window.location.search).get(OPTIONS_PARAM);
+    if (value === OPTIONS_PARAM_OPEN) setOptionsOpen(true);
+  }, [isHero]);
+
+  // `started` only ever turns on, so the cleanup runs on unmount only
+  useEffect(() => {
+    if (!started) return;
     let unmounted = false;
     const list = DEFAULT_OPTIONS.list;
     WORDLISTS[list]()
@@ -176,12 +223,10 @@ export default function PassphraseGenerator({ anchorId }) {
         // rather than leave a placeholder that never fills in.
         if (!unmounted) setUnavailable(true);
       });
-    if (!navigator.clipboard?.writeText) setClipboardMissing(true);
     return () => {
       unmounted = true;
-      clearTimeout(copiedTimer.current);
     };
-  }, []);
+  }, [started]);
 
   useEffect(() => {
     // Same as PasscodeGenerator: don't let Back show the same passphrase again
@@ -289,7 +334,7 @@ export default function PassphraseGenerator({ anchorId }) {
     <RefreshCw
       key={refreshes}
       aria-hidden="true"
-      className={cn(refreshes > 0 && 'motion-safe:animate-half-turn')}
+      className={cn(!isHero && 'h-5 w-5', refreshes > 0 && 'motion-safe:animate-half-turn')}
     />
   );
 
@@ -432,6 +477,83 @@ export default function PassphraseGenerator({ anchorId }) {
   const optionLabelClasses =
     'font-heading text-xs font-bold uppercase tracking-wider text-muted-foreground';
 
+  const copyButton = !clipboardMissing && (
+    <Button
+      type="button"
+      variant="outline"
+      onClick={copy}
+      disabled={!draw}
+      title={t('passphraseGenerator.copy')}
+      className={cn(TOOLBAR_BUTTON_CLASSES, 'px-3 sm:px-3.5')}
+    >
+      {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+      {/* The label stays "Copy" so the button never changes width and wraps
+          the toolbar. The pill on the passphrase says "Copied", and the live
+          region announces it. */}
+      <span className="sr-only sm:not-sr-only">{t('passphraseGenerator.copy')}</span>
+    </Button>
+  );
+
+  const copiedAnnouncement = (
+    <span className="sr-only" aria-live="polite">
+      {copied ? t('passphraseGenerator.copied') : ''}
+    </span>
+  );
+
+  // Straddles the top edge of the passphrase box so it never covers the
+  // words. It fades back out when `copied` turns off two seconds later.
+  const copiedPill = (
+    <span
+      aria-hidden="true"
+      className={cn(
+        'pointer-events-none absolute -top-3 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-primary px-2.5 py-0.5 font-heading text-sm font-semibold text-primary-foreground shadow-sm transition-opacity duration-500',
+        copied ? 'opacity-100' : 'opacity-0',
+      )}
+    >
+      <Check className="h-3.5 w-3.5" />
+      {t('passphraseGenerator.copied')}
+    </span>
+  );
+
+  const phrase = (className) => (
+    <span
+      key={text || 'pending'}
+      ref={phraseRef}
+      translate="no"
+      aria-hidden="true"
+      className={cn(
+        'max-w-full text-balance break-words font-mono font-semibold leading-snug text-foreground',
+        className,
+        draw ? NEW_PHRASE_CLASSES : PENDING_CLASSES,
+      )}
+    >
+      {shownWords ? (
+        <PassphraseWords words={shownWords} separator={options.separator} />
+      ) : (
+        PENDING_PLACEHOLDER
+      )}
+    </span>
+  );
+
+  // Clicking the passphrase copies it too. This is for mice only (see
+  // copyOnMouseClick): the Copy button is the way in for touch, keyboards and
+  // screen readers, so the passphrase doesn't add a second tab stop that does
+  // the same thing.
+  const clickToCopyProps = {
+    onPointerDown: (event) => (pointerType.current = event.pointerType),
+    onClick: clickToCopy ? copyOnMouseClick : undefined,
+    title: clickToCopy ? t('passphraseGenerator.copy') : undefined,
+  };
+
+  const label = (
+    <span
+      id={`${id}-label`}
+      className="font-heading text-xs font-bold uppercase tracking-wider text-muted-foreground"
+    >
+      {t('passphraseGenerator.label')}
+    </span>
+  );
+
   // Opens under the toolbar, inside the card, so the passphrase and strength
   // bar stay in view while the reader changes options. Labels sit to the left
   // of each control on wider screens and above it on phones. The panel has to
@@ -534,6 +656,60 @@ export default function PassphraseGenerator({ anchorId }) {
     </CollapsibleContent>
   );
 
+  // Inline, inside a checklist item step: the same card as the inline
+  // PasscodeGenerator. New passphrase is an icon inside the passphrase box,
+  // with the word count, Copy and a link to the full generator on
+  // /passphrase/ under it. No strength meter or Options panel, to keep the
+  // step short.
+  if (!isHero) {
+    return (
+      <>
+        <NoScriptNotice className="mb-1 mt-3 max-w-xl" />
+        <div
+          data-passphrase-generator
+          data-pagefind-ignore
+          className="not-prose mb-1 mt-3 grid w-full max-w-xl gap-2 print:hidden no-js:hidden"
+        >
+          {/* A group, not a section: a landmark for every generator in a
+            guide would crowd the page's landmark list */}
+          <div role="group" aria-labelledby={`${id}-label`} className={INLINE_CARD_CLASSES}>
+            {label}
+            <div className="relative flex min-h-12 items-center gap-1 rounded-lg border border-primary/20 bg-muted pl-3.5">
+              {copiedPill}
+              <div
+                {...clickToCopyProps}
+                className={cn('min-w-0 flex-1 py-2.5', clickToCopy && 'cursor-pointer')}
+              >
+                {phrase('block min-h-7 text-lg sm:text-xl')}
+              </div>
+              {announcement}
+              <GeneratorRefreshButton
+                label={t('passphraseGenerator.newPassphrase')}
+                onClick={refresh}
+                disabled={!draw}
+              >
+                {refreshIcon}
+              </GeneratorRefreshButton>
+            </div>
+            {shortWarning}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5">
+              {countPicker}
+              {copyButton}
+              <Link href={MORE_OPTIONS_HREF} className="link text-sm">
+                {t('passphraseGenerator.moreOptions')}
+              </Link>
+            </div>
+            {copiedAnnouncement}
+          </div>
+          <p className="m-0 flex items-start gap-2 px-1 text-sm text-muted-foreground">
+            <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>{t('passphraseGenerator.privacyInline')}</span>
+          </p>
+        </div>
+      </>
+    );
+  }
+
   return (
     <>
       <NoScriptNotice className="mx-auto max-w-2xl" />
@@ -547,54 +723,16 @@ export default function PassphraseGenerator({ anchorId }) {
           aria-labelledby={`${id}-label`}
           className="grid justify-items-center gap-4 rounded-2xl border border-primary/20 bg-card p-4 shadow-sm sm:p-6"
         >
-          <span
-            id={`${id}-label`}
-            className="font-heading text-xs font-bold uppercase tracking-wider text-muted-foreground"
-          >
-            {t('passphraseGenerator.label')}
-          </span>
-          {/* Clicking the passphrase copies it too. This is for mice only (see
-            copyOnMouseClick): the Copy button is the way in for touch,
-            keyboards and screen readers, so the box doesn't add a second tab
-            stop that does the same thing. */}
+          {label}
           <div
-            onPointerDown={(event) => (pointerType.current = event.pointerType)}
-            onClick={clickToCopy ? copyOnMouseClick : undefined}
-            title={clickToCopy ? t('passphraseGenerator.copy') : undefined}
+            {...clickToCopyProps}
             className={cn(
               'relative grid min-h-[6.25rem] w-full place-items-center rounded-xl border border-primary/20 bg-muted px-3 py-4 transition-colors sm:min-h-[7.5rem] sm:px-6',
               clickToCopy && 'cursor-pointer hover:border-primary/60',
             )}
           >
-            {/* Straddles the top edge so it never covers the words or the
-              strength bar. It fades back out when `copied` turns off two
-              seconds later. */}
-            <span
-              aria-hidden="true"
-              className={cn(
-                'pointer-events-none absolute -top-3 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-primary px-2.5 py-0.5 font-heading text-sm font-semibold text-primary-foreground shadow-sm transition-opacity duration-500',
-                copied ? 'opacity-100' : 'opacity-0',
-              )}
-            >
-              <Check className="h-3.5 w-3.5" />
-              {t('passphraseGenerator.copied')}
-            </span>
-            <span
-              key={text || 'pending'}
-              ref={phraseRef}
-              translate="no"
-              aria-hidden="true"
-              className={cn(
-                'max-w-full text-balance break-words text-center font-mono text-2xl font-semibold leading-snug text-foreground sm:text-[2rem]',
-                draw ? NEW_PHRASE_CLASSES : PENDING_CLASSES,
-              )}
-            >
-              {shownWords ? (
-                <PassphraseWords words={shownWords} separator={options.separator} />
-              ) : (
-                PENDING_PLACEHOLDER
-              )}
-            </span>
+            {copiedPill}
+            {phrase('text-center text-2xl sm:text-[2rem]')}
             {announcement}
           </div>
           {strengthMeter}
@@ -607,7 +745,7 @@ export default function PassphraseGenerator({ anchorId }) {
             {/* One row: actions on the left, settings on the right. On phones it
             wraps into those two groups, with Copy and Options as icons. */}
             <div className="flex w-full flex-wrap items-center justify-center gap-x-3 gap-y-2.5">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <Button
                   type="button"
                   onClick={refresh}
@@ -617,25 +755,10 @@ export default function PassphraseGenerator({ anchorId }) {
                   {refreshIcon}
                   {t('passphraseGenerator.newPassphrase')}
                 </Button>
-                {!clipboardMissing && (
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={copy}
-                    disabled={!draw}
-                    title={t('passphraseGenerator.copy')}
-                    className={cn(TOOLBAR_BUTTON_CLASSES, 'px-3 sm:px-3.5')}
-                  >
-                    {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
-                    {/* The label stays "Copy" so the button never changes width
-                    and wraps the toolbar. The pill on the passphrase says
-                    "Copied", and the live region below announces it. */}
-                    <span className="sr-only sm:not-sr-only">{t('passphraseGenerator.copy')}</span>
-                  </Button>
-                )}
+                {copyButton}
               </div>
               <div aria-hidden="true" className="hidden h-6 w-px bg-border md:block" />
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 {countPicker}
                 <CollapsibleTrigger asChild>
                   <Button
@@ -654,9 +777,7 @@ export default function PassphraseGenerator({ anchorId }) {
                   </Button>
                 </CollapsibleTrigger>
               </div>
-              <span className="sr-only" aria-live="polite">
-                {copied ? t('passphraseGenerator.copied') : ''}
-              </span>
+              {copiedAnnouncement}
             </div>
             {optionsPanel}
           </Collapsible>

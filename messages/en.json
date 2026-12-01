@@ -301,6 +301,7 @@
     "digits": "digits",
     "sixDigitWarning": "A randomly generated 6-digit passcode is better than one you thought of yourself, but much easier to crack than one that is 8+ digits.",
     "privacy": "This passcode is made on your device and is never sent to us. You can save it in your <link>password manager</link> (but not your notes app or screenshots). If you write it on paper, destroy it after you memorize it.",
+    "privacyInline": "This passcode is made on your device and is never sent to us.",
     "page": {
       "metaTitle": "Phone passcode generator | Activist Checklist",
       "metaDescription": "Get a random 8 to 10-digit passcode for your phone, made on your device and never sent to us, plus steps to set it on an iPhone or Android.",
@@ -314,6 +315,8 @@
     "numberOfWords": "Number of words",
     "words": "words",
     "options": "Options",
+    "moreOptions": "More options",
+    "privacyInline": "This passphrase is made on your device and is never sent to us.",
     "copy": "Copy",
     "copied": "Copied",
     "strength": "Strength",
