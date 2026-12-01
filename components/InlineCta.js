@@ -93,7 +93,7 @@ export default function InlineCta() {
     <aside
       ref={asideRef}
       data-inline-cta
-      className="@container not-prose my-8 rounded-lg bg-foreground text-background dark:bg-primary/15 dark:text-foreground print:hidden"
+      className="group/cta @container not-prose my-8 rounded-lg bg-foreground text-background dark:bg-primary/15 dark:text-foreground print:hidden"
     >
       <div className="grid grid-cols-[1fr_auto] items-start gap-x-3 gap-y-3 px-4 py-3.5 @2xl:grid-cols-[1fr_auto_auto] @2xl:items-center @2xl:px-5 @2xl:py-3">
         <p className="min-w-0 font-heading text-base font-medium leading-snug text-balance">
@@ -141,12 +141,20 @@ export default function InlineCta() {
           )
         )}
 
+        {/*
+          Hidden until the box is hovered (hover-capable devices only) or
+          something in it has focus. It stays in the accessibility tree and the
+          tab order. pointer-events-none keeps an invisible button from catching
+          taps; preventDefault on mousedown keeps focus in the email field, so
+          on touch screens the button doesn't hide between tap and click.
+        */}
         <button
           type="button"
           onClick={handleDismiss}
+          onMouseDown={(e) => e.preventDefault()}
           aria-label={t('inlineCta.dismissLabel')}
           title={t('inlineCta.dismissLabel')}
-          className="col-start-2 row-start-1 -mr-1.5 -mt-1 rounded-md p-1.5 opacity-60 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring @2xl:col-start-3 @2xl:mt-0"
+          className="pointer-events-none col-start-2 row-start-1 -mr-1.5 -mt-1 rounded-md p-1.5 opacity-0 transition-opacity group-hover/cta:pointer-events-auto group-hover/cta:opacity-60 group-focus-within/cta:pointer-events-auto group-focus-within/cta:opacity-60 hover:opacity-100! focus-visible:opacity-100! focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring @2xl:col-start-3 @2xl:mt-0"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
