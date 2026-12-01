@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-  findPairedExplainer,
   findSectionForGuide,
   findSectionForPage,
   getNextInSection,
@@ -97,14 +96,6 @@ describe('getNextInSection', () => {
 
   it('returns nothing without a section', () => {
     expect(getNextInSection(null, 'signal')).toEqual([]);
-  });
-});
-
-describe('findPairedExplainer', () => {
-  it('finds the explainer paired with a guide', () => {
-    const items = { a: { pairsWith: 'signal' }, b: {} };
-    expect(findPairedExplainer(items, 'signal')).toBe('a');
-    expect(findPairedExplainer(items, 'travel')).toBeNull();
   });
 });
 

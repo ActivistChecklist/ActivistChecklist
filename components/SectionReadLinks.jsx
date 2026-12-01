@@ -14,9 +14,8 @@ import { createIntlTranslator, getTranslatedNavItemFields } from '@/lib/navigati
  *
  * @param {object[]} items - resolved navigation items (see CHECKLIST_SECTIONS)
  * @param {Record<string, number>} readMinutes - from getSectionReadMinutes
- * @param {string} [label] - optional lead-in, e.g. "Understand why"
  */
-export default function SectionReadLinks({ items, readMinutes = {}, label, className }) {
+export default function SectionReadLinks({ items, readMinutes = {}, className }) {
   const t = useTranslations();
   const translateText = createIntlTranslator(t);
 
@@ -24,7 +23,6 @@ export default function SectionReadLinks({ items, readMinutes = {}, label, class
 
   return (
     <ul className={cn('flex flex-wrap items-baseline gap-x-6 gap-y-2', className)}>
-      {label && <li className="font-semibold">{label}</li>}
       {items.map((item) => {
         const { label: title } = getTranslatedNavItemFields(item.key, item, translateText);
         const Icon = READ_KIND_ICONS[item.kind] || READ_KIND_ICONS.explainer;

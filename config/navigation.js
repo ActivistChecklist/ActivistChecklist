@@ -96,7 +96,7 @@ export const CHECKLIST_SECTIONS = navData.checklistSections.map((section) => ({
 /** Raw section keys, for the pure helpers in lib/checklist-sections.js. */
 export const CHECKLIST_SECTION_KEYS = navData.checklistSections;
 
-/** Raw navigation items, for `findPairedExplainer`. */
+/** Raw navigation items, for the pure helpers in lib/checklist-sections.js. */
 export const NAV_ITEM_DATA = navData.items;
 export const RESOURCES_SECTION = resolveMenu('resources');
 export const ABOUT_SECTION = resolveMenu('about');
