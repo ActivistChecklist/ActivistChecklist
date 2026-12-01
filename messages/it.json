@@ -445,8 +445,7 @@
     "readMinutes": "{minutes} min di lettura",
     "explainer": "Guida",
     "howTo": "Guida pratica",
-    "readGuide": "Leggi la guida",
-    "understandWhy": "Capisci perché"
+    "readGuide": "Leggi la guida"
   },
   "news": {
     "title": "Notizie sulla sorveglianza",
