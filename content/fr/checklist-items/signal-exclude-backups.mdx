@@ -1,34 +1,34 @@
 ---
-title: Exclude Signal Desktop messages from your computer's backups
+title: Exclure les messages de Signal Desktop des sauvegardes de ton ordinateur
 preview: |
-  Makes sure your computer's backups don't accidentally expose your disappearing messages
+  Pour que les sauvegardes de ton ordinateur n'exposent pas par accident tes messages éphémères
 firstPublished: 2026-12-01
 lastUpdated: 2026-12-01
 ---
 
-If you use Signal Desktop on your computer, your backup software might be saving copies of your Signal messages, including disappearing messages that have already been deleted. If the cops confiscate your backup drive, they may be able to recover messages you thought were gone, which defeats the point of disappearing messages.
+Si tu utilises Signal Desktop sur ton ordinateur, ton logiciel de sauvegarde enregistre peut-être des copies de tes messages Signal, y compris des messages éphémères qui ont déjà été supprimés. Si les flics confisquent ton disque de sauvegarde, ils pourraient récupérer des messages que tu croyais disparus, ce qui va à l'encontre du principe même des messages éphémères.
 
-Signal on **iPhone** and **Android** already excludes your Signal messages from backups, so you only need to do this on your computer if you're using Signal Desktop.
+Sur **iPhone** et **Android**, Signal exclut déjà tes messages des sauvegardes : tu n'as donc besoin de faire ça que sur ton ordinateur, si tu utilises Signal Desktop.
 
 <Alert type="warning">
-  **Delete old backups:** The steps below only protect your new backups. Your older backups may still have copies of your Signal messages from before you made this change. You should either delete your older backups and start fresh or see if there's a way in your backup software to delete just that folder.
+  **Supprime tes anciennes sauvegardes :** les étapes ci-dessous protègent seulement tes nouvelles sauvegardes. Tes anciennes sauvegardes contiennent peut-être encore des copies de tes messages Signal datant d'avant ce changement. Tu devrais soit supprimer tes anciennes sauvegardes et repartir de zéro, soit vérifier si ton logiciel de sauvegarde te permet de supprimer uniquement ce dossier.
 </Alert>
 
-<HowTo title="How to exclude Signal from Time Machine (Mac)">
-  **Mac only:**
+<HowTo title="Comment exclure Signal de Time Machine (Mac)">
+  **Mac uniquement :**
   <StepList>
-    1. **Find the Signal folder:** It's inside a hidden folder, so you need to go to it directly. <MenuPath inline>Open **Finder** > **Go** menu > **Go to Folder** > type `~/Library/Application Support/` and press Return</MenuPath>. Keep this window open.
-    2. **Add it to the excluded list:** <MenuPath inline>Apple menu > **System Settings** > **General** > **Time Machine** > **Options**</MenuPath>. Drag the **Signal** folder from the Finder window into the list, then click **Done**.
+    1. **Trouve le dossier Signal :** il se trouve dans un dossier masqué, donc tu dois y accéder directement. <MenuPath inline>Ouvre le **Finder** > menu **Aller** > **Aller au dossier** > tape `~/Library/Application Support/` et appuie sur Retour</MenuPath>. Garde cette fenêtre ouverte.
+    2. **Ajoute-le à la liste des exclusions :** <MenuPath inline>menu Pomme > **Réglages Système** > **Général** > **Time Machine** > **Options**</MenuPath>. Fais glisser le dossier **Signal** depuis la fenêtre du Finder vers la liste, puis clique sur **OK**.
   </StepList>
 
-  While you're at it, make sure you [encrypt your Time Machine backups](https://support.apple.com/guide/mac-help/mh21241/mac) with a strong password from your password manager.
+  Tant que tu y es, pense à [chiffrer tes sauvegardes Time Machine](https://support.apple.com/guide/mac-help/mh21241/mac) avec un mot de passe solide tiré de ton gestionnaire de mots de passe.
 </HowTo>
 
-<HowTo title="How to exclude Signal from other backup software">
-  If you use other backup software, look in its settings for the list of excluded folders and add the Signal folder:
+<HowTo title="Comment exclure Signal d'autres logiciels de sauvegarde">
+  Si tu utilises un autre logiciel de sauvegarde, cherche dans ses réglages la liste des dossiers exclus et ajoute le dossier Signal :
 
-  * *Mac:* `~/Library/Application Support/Signal`
-  * *Windows:* `%AppData%\Signal`
+  * *Mac :* `~/Library/Application Support/Signal`
+  * *Windows :* `%AppData%\Signal`
 
-  **Windows:** The built-in Windows backups (Windows Backup and File History) don't back up the Signal folder by default, so you only need to do this if you use other backup software.
+  **Windows :** les outils de sauvegarde intégrés à Windows (Sauvegarde Windows et Historique des fichiers) ne sauvegardent pas le dossier Signal par défaut, donc tu n'as besoin de faire ça que si tu utilises un autre logiciel de sauvegarde.
 </HowTo>
