@@ -1,34 +1,34 @@
 ---
-title: Exclude Signal Desktop messages from your computer's backups
+title: Signal Desktopのメッセージをパソコンのバックアップから除外する
 preview: |
-  Makes sure your computer's backups don't accidentally expose your disappearing messages
+  パソコンのバックアップから消えるメッセージがうっかり漏れないようにする
 firstPublished: 2026-12-01
 lastUpdated: 2026-12-01
 ---
 
-If you use Signal Desktop on your computer, your backup software might be saving copies of your Signal messages, including disappearing messages that have already been deleted. If the cops confiscate your backup drive, they may be able to recover messages you thought were gone, which defeats the point of disappearing messages.
+パソコンでSignal Desktopを使っている場合、バックアップソフトがSignalのメッセージのコピーを保存しているかもしれません。すでに削除された消えるメッセージも含めてです。警察にバックアップドライブを押収されたら、消えたと思っていたメッセージを復元されるおそれがあります。これでは消えるメッセージを使う意味がありません。
 
-Signal on **iPhone** and **Android** already excludes your Signal messages from backups, so you only need to do this on your computer if you're using Signal Desktop.
+**iPhone**と**Android**のSignalは、もともとSignalのメッセージをバックアップから除外しています。なので、この設定が必要なのはパソコンでSignal Desktopを使っている場合だけです。
 
 <Alert type="warning">
-  **Delete old backups:** The steps below only protect your new backups. Your older backups may still have copies of your Signal messages from before you made this change. You should either delete your older backups and start fresh or see if there's a way in your backup software to delete just that folder.
+  \*\*古いバックアップを削除する：\*\*以下の手順で守られるのは、これから作られるバックアップだけです。古いバックアップには、この設定を変更する前のSignalのメッセージのコピーがまだ残っている可能性があります。古いバックアップを削除して一からやり直すか、バックアップソフトでそのフォルダだけを削除する方法がないか確認しましょう。
 </Alert>
 
-<HowTo title="How to exclude Signal from Time Machine (Mac)">
-  **Mac only:**
+<HowTo title="Time MachineからSignalを除外する方法（Mac）">
+  **Macのみ：**
   <StepList>
-    1. **Find the Signal folder:** It's inside a hidden folder, so you need to go to it directly. <MenuPath inline>Open **Finder** > **Go** menu > **Go to Folder** > type `~/Library/Application Support/` and press Return</MenuPath>. Keep this window open.
-    2. **Add it to the excluded list:** <MenuPath inline>Apple menu > **System Settings** > **General** > **Time Machine** > **Options**</MenuPath>. Drag the **Signal** folder from the Finder window into the list, then click **Done**.
+    1. \*\*Signalフォルダを見つける：\*\*隠しフォルダの中にあるので、直接そのフォルダに移動する必要があります。 <MenuPath inline>**Finder**を開く > **移動**メニュー > **フォルダへ移動** > `~/Library/Application Support/` と入力してReturnキーを押す</MenuPath>。このウインドウは開いたままにしておきましょう。
+    2. **除外リストに追加する：**<MenuPath inline>Appleメニュー > **システム設定** > **一般** > **Time Machine** > **オプション**</MenuPath>。 Finderのウインドウから**Signal**フォルダをリストにドラッグして、**完了**をクリックします。
   </StepList>
 
-  While you're at it, make sure you [encrypt your Time Machine backups](https://support.apple.com/guide/mac-help/mh21241/mac) with a strong password from your password manager.
+  ついでに、パスワードマネージャーで作った強力なパスワードを使って[Time Machineのバックアップを暗号化](https://support.apple.com/guide/mac-help/mh21241/mac)しておきましょう。
 </HowTo>
 
-<HowTo title="How to exclude Signal from other backup software">
-  If you use other backup software, look in its settings for the list of excluded folders and add the Signal folder:
+<HowTo title="ほかのバックアップソフトからSignalを除外する方法">
+  ほかのバックアップソフトを使っている場合は、その設定で除外フォルダのリストを探して、Signalフォルダを追加しましょう：
 
-  * *Mac:* `~/Library/Application Support/Signal`
-  * *Windows:* `%AppData%\Signal`
+  * *Mac：* `~/Library/Application Support/Signal`
+  * *Windows：* `%AppData%\Signal`
 
-  **Windows:** The built-in Windows backups (Windows Backup and File History) don't back up the Signal folder by default, so you only need to do this if you use other backup software.
+  \*\*Windows：\*\*Windowsに標準搭載のバックアップ機能（Windows バックアップとファイル履歴）は、初期設定ではSignalフォルダをバックアップしません。なので、この設定が必要なのはほかのバックアップソフトを使っている場合だけです。
 </HowTo>
