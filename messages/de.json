@@ -1,7 +1,7 @@
 {
   "site": {
-    "title": "Checklisten zur digitalen Sicherheit für Aktivist*innen",
-    "description": "Verständliche Schritte für digitale Sicherheit und sicheres Protestieren."
+    "title": "Digitale Sicherheits-Checklisten für Aktivist*innen",
+    "description": "Verständliche Schritte für digitale Sicherheit und Sicherheit bei Aktionen"
   },
   "faq": {
     "defaultTitle": "Häufig gestellte Fragen"
@@ -9,7 +9,7 @@
   "nav": {
     "home": "Startseite",
     "checklists": "Sicherheits-Checklisten",
-    "news": "News",
+    "news": "Nachrichten",
     "resources": "Ressourcen",
     "about": "Über uns",
     "browseAllChecklists": "Alle Checklisten ansehen",
@@ -20,13 +20,13 @@
   },
   "navItems": {
     "search": {
-      "dialogTitle": "Website durchsuchen",
-      "dialogDescription": "Nutz die Suchleiste, um passende Inhalte auf der ganzen Website zu finden.",
+      "dialogTitle": "Seite durchsuchen",
+      "dialogDescription": "Nutze die Suchleiste, um passende Inhalte auf der ganzen Seite zu finden.",
       "placeholder": "Suchen …",
       "searching": "Suche läuft …",
-      "popularHeading": "Beliebte Suchen",
+      "popularHeading": "Beliebte Suchanfragen",
       "topGuidesHeading": "Top-Anleitungen",
-      "pressEnter": "Drück {kbd}, um zu suchen"
+      "pressEnter": "Drücke {kbd} um zu suchen"
     },
     "updates": {
       "title": "Sicherheitsupdate-Check",
@@ -66,13 +66,13 @@
     }
   },
   "hero": {
-    "title": "Checklisten zur digitalen Sicherheit für Aktivist*innen",
-    "description": "Verständliche Schritte für digitale Sicherheit und sicheres Protestieren.",
+    "title": "Digitale Sicherheits-Checklisten für Aktivist*innen",
+    "description": "Verständliche Schritte für digitale Sicherheit und Sicherheit bei Aktionen",
     "primaryCta": "Grundlagen der digitalen Sicherheit",
     "secondaryCta": "Veranstalte eine Security-Party"
   },
   "trustPoints": {
-    "whyTitle": "Warum wir diese Seite gemacht haben",
+    "whyTitle": "Warum wir diese Seite gebaut haben",
     "whyDescription": "Als wir uns umgesehen haben, ist uns aufgefallen, dass die vorhandenen Ressourcen entweder zu simpel oder zu kompliziert waren. Wir wollten einen Weg schaffen, wie Leute ihre Sicherheit verbessern können, ohne selbst zu Expert*innen werden zu müssen.",
     "reviewedTitle": "Geprüft von Leuten, die mittendrin sind",
     "reviewedDescription": "Alle unsere Anleitungen werden von mehreren Expert*innen für Sicherheit und Schutz geprüft, die eng mit Aktivist*innen und Organizer*innen an vorderster Front zusammenarbeiten.",
@@ -84,7 +84,7 @@
     "nothingToHideNetworks": "Diese Sorge hören wir oft, wenn wir Leute zum Thema Privatsphäre im Aktivismus schulen. Die Sache ist die: Wenn die Cops an das Handy einer einzigen Person kommen, können sie ganze aktivistische Netzwerke erfassen (deine Kontakte, deine Signal-Chats, deinen Standortverlauf und mehr). Es geht also nicht nur um deine persönliche Sicherheit. Frag dich selbst: „Wenn meine Geräte und Daten in den Händen des Staates wären, wäre meine Sicherheit dann stark genug, um die Menschen in meinem Netzwerk zu schützen?“"
   },
   "featured": {
-    "sectionTitle": "Seiten, die unsere Guides geteilt haben"
+    "sectionTitle": "Seiten, die unsere Anleitungen geteilt haben"
   },
   "homepage": {
     "situationLinksLabel": "Checklisten nach Situation",
@@ -148,7 +148,7 @@
   "footer": {
     "branding": {
       "title": "Activist Checklist",
-      "description": "Verständliche Schritte für digitale Sicherheit und sicheres Protestieren."
+      "description": "Verständliche Schritte für digitale Sicherheit und Sicherheit bei Aktionen"
     },
     "stayUpdated": "Bleib auf dem Laufenden",
     "sections": {
@@ -190,10 +190,10 @@
   },
   "search": {
     "placeholder": "Suchen …",
-    "dialogTitle": "Inhalte der Website durchsuchen",
+    "dialogTitle": "Seiteninhalte durchsuchen",
     "dialogDescription": "Alle Seiten und Anleitungen auf dieser Website durchsuchen",
     "close": "Suche schließen",
-    "mostReadHeading": "Meistgelesene Guides",
+    "mostReadHeading": "Meistgelesene Anleitungen",
     "resultsLabel": "Suchergebnisse",
     "resultCount": "{count, plural, =0 {Keine Ergebnisse} one {# Ergebnis} other {# Ergebnisse}}",
     "searching": "Suche läuft …",
@@ -445,8 +445,7 @@
     "readMinutes": "{minutes} Min. Lesezeit",
     "explainer": "Erklärtext",
     "howTo": "Schritt-für-Schritt-Anleitung",
-    "readGuide": "Zur Anleitung",
-    "understandWhy": "Verstehen, warum"
+    "readGuide": "Zur Anleitung"
   },
   "news": {
     "title": "News zu Überwachung",

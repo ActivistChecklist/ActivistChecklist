@@ -1,0 +1,34 @@
+---
+title: Escludi i messaggi di Signal Desktop dai backup del tuo computer
+preview: |
+  Fa in modo che i backup del tuo computer non espongano per sbaglio i tuoi messaggi a scomparsa
+firstPublished: 2026-12-01
+lastUpdated: 2026-12-01
+---
+
+Se usi Signal Desktop sul computer, il tuo software di backup potrebbe salvare copie dei tuoi messaggi di Signal, compresi i messaggi a scomparsa che sono già stati eliminati. Se la polizia sequestra il tuo disco di backup, potrebbe riuscire a recuperare messaggi che pensavi spariti, e così i messaggi a scomparsa non servono più a niente.
+
+Signal su **iPhone** e **Android** esclude già i tuoi messaggi dai backup, quindi devi farlo solo sul computer, se usi Signal Desktop.
+
+<Alert type="warning">
+  **Elimina i backup vecchi:** i passaggi qui sotto proteggono solo i tuoi nuovi backup. I tuoi backup più vecchi potrebbero contenere ancora copie dei tuoi messaggi di Signal di prima che facessi questa modifica. Ti conviene eliminare i backup più vecchi e ricominciare da zero, oppure vedere se il tuo software di backup ti permette di eliminare solo quella cartella.
+</Alert>
+
+<HowTo title="Come escludere Signal da Time Machine (Mac)">
+  **Solo Mac:**
+  <StepList>
+    1. **Trova la cartella di Signal:** si trova dentro una cartella nascosta, quindi devi andarci direttamente. <MenuPath inline>Apri il **Finder** > menu **Vai** > **Vai alla cartella** > digita `~/Library/Application Support/` e premi Invio</MenuPath>. Tieni aperta questa finestra.
+    2. **Aggiungila all'elenco delle esclusioni:** <MenuPath inline>menu Apple > **Impostazioni di Sistema** > **Generali** > **Time Machine** > **Opzioni**</MenuPath>. Trascina la cartella **Signal** dalla finestra del Finder nell'elenco, poi clicca su **Fine**.
+  </StepList>
+
+  Già che ci sei, assicurati di [cifrare i tuoi backup di Time Machine](https://support.apple.com/guide/mac-help/mh21241/mac) con una password robusta presa dal tuo password manager.
+</HowTo>
+
+<HowTo title="Come escludere Signal da altri software di backup">
+  Se usi un altro software di backup, cerca nelle sue impostazioni l'elenco delle cartelle escluse e aggiungi la cartella di Signal:
+
+  * *Mac:* `~/Library/Application Support/Signal`
+  * *Windows:* `%AppData%\Signal`
+
+  **Windows:** i backup integrati di Windows (Backup di Windows e Cronologia file) non includono la cartella di Signal per impostazione predefinita, quindi devi farlo solo se usi un altro software di backup.
+</HowTo>
