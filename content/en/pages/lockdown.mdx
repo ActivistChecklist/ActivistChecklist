@@ -3,13 +3,13 @@ title: "Lockdown Mode and Advanced Protection: usability trade-offs"
 navTitle: Lockdown Mode trade-offs
 seoDescription: Should you enable iPhone Lockdown Mode or Android Advanced Protection? Every feature it disables and whether the security trade is worth it for you.
 firstPublished: 2025-09-30
-lastUpdated: 2026-01-22
+lastUpdated: 2026-12-02
 ---
 On iPhone, [**Lockdown Mode**](https://support.apple.com/en-us/105120) and on Android, the [**Advanced Protection Program**](https://landing.google.com/intl/en_us/advancedprotection/) offer enhanced protection against mercenary spyware. Both features come with some usability trade-offs.
 
 For anyone worried about targeted attacks, these trade-offs will likely be worth the big increase in security. If you encounter issues that don't work for your needs, you can always disable the feature later.
 
-## iPhone Lockdown Mode: Features that will be harder to use
+## iPhone Lockdown Mode: Features that will be harder to use {#iphone}
 
 * **No clickable links in messages (mainly within iMessage)** - Links show as raw URLs and don't work (i.e. are not instantly clickable). You have to copy-paste them manually to a browser. This encourages you to make sure they are safe before doing so, since spyware often arrives via a text message containing a custom-designed link that is impossible to ignore for you in particular.
 * **Most message attachments blocked (also mainly within iMessage)** - When receiving PDFs, documents, Office files, contacts, location over iMessage, you might not be able to view them normally and iMessage will indicate "1 attachment." This is because some spyware can be delivered through malicious attachments.
@@ -24,14 +24,23 @@ For anyone worried about targeted attacks, these trade-offs will likely be worth
 
 Learn more about [Apple's Lockdown Mode](https://support.apple.com/en-us/105120).
 
-## Google/Android Advanced Protection Program
+## Android Advanced Protection Program {#android}
 
-* **Security key required** - Must use [security key/passkey](term:security-key) for every new device sign-in to Google Account, which can take some getting used to.
+
+
 * **JavaScript optimizer disabled (Chrome)** - Some complex websites may not work properly.
 * **No sideloading** - Can't install apps from outside Play Store or verified stores.
-* **USB locked when device locked** - Must unlock device before connecting USB accessories.
+* **USB locked when device locked (Google Pixel only)** - Must unlock device before connecting USB accessories.
 * **Insecure wifi blocked** - Won't auto-connect to open/WEP wifi networks.
+* **2G support is turned off** - If you find yourself in a location with only a 2G cellular network, your phone will simply not connect (as 2G is more insecure than 4G / 5G).
 * **Enhanced Safe Browsing warnings** - More download warnings and potentially blocked websites.
 * **Fast charging might not work as expected** - You might need to unlock the phone in order to activate fast charging.
+* **Some apps may not load** - If that happens, you may need to turn off "Memory Tagging Extension" for that particular app. This happens sometimes for banking apps and other sensitive apps.
+* **Calls from suspected spam numbers blocked** - This could mean you miss unexpected everyday calls. They will show up in your missed call log and you can call back if needed.
 
 Learn more about [Android Advanced Protection Program](https://security.googleblog.com/2025/05/advanced-protection-mobile-devices.html).
+
+<Alert type="info">
+  Android Advanced Protection is a separate program from [Google Advanced Protection](https://landing.google.com/advancedprotection/) which helps protect your account (regardless of if you have an Android phone).
+</Alert>
+

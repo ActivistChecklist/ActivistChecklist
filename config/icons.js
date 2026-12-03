@@ -64,6 +64,7 @@ export const GUIDE_ICONS = {
   travel: IoAirplane,
   signal: IoChatbubble,
   whatsapp: IoChatbubble,
+  android: IoPhonePortraitFixed,
   secondary: IoPhonePortraitFixed,
   emergency: IoNotifications,
   spyware: IoEyeOff,
