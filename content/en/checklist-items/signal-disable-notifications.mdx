@@ -3,27 +3,32 @@ title: Hide message preview and sender name for Signal notifications
 preview: >
   If your phone is confiscated, the cops can get access to your notification history.
 firstPublished: 2026-01-28
-lastUpdated: 2026-04-06
+lastUpdated: 2026-12-02
 ---
 
 If your phone is confiscated, there are two ways the cops can get access to your notification history:
 
-1. They can see the notifications on your home screen without unlocking your phone.
-2. If they use hacking tools, they can get access to the log of notifications your phone has received. ([Example from the Prairieland case](https://bsky.app/profile/activistchecklist.org/post/3mityctmsfc2v).)
+1. If they confiscate your phone when it is powered on, they can see the notifications on your lock screen without unlocking your phone. (Yet another reason to power your phone off if your risk is going up!)
+2. If they use hacking tools, they can sometimes get access to the log of notifications your phone has received. ([Example from the Prairieland case in 2026](https://bsky.app/profile/activistchecklist.org/post/3mityctmsfc2v). Apple has since [fixed](https://www.404media.co/apple-fixes-bug-that-let-fbi-extract-deleted-signal-messages-after-404-media-coverage/) this bug on iPhones, so make sure you've [updated your operating system](/updates/) since late April 2026.)
 
 This only applies to incoming messages. And this is a risk even after the message has disappeared from Signal (if you have disappearing messages enabled).
 
-<HowTo title="How to disable Signal notifications">
-  <MenuPath>*On iPhone:* Open Signal > Tap your profile picture > Settings > Notifications > Notification Content > **Select "No Name or Content"**</MenuPath>
-  <MenuPath>*On Android:* Open Signal > Tap your profile picture to open Settings > Notifications > Show > **Select "No name or message"**</MenuPath>
+<HowTo title="How to hide Signal notification content">
+  <MenuPath>*On iPhone:* Open Signal > Tap your profile picture > **Settings** > **Notifications** > **Notification Content** > Select **No Name or Content**</MenuPath>
+  
+  <MenuPath>*On Android:* Open Signal > Tap your profile picture to open **Settings** > **Notifications** > **Show** > Select **No name or message**</MenuPath>
+
+  Or you can select **Name Only** if you prefer. This hides the message but still shows who sent it.
+
+  **Android notification history:** If your phone has the "notification history" feature turned on, turn it off too. It keeps a log of your notifications after you dismiss them.
+
+  <MenuPath>*On Android:* **Settings** > **Notifications** > **Notification history** > Turn it off</MenuPath>
 </HowTo>
 
 <Alert type="warning">
-  If you disable Signal notifications at the phone operating system level, you won't be notified about incoming Signal calls.
+  If you fully disable Signal notifications at the phone operating system level, you won't be notified about incoming Signal calls.
 </Alert>
 
 <Alert type="info">
-  If you use Signal Desktop, make sure to disable notifications there as well.
+  If you use Signal Desktop, make sure to set its notification content to **No name or content** as well.
 </Alert>
-
-**FYI:** If you want to clear the notification log that iOS has already stored, the only way to do that is to factory reset your phone and restore it as a new device — not from a backup, as backups include the notification history.
