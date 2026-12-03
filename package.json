@@ -84,7 +84,7 @@
     "@fastify/helmet": "^13.2.0",
     "@fastify/rate-limit": "^11.3.0",
     "@hookform/resolvers": "^7.0.10",
-    "@keystar/ui": "~0.10.1",
+    "@keystar/ui": "~0.10.2",
     "@keystatic/core": "^0.6.10",
     "@keystatic/next": "^5.0.5",
     "@next/env": "^16.4.6",
@@ -140,7 +140,7 @@
     "remark-html": "^16.0.1",
     "remark-parse": "^11.0.0",
     "server-only": "^0.0.1",
-    "tailwind-merge": "^3.7.1",
+    "tailwind-merge": "^3.7.2",
     "tailwindcss-animate": "^1.0.7",
     "unified": "^11.0.5",
     "zod": "^4.6.7"
