@@ -143,6 +143,16 @@ describe('checklistSections config', () => {
     }
   });
 
+  it('only gives homepageLink to checklists that are not featured', () => {
+    for (const section of sections) {
+      for (const key of section.items) {
+        if (!navData.items[key].homepageLink) continue;
+        expect(section.featured, `${section.key} -> ${key}`).not.toContain(key);
+        expect(navData.items[key].lowPriority, key).toBeFalsy();
+      }
+    }
+  });
+
   it('lists every checklist exactly once', () => {
     const listed = sections.flatMap((section) => section.items);
     expect(new Set(listed).size).toBe(listed.length);
