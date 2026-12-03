@@ -554,7 +554,23 @@ const passcodeGeneratorComponent = block({
 const passphraseGeneratorComponent = block({
   label: 'Passphrase generator',
   description: "Random 5 to 8-word passphrase, made in the reader's browser",
-  schema: {},
+  schema: {
+    words: fields.select({
+      label: 'Starting word count',
+      options: [
+        { label: '5 words', value: '5' },
+        { label: '6 words', value: '6' },
+        { label: '7 words (default)', value: '7' },
+        { label: '8 words', value: '8' },
+      ],
+      defaultValue: '7',
+    }),
+    hideWarning: fields.checkbox({
+      label: 'Hide the short passphrase warning',
+      description: 'For phones, where 5 words is plenty. Keep it on for laptops.',
+      defaultValue: false,
+    }),
+  },
   ContentView() {
     return (
       <div style={{ fontSize: 13, color: '#64748b' }}>
