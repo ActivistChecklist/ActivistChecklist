@@ -1,12 +1,11 @@
 ---
 title: Restrict which apps can see nearby devices (which can reveal your location)
 preview: >
-  Apps can use nearby devices to figure out where you are, even without location
-  permission
+  Apps can use nearby devices to figure out where you are
 firstPublished: 2026-12-02
 lastUpdated: 2026-12-02
 ---
-The "Nearby devices" permission lets apps scan bluetooth, wifi, and other radio frequencies for devices like smart watches, headphones, AirTags, etc. Apps can use this to infer your location, even if you haven't given them location permission. This can then be accessed by the cops if your device is confiscated.
+The "Nearby devices" permission lets apps scan bluetooth, wifi, and other radio frequencies for devices like smart watches, headphones, AirTags, etc. Apps can use this to figure out where you are. This can then be accessed by the cops if your device is confiscated.
 
 <HowTo title="How to restrict nearby devices permissions">
   <StepList>
@@ -16,4 +15,6 @@ The "Nearby devices" permission lets apps scan bluetooth, wifi, and other radio 
        * Allowed to keep app working: For apps that absolutely need access to other devices, but don't need bluetooth
        * Allow: For apps that need bluetooth, if they don't work properly when set to "Allowed to keep app working"
   </StepList>
+
+  *If you don't see **Allowed to keep app working**, your phone doesn't have that option yet. Pick **Don't allow** unless the app needs bluetooth.*
 </HowTo>
