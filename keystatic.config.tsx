@@ -471,6 +471,24 @@ const anchorSectionComponent = wrapper({
 });
 
 // Shared set used in most collections
+const platformOnlyComponent = wrapper({
+  label: 'Only for one platform',
+  description:
+    'Hide this content when the checklist item is shown for a different platform. Most platform steps are detected automatically (see lib/platform-filter.js), so use this only for prose.',
+  schema: {
+    platform: fields.select({
+      label: 'Platform',
+      options: [
+        { label: 'iPhone', value: 'iphone' },
+        { label: 'Android', value: 'android' },
+        { label: 'Mac', value: 'mac' },
+        { label: 'Windows', value: 'windows' },
+      ],
+      defaultValue: 'iphone',
+    }),
+  },
+});
+
 const contentComponents = {
   Alert: alertComponent,
   HowTo: howToComponent,
@@ -483,6 +501,7 @@ const contentComponents = {
   Collapsible: collapsibleComponent,
   InlineChecklist: inlineChecklistComponent,
   StepList: stepListComponent,
+  PlatformOnly: platformOnlyComponent,
   ListLabel: listLabelComponent,
   ExpandableList: expandableListComponent,
   u: underlineComponent,
@@ -613,6 +632,19 @@ const checklistItemComponent = block({
       label: 'Important',
       description: 'Show the Important badge before the title on this page.',
       defaultValue: false,
+    }),
+    platform: fields.select({
+      label: 'Platform',
+      description:
+        'Only show the steps and tips for this platform (for example, on a guide just for Android). Blocks labelled for another platform are hidden.',
+      options: [
+        { label: 'All platforms', value: 'all' },
+        { label: 'iPhone', value: 'iphone' },
+        { label: 'Android', value: 'android' },
+        { label: 'Mac', value: 'mac' },
+        { label: 'Windows', value: 'windows' },
+      ],
+      defaultValue: 'all',
     }),
     alwaysExpanded: fields.checkbox({
       label: 'Always expanded',
