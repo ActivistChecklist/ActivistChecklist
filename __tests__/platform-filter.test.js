@@ -152,4 +152,34 @@ describe('remarkPlatformBlocks', () => {
     const src = 'Go to <MenuPath inline>*iPhone:* **Settings**</MenuPath> now.';
     expect(await render(src, 'android')).toContain('Settings');
   });
+
+  it('lets a hand-placed PlatformOnly end the run before it', async () => {
+    const src = `<HowTo title="How to do it">
+  **iPhone:** Tap the iPhone thing.
+
+  <PlatformOnly platform="android">
+    Tap the Android thing.
+  </PlatformOnly>
+</HowTo>`;
+    const android = await render(src, 'android');
+    expect(android).toContain('Tap the Android thing');
+    expect(android).not.toContain('Tap the iPhone thing');
+    const iphone = await render(src, 'iphone');
+    expect(iphone).toContain('Tap the iPhone thing');
+    expect(iphone).not.toContain('Tap the Android thing');
+  });
+
+  it('keeps both platforms in a list item that has a paragraph for each', async () => {
+    const src = `1. **iPhone:** Tap the iPhone thing.
+
+   **Android:** Tap the Android thing.
+2. Step two`;
+    const android = await render(src, 'android');
+    expect(android).toContain('Tap the Android thing');
+    expect(android).not.toContain('Tap the iPhone thing');
+    expect(android).toContain('Step two');
+    const iphone = await render(src, 'iphone');
+    expect(iphone).toContain('Tap the iPhone thing');
+    expect(iphone).not.toContain('Tap the Android thing');
+  });
 });
