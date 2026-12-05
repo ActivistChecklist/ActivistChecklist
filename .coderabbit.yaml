@@ -33,9 +33,22 @@ reviews:
       instructions: |
         Check that frontmatter is complete and valid.
         Flag hardcoded English strings that should be wrapped for i18n/Crowdin.
-    - path: 'pages/api/**'
+    - path: 'api/**'
       instructions: |
         Review carefully for authentication, input validation, and data exposure risks.
+    - path: 'messages/*.json'
+      instructions: |
+        messages/en.json is the only file contributors edit. Crowdin writes the
+        other locale files (ar, de, es, fr, it, ja) on its own l10n_main PRs, and
+        a key missing from them falls back to English at runtime. On any PR that
+        is not from l10n_main, do not ask for new keys to be added to or
+        translated in the non-English files, and do not flag them as missing.
+        On l10n_main PRs, flagging English left untranslated is useful.
+    - path: 'content/{ar,de,es,fr,it,ja}/**'
+      instructions: |
+        These files are Crowdin translations of content/en/. On any PR that is
+        not from l10n_main, do not ask for an English change to be mirrored into
+        them. Crowdin updates them from the English source.
   finishing_touches:
     docstrings:
       enabled: false
