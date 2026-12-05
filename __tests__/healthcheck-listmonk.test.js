@@ -182,6 +182,24 @@ describe('healthcheck-listmonk.sh', () => {
     expect(run.pingBody).toContain('verdict=RECOVERED');
   });
 
+  // 2026-12-05: Cloudflare answered every request with 525 because it could not
+  // finish TLS with May First's proxy. Subscribes failed through the same edge,
+  // and the check restarted a listmonk that was fine.
+  it('reports a Cloudflare origin TLS failure as down without restarting listmonk', () => {
+    const edgeTls = {
+      '/api/health': ['525'],
+      '/subscription': ['525'],
+      '/api-server/subscribe': ['reject'],
+    };
+    runCheck(edgeTls);
+    const run = runCheck(edgeTls);
+    expect(run.launched).toBe(false);
+    expect(run.pings).toEqual([`${PING}/fail`]);
+    expect(run.pingBody).toContain('verdict=DOWN');
+    expect(run.pingBody).toContain('Cloudflare could not complete TLS with the origin (http=525)');
+    expect(run.log).toContain('Not restarting: Cloudflare could not complete TLS');
+  });
+
   // 2026-11-24: a host reboot killed listmonk, the next run brought it back, and
   // the page arrived after the outage was already over.
   it('does not page for the first bad run in an hour', () => {
