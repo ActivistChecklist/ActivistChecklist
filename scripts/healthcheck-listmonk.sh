@@ -148,16 +148,22 @@ snippet() {
 # tell a timeout (curl_exit=28) from a refused connection (7) or DNS (6).
 FETCH_BODY=""
 FETCH_INFO=""
+FETCH_HTTP=""
 fetch() {
   local out rc=0
   out="$(curl -s -m 5 -w $'\n%{http_code}' "$1" 2>/dev/null)" || rc=$?
   FETCH_BODY="${out%$'\n'*}"
-  FETCH_INFO="http=${out##*$'\n'} curl_exit=$rc"
+  FETCH_HTTP="${out##*$'\n'}"
+  FETCH_INFO="http=$FETCH_HTTP curl_exit=$rc"
 }
 
 # Liveness only: is something answering on listmonk's own port?
+# Sets LIVENESS_HTTP to the health API's status, so a Cloudflare 525/526 can be
+# told apart from listmonk itself being down.
+LIVENESS_HTTP=""
 probe_liveness() {
   fetch "$HEALTH_URL"
+  LIVENESS_HTTP="$FETCH_HTTP"
   if grep -qF "$HEALTH_MARKER" <<<"$FETCH_BODY"; then
     echo "OK: listmonk API is responding at $HEALTH_URL"
     return 0
@@ -243,8 +249,11 @@ run_roundtrip "initial"
 # probe proves nothing, a dead site API or a malformed probe is not listmonk's
 # fault, and a subscribe that just went through proves listmonk is serving.
 # Bouncing the service on any of those just adds an outage to an outage.
-needs_restart="$(restart_needed "$liveness_ok" "$ROUNDTRIP_VERDICT")"
-if [[ "$needs_restart" == true && "$liveness_ok" == true ]]; then
+edge_tls="$(edge_tls_failure "$LIVENESS_HTTP")"
+needs_restart="$(restart_needed "$liveness_ok" "$ROUNDTRIP_VERDICT" "$LIVENESS_HTTP")"
+if [[ "$liveness_ok" == false && "$edge_tls" == true ]]; then
+  echo "Not restarting: Cloudflare could not complete TLS with the origin (http=$LIVENESS_HTTP). That is between Cloudflare and May First's proxy, not listmonk."
+elif [[ "$needs_restart" == true && "$liveness_ok" == true ]]; then
   echo "Listmonk is listening but the subscribe path is broken; restarting anyway."
 elif [[ "$needs_restart" == false && "$liveness_ok" == false ]]; then
   echo "Not restarting: the round trip just subscribed through listmonk, so it is serving. The probe's path from this host is what failed."
@@ -317,7 +326,9 @@ case "$verdict" in
   RECOVERED) reason="listmonk was down on arrival and had to be restarted" ;;
   STALE) reason="server checkout has not fetched in ${LISTMONK_REPO_MAX_AGE_HOURS:-6}h - is sync-repo.sh scheduled?" ;;
   *)
-    if [[ "$liveness_ok" == false && "$ROUNDTRIP_VERDICT" == PASS ]]; then
+    if [[ "$liveness_ok" == false && "$edge_tls" == true ]]; then
+      reason="Cloudflare could not complete TLS with the origin (http=$LIVENESS_HTTP), so listmonk was not restarted. Check the zone's origin post-quantum setting and the origin cert"
+    elif [[ "$liveness_ok" == false && "$ROUNDTRIP_VERDICT" == PASS ]]; then
       reason="listmonk's public URL did not answer this host, though a subscribe through the site went through"
     else
       reason="listmonk is down"
