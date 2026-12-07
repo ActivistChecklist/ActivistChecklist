@@ -1,0 +1,22 @@
+---
+title: Don't put sensitive info in a Signal group description if the group link is enabled
+preview: |
+  Anyone with the group link can read the description before they join.
+firstPublished: 2026-12-07
+lastUpdated: 2026-12-07
+---
+Many activist groups put sensitive information in the "group description" for their Signal groups. This can include stuff like links or passwords to encrypted documents that the group needs easy access to.
+
+Most folks don't know that if you have **"Group link"** enabled, someone can see the group description after they click the group link but before they click "Join" or "Request to join." So if a bad actor gets the link, they can see the link to your documents or any other sensitive info you have in the description, but you'll never know they saw it.
+
+Signal still displays the group description even if you have "Require admin approval" on.
+
+<HowTo title="How to check if your group link is on">
+  <StepList>
+    1. <MenuPath inline>Signal > \[Group] > Tap the group name at the top > **Group link**</MenuPath>
+    2. If the group link is on and you don't need it, turn it off. If you do need it, move any sensitive info out of the group description.
+    3. If the link has already been shared, remove the sensitive info from the description and change any passwords that were in it.
+  </StepList>
+</HowTo>
+
+An alternative way to keep information around is to use the [**pinned messages feature**](https://support.signal.org/hc/articles/10270961459226-Signal-Pinned-Messages). The downside is that it will disappear on the usual timer, so you'll have to re-post and re-pin it. We don't recommend turning off disappearing messages to pin it, because then it will be around forever even if someone's phone gets confiscated years from now. As a compromise, you can set disappearing messages to 4 weeks, post the message, pin it, then set it back to your usual shorter time. That way, you only have to re-post the important message once a month.
