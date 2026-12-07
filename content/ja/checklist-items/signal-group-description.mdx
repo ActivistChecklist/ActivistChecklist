@@ -1,23 +1,23 @@
 ---
-title: Don't put sensitive info in a Signal group description if the group link is enabled
+title: グループリンクを有効にしているなら、Signalのグループ説明に機密情報を書かない
 preview: |
-  Anyone with the group link can read the description before they join.
+  グループリンクを持っている人なら誰でも、参加する前に説明文を読めてしまいます。
 firstPublished: 2026-12-07
 lastUpdated: 2026-12-07
 ---
 
-Many activist groups put sensitive information in the "group description" for their Signal groups. This can include stuff like links or passwords to encrypted documents that the group needs easy access to.
+多くのアクティビストグループが、Signalグループの「グループの説明」に機密情報を書いています。たとえば、グループですぐにアクセスしたい暗号化ドキュメントへのリンクやパスワードなどです。
 
-Most folks don't know that if you have **"Group link"** enabled, someone can see the group description after they click the group link but before they click "Join" or "Request to join." So if a bad actor gets the link, they can see the link to your documents or any other sensitive info you have in the description, but you'll never know they saw it.
+あまり知られていませんが、\*\*「グループリンク」\*\*を有効にしていると、グループリンクをクリックした人は「参加」や「参加をリクエスト」を押す前の段階でグループの説明を見ることができます。つまり、悪意のある人がリンクを手に入れると、説明文にあるドキュメントへのリンクやその他の機密情報を見られてしまい、しかも見られたことにあなたは気づけません。
 
-Signal still displays the group description even if you have "Require admin approval" on.
+「管理者の承認が必要」をオンにしていても、Signalはグループの説明を表示します。
 
-<HowTo title="How to check if your group link is on">
+<HowTo title="グループリンクがオンになっているか確認する方法">
   <StepList>
-    1. <MenuPath inline>Signal > [Group] > Tap the group name at the top > **Group link**</MenuPath>
-    2. If the group link is on and you don't need it, turn it off. If you do need it, move any sensitive info out of the group description.
-    3. If the link has already been shared, remove the sensitive info from the description and change any passwords that were in it.
+    1. <MenuPath inline>Signal > [グループ] > 上部のグループ名をタップ > **グループリンク**</MenuPath>
+    2. グループリンクがオンになっていて、使う必要がなければオフにしましょう。必要な場合は、機密情報をグループの説明から移動させましょう。
+    3. すでにリンクを共有してしまっている場合は、説明文から機密情報を削除し、そこに書いてあったパスワードはすべて変更してください。
   </StepList>
 </HowTo>
 
-An alternative way to keep information around is to use the [**pinned messages feature**](https://support.signal.org/hc/articles/10270961459226-Signal-Pinned-Messages). The downside is that it will disappear on the usual timer, so you'll have to re-post and re-pin it. We don't recommend turning off disappearing messages to pin it, because then it will be around forever even if someone's phone gets confiscated years from now. As a compromise, you can set disappearing messages to 4 weeks, post the message, pin it, then set it back to your usual shorter time. That way, you only have to re-post the important message once a month.
+情報を残しておく別の方法として、[**メッセージのピン留め機能**](https://support.signal.org/hc/articles/10270961459226-Signal-Pinned-Messages)を使うこともできます。ただし、いつものタイマーで消えてしまうので、再投稿してピン留めし直す必要があります。ピン留めのために消えるメッセージをオフにするのはおすすめしません。そうすると、何年も先に誰かのスマホが押収された場合でも、そのメッセージがずっと残ってしまうからです。妥協案として、消えるメッセージを4週間に設定してメッセージを投稿し、ピン留めしてから、いつもの短い時間に戻すという方法があります。そうすれば、大事なメッセージの再投稿は月に一度で済みます。
