@@ -471,6 +471,24 @@ const anchorSectionComponent = wrapper({
 });
 
 // Shared set used in most collections
+const platformOnlyComponent = wrapper({
+  label: 'Only for one platform',
+  description:
+    'Hide this content when the checklist item is shown for a different platform. Most platform steps are detected automatically (see lib/platform-filter.js), so use this only for prose.',
+  schema: {
+    platform: fields.select({
+      label: 'Platform',
+      options: [
+        { label: 'iPhone', value: 'iphone' },
+        { label: 'Android', value: 'android' },
+        { label: 'Mac', value: 'mac' },
+        { label: 'Windows', value: 'windows' },
+      ],
+      defaultValue: 'iphone',
+    }),
+  },
+});
+
 const contentComponents = {
   Alert: alertComponent,
   HowTo: howToComponent,
@@ -483,6 +501,7 @@ const contentComponents = {
   Collapsible: collapsibleComponent,
   InlineChecklist: inlineChecklistComponent,
   StepList: stepListComponent,
+  PlatformOnly: platformOnlyComponent,
   ListLabel: listLabelComponent,
   ExpandableList: expandableListComponent,
   u: underlineComponent,
@@ -535,7 +554,23 @@ const passcodeGeneratorComponent = block({
 const passphraseGeneratorComponent = block({
   label: 'Passphrase generator',
   description: "Random 5 to 8-word passphrase, made in the reader's browser",
-  schema: {},
+  schema: {
+    words: fields.select({
+      label: 'Starting word count',
+      options: [
+        { label: '5 words', value: '5' },
+        { label: '6 words', value: '6' },
+        { label: '7 words (default)', value: '7' },
+        { label: '8 words', value: '8' },
+      ],
+      defaultValue: '7',
+    }),
+    hideWarning: fields.checkbox({
+      label: 'Hide the short passphrase warning',
+      description: 'For phones, where 5 words is plenty. Keep it on for laptops.',
+      defaultValue: false,
+    }),
+  },
   ContentView() {
     return (
       <div style={{ fontSize: 13, color: '#64748b' }}>
@@ -613,6 +648,19 @@ const checklistItemComponent = block({
       label: 'Important',
       description: 'Show the Important badge before the title on this page.',
       defaultValue: false,
+    }),
+    platform: fields.select({
+      label: 'Platform',
+      description:
+        'Only show the steps and tips for this platform (for example, on a guide just for Android). Blocks labelled for another platform are hidden.',
+      options: [
+        { label: 'All platforms', value: 'all' },
+        { label: 'iPhone', value: 'iphone' },
+        { label: 'Android', value: 'android' },
+        { label: 'Mac', value: 'mac' },
+        { label: 'Windows', value: 'windows' },
+      ],
+      defaultValue: 'all',
     }),
     alwaysExpanded: fields.checkbox({
       label: 'Always expanded',

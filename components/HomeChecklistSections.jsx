@@ -21,6 +21,8 @@ import { cn } from '@/lib/utils';
  * as a heading and not as one more card: no description, just a quiet link to
  * everything in the section. Its featured checklists get the same large cards
  * the homepage has always used, and explainers sit underneath as plain links.
+ * A checklist marked `homepageLink` in navigation.json joins those links (first,
+ * with its own icon) for guides worth listing that don't need a card.
  *
  * Headings use the section's short title, the same one the Checklists menu and
  * the situation links above use, so the three read as one set.
@@ -35,8 +37,11 @@ export default function HomeChecklistSections({ readMinutes = {}, estimatedTimes
       <div className="divide-y divide-border">
         {CHECKLIST_SECTIONS.map((section) => {
           const featuredKeys = new Set(section.featured.map((item) => item.key));
+          const guideLinks = section.items.filter(
+            (item) => item.homepageLink && !featuredKeys.has(item.key),
+          );
           const rest = section.items.filter(
-            (item) => !featuredKeys.has(item.key) && !item.lowPriority,
+            (item) => !featuredKeys.has(item.key) && !item.lowPriority && !item.homepageLink,
           );
           // An odd number of cards would leave a gap. The section's smaller
           // checklists fill it, or with none to show, the last card goes full width.
@@ -105,7 +110,12 @@ export default function HomeChecklistSections({ readMinutes = {}, estimatedTimes
                     </Card>
                   )}
                 </div>
-                <SectionReadLinks items={reads} readMinutes={readMinutes} className="mt-5" />
+                <SectionReadLinks
+                  items={[...guideLinks, ...reads]}
+                  readMinutes={readMinutes}
+                  estimatedTimes={estimatedTimes}
+                  className="mt-5"
+                />
               </div>
             </section>
           );
