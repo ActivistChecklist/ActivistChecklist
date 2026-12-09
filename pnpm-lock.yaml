@@ -286,8 +286,8 @@ importers:
         specifier: ^1.4.2
         version: 1.4.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@recogito/text-annotator':
-        specifier: ^4.3.7
-        version: 4.3.7
+        specifier: ^4.4.0
+        version: 4.4.0
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -316,8 +316,8 @@ importers:
         specifier: ^4.3.2
         version: 4.3.2
       lucide-react:
-        specifier: ^1.87.0
-        version: 1.87.0(@types/react@19.3.3)(react@19.3.1)
+        specifier: ^1.88.0
+        version: 1.88.0(@types/react@19.3.3)(react@19.3.1)
       mongodb:
         specifier: ^7.10.0
         version: 7.10.0
@@ -437,8 +437,8 @@ importers:
         specifier: ^3.3.2
         version: 3.3.2
       open-graph-scraper:
-        specifier: ^6.13.0
-        version: 6.13.0
+        specifier: ^6.14.0
+        version: 6.14.0
       pagefind:
         specifier: ^1.6.0
         version: 1.6.0
@@ -507,6 +507,9 @@ packages:
 
   '@annotorious/annotorious@3.8.9':
     resolution: {integrity: sha512-BKuXNDY2u+CmW0vPH/uHkoTd1T46A5+50KHoGcTt4g8+puOqH/9LCKphrNDIlAgVn+5se4Lm4ZkcQbdZyzTN3A==}
+
+  '@annotorious/core@3.10.0':
+    resolution: {integrity: sha512-AAqsAiHZEJsgQYeXb8VPk8C2GpI0HTFXYEgXP3AWKsyS4Jw2+NMqLL1V4//CqVwNab69nk2MuYDaKkZz3yewpA==}
 
   '@annotorious/core@3.8.10':
     resolution: {integrity: sha512-c3xM7e7gzP2S83tX3LQlBG3L4DPzTcFYIQ+k/rrtNKi86NwN0x5P4oCpgu/ZZF5JLtCcaIqERC2pzJ+vv5WZFQ==}
@@ -2192,8 +2195,8 @@ packages:
   '@recogito/text-annotator@3.4.10':
     resolution: {integrity: sha512-3W+vEH6n71sT96i+h1LGxxprsgvp9g16B1YDSd43bOwCU6TM2H6aX1N2sLJ8AweGpKrZXoonW4cUqgIh5jGL9Q==}
 
-  '@recogito/text-annotator@4.3.7':
-    resolution: {integrity: sha512-tTiOG0V8n1SyHUNrWyuuLEqsQHSdUWuMw+z8lC0TwqemlwbA6SFE8T2dT/bc1A0URKdFRk3bT+bpj3HOgkLQcw==}
+  '@recogito/text-annotator@4.4.0':
+    resolution: {integrity: sha512-z1Ab00WtuZxkS1M6iptqLCqkW+0MqHlb81n30ilji9VkMxWCIxJyGwLuFbz21zCrnDy3YeqJwNHDZxhlhJKqRQ==}
 
   '@rolldown/binding-android-arm-eabi@1.3.4':
     resolution: {integrity: sha512-xCW8CkL/ualx/SbYqeG9iK87lJCZGDQ0soE+kaORJ0Bd+pHALyE4qK7BStmEAyYWLEzZ3/biSIpA6/7GDFvzIg==}
@@ -3618,8 +3621,8 @@ packages:
   lru-cache@10.4.3:
     resolution: {integrity: sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ==}
 
-  lucide-react@1.87.0:
-    resolution: {integrity: sha512-SknCZh7z3kMrElgPqccejETuS8GQwm69UoISu9XyeyXZIXdVUmrBukvbfAsy81JwrrojoiyZmnYRo/uzABIpFw==}
+  lucide-react@1.88.0:
+    resolution: {integrity: sha512-kXYtoW6WrOopqyMdqOogyUb1LgTQp2RkXtvq3OyQz2owX895fkxaVwQO/eS63ToBCqrUa/BXyd4XM47dzLVs5Q==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -3997,9 +4000,9 @@ packages:
   once@1.4.0:
     resolution: {integrity: sha512-lNaJgI+2Q5URQBkccEKHTQOPaXdUxnZZElQTZY0MFUAuaEqe1E+Nyvgdz/aIyNi6Z9MzO5dv1H8n58/GELp3+w==}
 
-  open-graph-scraper@6.13.0:
-    resolution: {integrity: sha512-b9/HlkMMQDnw9kiKr5BfWUBwTfAzCP/fEyhhOlwB9JH0aeiYMqYYsSLt/NeG2oeDGbFoDK86UuDNtJss+U5hcw==}
-    engines: {node: '>=20.0.0'}
+  open-graph-scraper@6.14.0:
+    resolution: {integrity: sha512-T9IIzx9zDAxEiRNh74Bu5+4WUYhDUs0jj438TkBYonMIRIABPf8ukoHsRlWdScdt73srGXHeeB3Alzk11AqELA==}
+    engines: {node: '>=22.19.0'}
 
   opener@1.5.2:
     resolution: {integrity: sha512-ur5UIdyw5Y7yEj9wLzhqXiy6GZ3Mwx0yGI+5sMn2r0N0v3cKJvUmFH5yPP+WXh9e0xfyzyJX95D8l088DNFj7A==}
@@ -4715,6 +4718,10 @@ packages:
     resolution: {integrity: sha512-03KrMbjIFDWQR5RNPrSw3bd1r12JpyFQl9/yxjUbJtqkjmllqC5lFjZh6ujeuJCKr8EOQvRW872Oy/az+nLYxg==}
     engines: {node: '>=20.18.1'}
 
+  undici@8.14.1:
+    resolution: {integrity: sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==}
+    engines: {node: '>=22.19.0'}
+
   unicode-trie@2.0.0:
     resolution: {integrity: sha512-x7bc76x0bm4prf1VLg79uhAzKw8DVboClSN5VxJuQ+LKDOVEW9CdH+VY7SP+vX7xCYQqzzgQpFqz15zeLvAtZQ==}
 
@@ -5063,7 +5070,7 @@ snapshots:
     dependencies:
       '@annotorious/react': 3.8.9(openseadragon@6.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@recogito/react-text-annotator': 3.4.10(openseadragon@6.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      lucide-react: 1.87.0(@types/react@19.3.3)(react@19.3.1)
+      lucide-react: 1.88.0(@types/react@19.3.3)(react@19.3.1)
       mongodb: 7.10.0
       next: 16.4.6(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       openseadragon: 6.1.1
@@ -5091,6 +5098,14 @@ snapshots:
       dequal: 2.0.3
       rbush: 4.0.1
       simplify-js: 1.2.4
+      uuid: 14.0.2
+
+  '@annotorious/core@3.10.0':
+    dependencies:
+      dequal: 2.0.3
+      nanoevents: 10.0.0
+      nanoid: 6.0.1
+      nanostores: 1.5.3
       uuid: 14.0.2
 
   '@annotorious/core@3.8.10':
@@ -6650,9 +6665,9 @@ snapshots:
       rbush: 4.0.1
       uuid: 14.0.2
 
-  '@recogito/text-annotator@4.3.7':
+  '@recogito/text-annotator@4.4.0':
     dependencies:
-      '@annotorious/core': 3.8.10
+      '@annotorious/core': 3.10.0
       colord: 2.10.0
       debounce: 3.0.0
       dequal: 2.0.3
@@ -7993,7 +8008,7 @@ snapshots:
 
   lru-cache@10.4.3: {}
 
-  lucide-react@1.87.0(@types/react@19.3.3)(react@19.3.1):
+  lucide-react@1.88.0(@types/react@19.3.3)(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:
@@ -8606,12 +8621,12 @@ snapshots:
     dependencies:
       wrappy: 1.0.2
 
-  open-graph-scraper@6.13.0:
+  open-graph-scraper@6.14.0:
     dependencies:
       chardet: 2.2.0
       cheerio: 1.2.0
       iconv-lite: 0.7.3
-      undici: 7.30.1
+      undici: 8.14.1
 
   opener@1.5.2: {}
 
@@ -9490,6 +9505,8 @@ snapshots:
   undici-types@8.9.0: {}
 
   undici@7.30.1: {}
+
+  undici@8.14.1: {}
 
   unicode-trie@2.0.0:
     dependencies:
