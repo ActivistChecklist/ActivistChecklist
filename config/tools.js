@@ -37,17 +37,6 @@ export const TOOLS = [
     thumbPosition: 'object-left-top',
     homepage: false,
   },
-  {
-    key: 'autoDelete',
-    id: 'ai-chat-auto-delete',
-    href: 'https://activistchecklist.github.io/ai-chat-history-auto-delete-extension/',
-    screenshot: { src: '/images/tools/ai-chat-auto-delete.webp', width: 510, height: 370 },
-    // The chat list from the extension's own landing page shows what it does
-    // better than its settings do at card size.
-    cardImage: { src: '/images/tools/ai-chat-auto-delete-card.webp', width: 632, height: 389 },
-    thumbPosition: 'object-center',
-    homepage: false,
-  },
 ];
 
 /**
