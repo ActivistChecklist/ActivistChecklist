@@ -766,7 +766,7 @@
   },
   "tools": {
     "metaTitle": "Unsere Tools | Activist Checklist",
-    "metaDescription": "Tools, die wir passend zu unseren Checklisten gebaut haben: Schätz vor einer Aktion eure Risiken ein, prüf, ob dein Handy noch Sicherheitsupdates bekommt, sichere deine Social-Media-Konten ab und räum alte KI-Chats auf.",
+    "metaDescription": "Tools we built to go with our checklists: map your risks before an action, check if your phone still gets security updates, and lock down your social media.",
     "documentTitle": "Unsere Tools | Activist Checklist",
     "title": "Unsere Tools",
     "intro": "Tools, die wir passend zu den Checklisten gebaut haben. Jedes hilft bei einem Schritt, der sich allein mit schriftlichen Anleitungen nur schwer erledigen lässt.",
@@ -797,15 +797,6 @@
         "bullet2": "Sie merkt sich, wo du aufgehört hast – so kannst du dir jeweils ein paar Konten vornehmen.",
         "cta": "Social Scrub öffnen",
         "shotAlt": "Die Liste der Social-Media-Konten in Social Scrub mit einer Spalte für jeden Privatsphäre-Schritt. Facebook ist erledigt und LinkedIn ist als gelöscht markiert."
-      },
-      "autoDelete": {
-        "name": "KI-Chats automatisch löschen",
-        "short": "Lösch deine alten Claude-Chats automatisch nach Zeitplan.",
-        "lede": "Eine Browser-Erweiterung für Chrome und Firefox, die deine alten Claude-Unterhaltungen nach einem Zeitplan löscht, den du selbst festlegst.",
-        "bullet1": "Du bestimmst, wie lange sie aufbewahrt werden. Standardmäßig wird alles gelöscht, was älter als 30 Tage ist.",
-        "bullet2": "Markiere die Chats, die du behalten willst, mit einem Stern – die bleiben dann unangetastet.",
-        "cta": "Zu Chrome hinzufügen",
-        "shotAlt": "Die Erweiterung ist so eingestellt, dass sie jede Woche Chats löscht, die älter als 30 Tage sind."
       }
     },
     "closing": {
