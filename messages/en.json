@@ -766,7 +766,7 @@
   },
   "tools": {
     "metaTitle": "Tools we built | Activist Checklist",
-    "metaDescription": "Tools we built to go with our checklists: map your risks before an action, check if your phone still gets security updates, lock down your social media, and clear out old AI chats.",
+    "metaDescription": "Tools we built to go with our checklists: map your risks before an action, check if your phone still gets security updates, and lock down your social media.",
     "documentTitle": "Tools we built | Activist Checklist",
     "title": "Tools we built",
     "intro": "Tools we built to go along with the checklists. Each one covers a step that is hard to finish from written instructions alone.",
@@ -797,15 +797,6 @@
         "bullet2": "It remembers where you left off, so you can do a few accounts at a time.",
         "cta": "Open Social Scrub",
         "shotAlt": "Social Scrub's list of social media accounts with a column for each privacy step. Facebook is done and LinkedIn is marked as deleted."
-      },
-      "autoDelete": {
-        "name": "AI chat auto-delete",
-        "short": "Delete your old Claude chats on a schedule.",
-        "lede": "A browser extension for Chrome and Firefox that deletes your old Claude conversations on a schedule you set.",
-        "bullet1": "You pick how long to keep them. Anything older than 30 days is the default.",
-        "bullet2": "Star the chats you want to keep and it leaves them alone.",
-        "cta": "Add to Chrome",
-        "shotAlt": "The extension set to delete chats older than 30 days every week."
       }
     },
     "closing": {
