@@ -33,8 +33,8 @@
       "label": "Sicherheitsupdate-Check"
     },
     "passcode": {
-      "title": "Code-Generator fürs Handy",
-      "label": "Code-Generator fürs Handy"
+      "title": "Smartphone-Code-Generator",
+      "label": "Smartphone-Code-Generator"
     },
     "passphrase": {
       "title": "Passphrasen-Generator",
@@ -136,7 +136,7 @@
   "meta": {
     "lastUpdatedOn": "Zuletzt aktualisiert am",
     "takesAbout": "Dauert etwa",
-    "viewLatestGuideAt": "Den aktuellen Leitfaden findest du unter",
+    "viewLatestGuideAt": "Die aktuelle Anleitung findest du unter",
     "downloadPdf": "PDF herunterladen",
     "jumpToChecklist": "Zur Checkliste springen"
   },
@@ -177,7 +177,7 @@
     }
   },
   "inlineCta": {
-    "title": "Bekomm eine E-Mail, wenn wir neue Anleitungen veröffentlichen",
+    "title": "Bekomme eine E-Mail, wenn wir neue Anleitungen veröffentlichen",
     "buttonText": "Abonnieren",
     "emailAriaLabel": "E-Mail-Adresse",
     "dismissLabel": "Nicht mehr anzeigen"
@@ -221,10 +221,10 @@
       },
       "solidarity": {
         "title": "Solidarität für immer",
-        "message": "Die Seite, die du suchst, steht gerade Streikposten."
+        "message": "Die Seite, die du suchst, steht gerade am Streikposten."
       },
       "securityCulture": {
-        "title": "Gute Sicherheitskultur in Aktion",
+        "title": "Gelebte gute Sicherheitskultur",
         "message": "Diese Seite nutzt Ende-zu-Ende-Verschlüsselung … vielleicht ein bisschen zu gut."
       },
       "whoseStreets": {
@@ -303,7 +303,7 @@
     "privacy": "Dieser Code wird auf deinem Gerät erstellt und nie an uns gesendet. Du kannst ihn in deinem <link>Passwortmanager</link> speichern (aber nicht in deiner Notizen-App oder als Screenshot). Wenn du ihn auf Papier aufschreibst, vernichte den Zettel, sobald du ihn auswendig kannst.",
     "privacyInline": "This passcode is made on your device and is never sent to us.",
     "page": {
-      "metaTitle": "Code-Generator fürs Handy | Activist Checklist",
+      "metaTitle": "Handy-Code-Generator | Activist Checklist",
       "metaDescription": "Hol dir einen zufälligen 8- bis 10-stelligen Code für dein Handy – erstellt auf deinem Gerät und nie an uns gesendet – plus eine Anleitung, wie du ihn auf einem iPhone oder Android-Gerät einrichtest.",
       "title": "Code-Generator fürs Handy",
       "intro": "Ein zufällig generierter Code mit 8 oder mehr Ziffern macht es den Cops viel schwerer, in dein Handy einzudringen."
@@ -320,19 +320,19 @@
     "copy": "Kopieren",
     "copied": "Kopiert",
     "strength": "Stärke",
-    "strengthLabel": "Stärke: etwa {bits} Bit Entropie",
-    "strengthBits": "Etwa <num>{bits} Bit</num> Entropie",
+    "strengthLabel": "Stärke: etwa {bits} Bits Entropie",
+    "strengthBits": "Etwa <num>{bits} Bits</num> Entropie",
     "strengthExplainer": "<link>Entropie</link> ist das Maß an Zufälligkeit in deiner Passphrase. Mehr Buchstaben helfen eigentlich nicht weiter (und können das Eintippen erschweren).",
     "perLetter": "Zufälligkeit pro Buchstabe:",
-    "bitsPerLetter": "{bits, number} Bit pro Buchstabe",
+    "bitsPerLetter": "{bits, number} Bits pro Buchstabe",
     "shortWarning": "Eine zufällig generierte Passphrase aus {count} Wörtern ist besser als eine, die du dir selbst ausgedacht hast, aber viel leichter zu knacken als eine längere Passphrase.",
     "privacy": "Diese Passphrase wird auf deinem Gerät erstellt und nie an uns gesendet. Du kannst sie in deinem <link>Passwort-Manager</link> speichern (aber nicht in deiner Notizen-App oder als Screenshot). Nachdem du sie eingefügt hast, kopiere etwas anderes, um deine Zwischenablage zu leeren. Wenn du sie auf Papier aufschreibst, vernichte den Zettel, sobald du sie auswendig kannst. Wenn du befürchtest, dass jemand deinen Computer kompromittiert haben könnte, kannst du ein Buch immer wieder an einer zufälligen Stelle aufschlagen und zufällige Wörter auf der Seite auswählen, bis du 6–8 Wörter hast.",
     "optionsPanel": {
       "wordList": "Wortliste",
       "listShort": "Kürzere Wörter",
-      "listShortDescription": "1.296 kurze Wörter, die leicht einzutippen sind ({bits, number} Bit Entropie pro Buchstabe).",
+      "listShortDescription": "1.296 kurze Wörter, die leicht einzutippen sind ({bits, number} Bits Entropie pro Buchstabe).",
       "listLong": "Längere Wörter",
-      "listLongDescription": "17.576 längere Wörter, sodass du dir weniger Wörter merken musst ({bits, number} Bit Entropie pro Buchstabe).",
+      "listLongDescription": "17.576 längere Wörter, sodass du dir weniger Wörter merken musst ({bits, number} Bits Entropie pro Buchstabe).",
       "listLoadError": "Wir konnten die Liste mit den längeren Wörtern nicht herunterladen. Überprüfe deine Internetverbindung und versuch es noch einmal.",
       "listCredit": "Beide Listen stammen von <link>Orchard Street Wordlists</link> (CC BY-SA 4.0).",
       "separator": "Zwischen den Wörtern",
@@ -371,7 +371,7 @@
     "suggestion2": "Wie wir unsere Anleitungen klarer und verständlicher machen können",
     "suggestion3": "Verbesserungen unserer Sicherheitsempfehlungen",
     "suggestion4": "Neuen Themen, die wir aufgreifen sollten",
-    "sendMessage": "Schick uns eine Nachricht",
+    "sendMessage": "Schicke uns eine Nachricht",
     "recommended": "(empfohlen)",
     "successMessage": "Nachricht erfolgreich gesendet! Wir melden uns bald bei dir.",
     "otherWays": "Andere Wege, uns zu erreichen",
@@ -393,14 +393,14 @@
     "signalUsernameLabel": "Signal-Benutzername",
     "signalUsernamePlaceholder": "benutzername.12",
     "signalUsernameExample": "@snowden.04",
-    "signalUsernameHelp": "Dein Benutzername ist nicht dasselbe wie dein Anzeigename. Du findest deinen Benutzernamen unter Signal > Profilbild (oben rechts) > Einstellungen. Er steht ganz oben, direkt unter deiner Telefonnummer.",
+    "signalUsernameHelp": "Dein Nutzername ist nicht dasselbe wie dein Anzeigename. Du findest deinen Nutzernamen unter Signal > Profilbild (oben rechts) > Einstellungen. Er steht ganz oben, direkt unter deiner Telefonnummer.",
     "signalPhoneLabel": "Signal-Telefonnummer",
     "signalPhonePlaceholder": "Gib deine Signal-Telefonnummer ein",
     "sending": "Wird gesendet …",
     "sendMessage": "Nachricht senden",
     "privacyLabel": "Datenschutz:",
     "privacyText": "Deine Nachricht wird sicher verschlüsselt und an unser Proton Mail-Konto geschickt. Wir sammeln keine persönlichen Daten über dich.",
-    "errorMessage": "Nachricht konnte nicht gesendet werden. Bitte versuch es später noch einmal.",
+    "errorMessage": "Nachricht konnte nicht gesendet werden. Bitte versuche es später noch einmal.",
     "responseNone": "Keine Antwort nötig (deine Nachricht bleibt anonym)",
     "responseSignalUsername": "Antwort über Signal (Benutzername)",
     "responseSignalPhone": "Antwort über Signal (Telefonnummer)",
@@ -411,7 +411,7 @@
     "heading": "Hast du Fragen?",
     "barText": "Sag uns Bescheid, damit wir diese Anleitungen noch hilfreicher machen können.",
     "buttonText": "Nachricht senden",
-    "dialogTitle": "Schick uns eine Nachricht",
+    "dialogTitle": "Schicke uns eine Nachricht",
     "successMessage": "Danke für dein Feedback! Wir schauen es uns an und nutzen es, um die Anleitungen zu verbessern. Wenn dir die Seite hilft, erzähl gern anderen davon!"
   },
   "relatedGuides": {
@@ -422,7 +422,7 @@
   },
   "checklists": {
     "title": "Checklisten",
-    "intro": "Alle Checklisten und Erklärtexte, sortiert nach Situation. Neu hier? Fang mit <link>Security Essentials</link> an.",
+    "intro": "Alle Checklisten und Erklärtexte, sortiert nach Situation. Neu hier? Fang mit <link>Sicherheits-Grundlagen</link> an.",
     "documentTitle": "Checklisten | Activist Checklist"
   },
   "checklistSections": {
@@ -448,19 +448,19 @@
     "readGuide": "Zur Anleitung"
   },
   "news": {
-    "title": "News zu Überwachung",
+    "title": "Überwachungs-News",
     "description": "Aktuelle News zu staatlicher Überwachung und Bedrohungen für soziale Bewegungen.",
     "tipInvitation": "Hast du News, die hier rein sollten?",
     "tipLink": "Schick uns einen Hinweis",
     "tipSuffix": "und hilf mit, unsere Community auf dem Laufenden zu halten.",
-    "noItems": "Keine Neuigkeiten gefunden.",
+    "noItems": "Keine Nachrichten gefunden.",
     "paywallBypassNotice": "Dieser Link umgeht die Paywall.",
     "seeOriginal": "Original ansehen"
   },
   "changelog": {
     "title": "Neueste Updates der Seite",
     "description": "Ein Verlauf der Änderungen an Checklisten, Seiten und Ressourcen auf dieser Website.",
-    "last30Days": "Letzte 30 Tage",
+    "last30Days": "Letzten 30 Tage",
     "previousChanges": "Frühere Änderungen",
     "noEntries": "Keine Einträge im Änderungsprotokoll gefunden.",
     "majorUpdate": "Großes Update"
@@ -485,7 +485,7 @@
     "loading": "Geräteliste wird geladen …",
     "loadError": "Wir konnten die Geräteliste nicht laden. <retryLink>Versuch es noch mal</retryLink> oder schau direkt auf <link>endoflife.date</link> nach.",
     "snapshotStaleBanner": "Unsere Geräteliste ist möglicherweise veraltet. Zuletzt aktualisiert: {date}. <link>Direkt auf endoflife.date nachsehen</link>",
-    "releasedYearHint": "erschienen {year}",
+    "releasedYearHint": "{year} erschienen",
     "categoryPill": {
       "phone": "Handy",
       "tablet": "Tablet",
@@ -562,7 +562,7 @@
         "ipados": "<settings>Einstellungen-App</settings> auf deinem Home-Bildschirm → Allgemein → Info → Softwareversion",
         "macos": "<apple>Apple-Menü</apple> in der Menüleiste oben → Über diesen Mac",
         "android": "<settings>Einstellungen-App</settings> auf deinem Handy → Über das Telefon → Android-Version",
-        "windows": "Drück die Windows-Taste + R → gib <code>winver</code> ein → Eingabetaste",
+        "windows": "Drücke die Windows-Taste + R → gib <code>winver</code> ein → Eingabetaste",
         "watchos": "Watch-App auf deinem iPhone → Meine Watch → Allgemein → Info → Version"
       },
       "deviceSupportedTitle": "{label} bekommt weiterhin Sicherheitsupdates.",
@@ -595,7 +595,7 @@
         },
         "motorola": {
           "label": "Motorola-Softwareupdates",
-          "url": "https://en-us.support.motorola.com/app/software-security-update"
+          "url": "https://de-de.support.motorola.com/app/software-security-update"
         },
         "oneplus": {
           "label": "OnePlus-Community",
@@ -623,13 +623,13 @@
         "ipados": "Aktualisiere auf das neueste iPadOS.",
         "macos": "Aktualisiere auf eine neuere macOS-Version.",
         "android": "Aktualisiere auf eine neuere Android-Version.",
-        "windows": "Steig auf Windows 11 um."
+        "windows": "Steige auf Windows 11 um."
       },
       "osCheckDeviceHint": "Oder gib oben dein Gerätemodell ein, um zu sehen, ob es noch Sicherheitsupdates bekommt.",
-      "latestOsReminderTitle": "Bleib auf dem neuesten Stand",
-      "latestOsReminderWithVersion": "Stell sicher, dass du {os} {version} verwendest.",
-      "latestOsReminderFamilyLatest": "Stell sicher, dass du das neueste {os} verwendest (aktuell {version}).",
-      "latestOsReminderGeneric": "Stell sicher, dass dein Gerät komplett aktualisiert ist.",
+      "latestOsReminderTitle": "Bleibe auf dem neuesten Stand",
+      "latestOsReminderWithVersion": "Stelle sicher, dass du {os} {version} verwendest.",
+      "latestOsReminderFamilyLatest": "Stelle sicher, dass du das neueste {os} verwendest (aktuell {version}).",
+      "latestOsReminderGeneric": "Stelle sicher, dass dein Gerät komplett aktualisiert ist.",
       "supportedOsLabel": {
         "ios": "iOS",
         "ipados": "iPadOS",
@@ -690,12 +690,12 @@
         "generic": "Wir empfehlen dir, dir ein neues Gerät zu besorgen."
       },
       "ctaPlan": {
-        "phone": "Fang an, dein nächstes Handy zu planen.",
-        "tablet": "Fang an, dein nächstes Tablet zu planen.",
-        "laptop": "Fang an, deinen nächsten Laptop zu planen.",
-        "desktop": "Fang an, deinen nächsten Mac zu planen.",
-        "watch": "Fang an, deine nächste Uhr zu planen.",
-        "generic": "Fang an, dein nächstes Gerät zu planen."
+        "phone": "Fange an, dein nächstes Handy zu planen.",
+        "tablet": "Fange an, dein nächstes Tablet zu planen.",
+        "laptop": "Fange an, deinen nächsten Laptop zu planen.",
+        "desktop": "Fange an, deinen nächsten Mac zu planen.",
+        "watch": "Fange an, deine nächste Uhr zu planen.",
+        "generic": "Fange an, dein nächstes Gerät zu planen."
       },
       "deviceConfirmedShort": "{label} bekommt weiterhin Sicherheitsupdates.",
       "deviceConfirmedShortYears": "{label} bekommt noch Sicherheitsupdates <nowrap>für <mark>{years, plural, one {1 weiteres Jahr} other {# weitere Jahre}}</mark></nowrap>.",
@@ -773,17 +773,17 @@
     "items": {
       "riskMapper": {
         "name": "Risk Mapper",
-        "short": "Verschaff dir einen Überblick über die Risiken deiner Arbeit und darüber, welche Vorkehrungen du treffen kannst.",
+        "short": "Verschaffe dir einen Überblick über die Risiken deiner Arbeit und darüber, welche Vorkehrungen du treffen kannst.",
         "lede": "Überlegt vor einer Aktion, was schiefgehen könnte, und entscheidet als Gruppe, was ihr dagegen tun wollt.",
         "bullet1": "Alle tragen die Risiken ein, die ihnen Sorgen machen. Dann sortiert ihr sie danach, wie wahrscheinlich und wie schlimm sie sind.",
-        "bullet2": "Teil es mit deiner Gruppe über einen Ende-zu-Ende-verschlüsselten Link oder exportiere es als PDF.",
+        "bullet2": "Teile es mit deiner Gruppe über einen Ende-zu-Ende-verschlüsselten Link oder exportiere es als PDF.",
         "cta": "Risk Mapper öffnen",
         "shotAlt": "Der Risk Mapper während einer Sitzung: Risiken sind in einem Raster danach eingeordnet, wie wahrscheinlich sie sind und wie schlimm sie wären."
       },
       "updates": {
         "name": "Sicherheitsupdate-Check",
-        "short": "Prüf, ob dein Handy noch Sicherheitsupdates bekommt.",
-        "lede": "Find heraus, ob dein Handy, Tablet oder Laptop noch Sicherheitsupdates bekommt.",
+        "short": "Prüfe, ob dein Handy noch Sicherheitsupdates bekommt.",
+        "lede": "Finde heraus, ob dein Handy, Tablet oder Laptop noch Sicherheitsupdates bekommt.",
         "bullet1": "Gib dein Modell ein. Wenn du es nicht kennst, zeigt dir die Seite, wo du es findest.",
         "bullet2": "Sobald ein Gerät keine Updates mehr bekommt, bleiben neue Sicherheitslücken offen – für Spyware und die Forensik-Tools der Cops.",
         "cta": "Mein Gerät prüfen",
@@ -920,7 +920,7 @@
     "biometrics": {
       "term": "Biometrie",
       "definition": "Dein Handy mit deinem Gesicht oder Fingerabdruck statt mit einem Code entsperren. Das ist bequem, aber die Cops können dich zwingen, auf dein Handy zu schauen oder deinen Finger draufzulegen. Mit einem Code bist du rechtlich besser geschützt.",
-      "source": "Vorbereitung auf eine Demo",
+      "source": "Vorbereitung für eine Demo",
       "url": "/protest/#biometrics-disable"
     },
     "secondary-phone": {
@@ -930,13 +930,13 @@
       "url": "/secondary/"
     },
     "burner-phone": {
-      "term": "Burner Phone (Wegwerfhandy)",
-      "definition": "Ein Handy, das komplett von deiner Identität getrennt ist: bar bezahlt und nur ein paar Mal benutzt, bevor es zerstört wird. Ein Burner Phone wirklich anonym zu halten, ist sehr viel Arbeit. Deshalb empfehlen wir den meisten Leuten stattdessen ein [Zweithandy](term:secondary-phone).",
+      "term": "Wegwerfhandy",
+      "definition": "Ein Handy, das komplett von deiner Identität getrennt ist: bar bezahlt und nur ein paar Mal benutzt, bevor es zerstört wird. Ein Wegwerfhandy wirklich anonym zu halten, ist sehr viel Arbeit. Deshalb empfehlen wir den meisten Leuten stattdessen ein [Zweithandy](term:secondary-phone).",
       "source": "Checkliste Zweithandy",
       "url": "/secondary/"
     },
     "pattern-of-life": {
-      "term": "Bewegungs- und Verhaltensmuster (Pattern of Life)",
+      "term": "Bewegungs- und Verhaltensmuster",
       "definition": "Die Routine, die in deinen Standort- und Aktivitätsdaten sichtbar wird: wo du schläfst, arbeitest und abhängst und in wessen Nähe du oft bist. Wenn du ein Zweithandy hast, das du von deiner eigentlichen Identität getrennt halten willst, und du es an denselben Orten und zu denselben Zeiten einschaltest wie deine Hauptgeräte, können diese Übereinstimmungen in deinen Mustern deine Identität verraten.",
       "source": "Checkliste Zweithandy",
       "url": "/secondary/#true-burner-steps"
@@ -961,7 +961,7 @@
     },
     "alpr": {
       "term": "Automatische Kennzeichenerfassung (ALPRs)",
-      "definition": "Kameras, die automatisch jedes vorbeifahrende Nummernschild fotografieren und Zeit und Ort speichern. Flock ist die bekannteste Marke. Sie sind weit verbreitet an Highways, Mautstellen, Brücken und an Polizeiautos. Damit können die Cops dein Auto ohne Durchsuchungsbeschluss (Warrant) tracken. Die Daten werden oft mit anderen Polizeibehörden geteilt.",
+      "definition": "Kameras, die automatisch jedes vorbeifahrende Nummernschild fotografieren und Zeit und Ort speichern. Flock ist die bekannteste Marke. Sie sind weit verbreitet an Highways, Mautstellen, Brücken und an Polizeiautos. Damit können die Cops dein Auto ohne Durchsuchungsbeschluss tracken. Die Daten werden oft mit anderen Polizeibehörden geteilt.",
       "source": "EFF Street Level Surveillance",
       "url": "https://sls.eff.org/technologies/automated-license-plate-readers-alprs"
     },
