@@ -536,8 +536,8 @@
       "motorola": "<settings>Einstellungen-App</settings> auf deinem Handy → Telefoninfo → Modellnummer",
       "oneplus": "<settings>Einstellungen-App</settings> auf deinem Handy → Über das Gerät → Modellnummer",
       "nokia": "<settings>Einstellungen-App</settings> auf deinem Handy → Über das Telefon → Modell",
-      "android": "<settings>Einstellungen-App</settings> auf deinem Handy → Telefoninfo → Modellnummer",
-      "androidOs": "<settings>Einstellungen-App</settings> auf deinem Handy → Über das Telefon → Android-Version",
+      "android": "<settings>Einstellungen-App</settings> auf deinem Handy → Über das Smartphone → Model",
+      "androidOs": "<settings>Einstellungen-App</settings> auf deinem Handy → Über das Smartphone → Android-Version",
       "windows": "Drück die Windows-Taste + R → gib <code>winver</code> ein → Eingabetaste",
       "windowsCaveat": "Hersteller von Windows-Laptops geben nicht bekannt, wann sie keine Sicherheitsupdates mehr anbieten. Das <b>Modell</b> deines Laptops zu prüfen, hilft dir also nicht weiter. Prüf stattdessen deine Windows-<b>Version</b>. Davon hängt ab, ob du noch Updates bekommst."
     },
@@ -561,7 +561,7 @@
         "ios": "<settings>Einstellungen-App</settings> auf deinem Home-Bildschirm → Allgemein → Info → Softwareversion",
         "ipados": "<settings>Einstellungen-App</settings> auf deinem Home-Bildschirm → Allgemein → Info → Softwareversion",
         "macos": "<apple>Apple-Menü</apple> in der Menüleiste oben → Über diesen Mac",
-        "android": "<settings>Einstellungen-App</settings> auf deinem Handy → Über das Telefon → Android-Version",
+        "android": "<settings>Einstellungen-App</settings> auf deinem Handy → Über das Smartphone → Android-Version",
         "windows": "Drücke die Windows-Taste + R → gib <code>winver</code> ein → Eingabetaste",
         "watchos": "Watch-App auf deinem iPhone → Meine Watch → Allgemein → Info → Version"
       },
