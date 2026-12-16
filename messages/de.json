@@ -74,8 +74,8 @@
   "trustPoints": {
     "whyTitle": "Warum wir diese Seite gebaut haben",
     "whyDescription": "Als wir uns umgesehen haben, ist uns aufgefallen, dass die vorhandenen Ressourcen entweder zu simpel oder zu kompliziert waren. Wir wollten einen Weg schaffen, wie Leute ihre Sicherheit verbessern können, ohne selbst zu Expert*innen werden zu müssen.",
-    "reviewedTitle": "Geprüft von Leuten, die mittendrin sind",
-    "reviewedDescription": "Alle unsere Anleitungen werden von mehreren Expert*innen für Sicherheit und Schutz geprüft, die eng mit Aktivist*innen und Organizer*innen an vorderster Front zusammenarbeiten.",
+    "reviewedTitle": "Bewertet von Leuten aus der ersten Reihe",
+    "reviewedDescription": "Alle unsere Anleitungen werden von mehreren Expert*innen für Sicherheit geprüft, die eng mit Aktivist*innen und Organizer*innen zusammenarbeiten.",
     "privacyTitle": "Wir schützen deine Privatsphäre",
     "privacyDescription": "Wir wissen, dass Seiten wie diese ins Visier staatlicher Überwachung geraten können. Deshalb haben wir uns große Mühe gegeben, <privacy>keine identifizierbaren Daten zu sammeln</privacy>. Außerdem haben wir viel Energie in die <security>Sicherheit</security> der Seite gesteckt."
   },
@@ -136,7 +136,7 @@
   "meta": {
     "lastUpdatedOn": "Zuletzt aktualisiert am",
     "takesAbout": "Dauert etwa",
-    "viewLatestGuideAt": "Die aktuelle Anleitung findest du unter",
+    "viewLatestGuideAt": "Die aktuellste Anleitung findest du unter",
     "downloadPdf": "PDF herunterladen",
     "jumpToChecklist": "Zur Checkliste springen"
   },
@@ -438,8 +438,8 @@
     },
     "targeted": {
       "title": "Im Visier",
-      "heading": "Schütz dich, wenn du ins Visier gerätst",
-      "scope": "Doxxing, Belästigung, Ermittlungen oder Agent*innen vor deiner Tür."
+      "heading": "Schütze dich davor ins Visier zu geraten.",
+      "scope": "Doxxing, Belästigung, Ermittlungen oder Beamte vor deiner Tür."
     },
     "allChecklists": "{count, plural, one {Die # Checkliste} other {Alle # Checklisten}}",
     "readMinutes": "{minutes} Min. Lesezeit",
@@ -531,11 +531,11 @@
       "iphoneIpad": "<settings>Einstellungen-App</settings> auf deinem Home-Bildschirm → Allgemein → Info → Modellname",
       "appleWatch": "Watch-App auf dem iPhone → Meine Watch → Allgemein → Info → Modell",
       "mac": "<apple>Apple-Menü</apple> in der oberen Menüleiste → Über diesen Mac → Übersicht",
-      "samsung": "<settings>Einstellungen-App</settings> auf deinem Handy → Telefoninfo → Modellnummer",
-      "pixel": "<settings>Einstellungen-App</settings> auf deinem Handy → Über das Telefon → Modell",
-      "motorola": "<settings>Einstellungen-App</settings> auf deinem Handy → Telefoninfo → Modellnummer",
+      "samsung": "<settings>Einstellungen-App</settings> auf deinem Handy → Über das Smartphone → Modellnummer",
+      "pixel": "<settings>Einstellungen-App</settings> auf deinem Handy → Über das Smartphone → Modell",
+      "motorola": "<settings>Einstellungen-App</settings> auf deinem Handy → Über das Smartphone → Modellnummer",
       "oneplus": "<settings>Einstellungen-App</settings> auf deinem Handy → Über das Gerät → Modellnummer",
-      "nokia": "<settings>Einstellungen-App</settings> auf deinem Handy → Über das Telefon → Modell",
+      "nokia": "<settings>Einstellungen-App</settings> auf deinem Handy → Über das Smartphone → Modell",
       "android": "<settings>Einstellungen-App</settings> auf deinem Handy → Über das Smartphone → Model",
       "androidOs": "<settings>Einstellungen-App</settings> auf deinem Handy → Über das Smartphone → Android-Version",
       "windows": "Drück die Windows-Taste + R → gib <code>winver</code> ein → Eingabetaste",
@@ -543,7 +543,7 @@
     },
     "otherInfo": {
       "title": "Andere Geräte",
-      "body": "Wir decken aktuell Geräte von Apple, Google, Samsung, Motorola, OnePlus und Nokia ab, außerdem iOS, iPadOS, macOS, Android und Windows. Für alles andere <link>such online</link> nach „bekommt [GERÄTEMODELL] noch Sicherheitsupdates“."
+      "body": "Wir decken aktuell Geräte von Apple, Google, Samsung, Motorola, OnePlus und Nokia ab, außerdem iOS, iPadOS, macOS, Android und Windows. Für alles andere <link>suche online</link> nach „bekommt [GERÄTEMODELL] noch Sicherheitsupdates“."
     },
     "result": {
       "checkAnother": "Anderes Gerät prüfen",
@@ -555,7 +555,7 @@
         "android": "<settings>Einstellungen-App</settings> auf deinem Handy → System → Softwareupdates → Nach Updates suchen",
         "windows": "<windows>Startmenü</windows> → <settings>Einstellungen</settings> → Windows Update → Nach Updates suchen",
         "watchos": "Watch-App auf deinem iPhone → Meine Watch → Allgemein → Softwareupdate → Installieren",
-        "oneplus": "<settings>Einstellungen-App</settings> auf deinem Handy → System → Systemaktualisierungen → Nach Updates suchen"
+        "oneplus": "<settings>Einstellungen-App</settings> auf deinem Handy → System → Systemupdates → Nach Updates suchen"
       },
       "osVersionPath": {
         "ios": "<settings>Einstellungen-App</settings> auf deinem Home-Bildschirm → Allgemein → Info → Softwareversion",
@@ -812,9 +812,9 @@
   },
   "terms": {
     "metaTitle": "Begriffe & Definitionen | Activist Checklist",
-    "metaDescription": "Verständliche Erklärungen zu Begriffen aus digitaler Sicherheit und Überwachung, auf die Aktivist*innen stoßen – von Doxxing und Datenhändlern bis zu Stingrays und Geofence Warrants.",
+    "metaDescription": "Verständliche Erklärungen zu Begriffen aus der digitalen Sicherheit und Überwachung, auf die Aktivist*innen stoßen – von Doxxing und Datenhändlern bis zu IMSI-Catcher und Funkzellenabfrage.",
     "title": "Begriffe & Definitionen",
-    "intro": "Verständliche Erklärungen zu den Sicherheits- und Überwachungsbegriffen aus unseren Checklisten und Guides. Überall sonst auf der Seite öffnen gepunktet unterstrichene Begriffe diese Definitionen in einem Popup.",
+    "intro": "Verständliche Erklärungen zu den Sicherheits- und Überwachungsbegriffen aus unseren Checklisten und Anleitungen. Überall sonst auf der Seite öffnen gepunktet unterstrichene Begriffe diese Definitionen in einem Popup.",
     "copyLink": "Link zu diesem Begriff kopieren"
   },
   "definitions": {
@@ -830,13 +830,13 @@
     "data-broker": {
       "term": "Datenhändler",
       "definition": "Eine Firma, die persönliche Infos wie deine Adresse, Telefonnummer und Verwandten aus öffentlichen Registern und anderen Quellen sammelt und dann verkauft. Die Cops, Stalker*innen und Leute, die dich [doxxen](term:doxxing) wollen, können diese Daten kaufen.",
-      "source": "Checkliste zum Schutz vor Doxxing",
+      "source": "Doxxing-Verteidigungs-Checkliste",
       "url": "/doxxing/"
     },
     "people-search-sites": {
       "term": "Personensuchseiten",
       "definition": "Websites, die persönliche Infos (wie deine Adresse, Telefonnummer und Verwandten) sammeln und an alle verkaufen, die dafür zahlen. Die Cops, Stalker*innen und Leute, die dich [doxxen](term:doxxing) wollen, können diese Daten kaufen.",
-      "source": "Checkliste zum Schutz vor Doxxing",
+      "source": "Doxxing-Verteidigungs-Checkliste",
       "url": "/doxxing/"
     },
     "encryption": {
@@ -948,7 +948,7 @@
       "url": "/essentials/#ad-id"
     },
     "geofence-warrant": {
-      "term": "Geofence Warrant (Geofence-Beschluss)",
+      "term": "Funkzellenabfrage",
       "definition": "Ein [Gerichtsbeschluss](term:warrant-subpoena), der eine Firma wie Google zwingt, Daten über jedes Gerät herauszugeben, das zu einer bestimmten Zeit in einem bestimmten Gebiet war. Die Cops haben damit schon Leute identifiziert, die in der Nähe einer Demo waren.",
       "source": "EFF",
       "url": "https://www.eff.org/deeplinks/2021/09/geofence-warrants-threaten-civil-liberties-and-free-speech-rights-kenosha-and"
