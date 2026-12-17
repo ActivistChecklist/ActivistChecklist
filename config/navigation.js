@@ -25,6 +25,7 @@ function resolveItem(key) {
     href: raw.href,
     ...(raw.kind && { kind: raw.kind }),
     ...(raw.lowPriority && { lowPriority: true }),
+    ...(raw.homepageLink && { homepageLink: true }),
     ...(icon && { icon }),
     // Link opens these in a new tab, so menus mark them with an icon.
     ...(isExternalHref(raw.href) && { external: true }),
@@ -83,7 +84,9 @@ export const SECURITY_CHECKLISTS = resolveMenu('checklists');
  * bold row in the menu (a how-to can be featured too); `reads` are the
  * explainers and printables listed under them. A checklist whose item has
  * `lowPriority` stays in its section on /checklists/ but is left out of the
- * Checklists menu and the homepage. See lib/checklist-sections.js.
+ * Checklists menu and the homepage. A checklist with `homepageLink` is on the
+ * homepage as a small link under the section's cards, next to the reads,
+ * instead of a card. See lib/checklist-sections.js.
  */
 export const CHECKLIST_SECTIONS = navData.checklistSections.map((section) => ({
   key: section.key,

@@ -135,6 +135,11 @@ function Segments({ name, choices, value, onChange, labelClassName, className, .
  *   HTML or the search index. Inside a checklist item, the list doesn't load
  *   (and no passphrase is made) until the item is opened, so a guide view
  *   that never opens it downloads nothing.
+ * - `words` sets the word count it starts at (5 to 8, default 7), and
+ *   `hideWarning` drops the "much easier to crack" note for short
+ *   passphrases. Both are for one embed: the phone passphrase item starts at
+ *   5 words, and the warning is pitched at laptops, where 5 words is weak.
+ *   A phone only allows a few guesses a second, so 5 words is plenty there.
  * - Renders nothing while printing.
  * - Unlike the passcode, this one can be copied, since password managers and
  *   laptop setup screens accept paste: with the Copy button, or by clicking
@@ -148,13 +153,21 @@ function Segments({ name, choices, value, onChange, labelClassName, className, .
  *   the passcode's event, which carries no data. The first passphrase, made
  *   on load, isn't counted.
  */
-export default function PassphraseGenerator({ variant = 'inline', anchorId }) {
+export default function PassphraseGenerator({
+  variant = 'inline',
+  anchorId,
+  words,
+  hideWarning = false,
+}) {
   const isHero = variant === 'hero';
+  // MDX passes words as a string; anything outside the picker's counts falls
+  // back to the default
+  const startCount = WORD_COUNTS.includes(Number(words)) ? Number(words) : DEFAULT_WORD_COUNT;
   const t = useTranslations();
   const isPrinting = useIsPrinting();
   const { trackEvent } = useAnalytics();
   const id = useId();
-  const [count, setCount] = useState(DEFAULT_WORD_COUNT);
+  const [count, setCount] = useState(startCount);
   const [options, setOptions] = useState(DEFAULT_OPTIONS);
   const [loadedLists, setLoadedLists] = useState({});
   const [draw, setDraw] = useState(null);
@@ -172,7 +185,7 @@ export default function PassphraseGenerator({ variant = 'inline', anchorId }) {
   const chosenList = useRef(DEFAULT_OPTIONS.list);
   // The word count picked last, for a list that finishes loading after the
   // reader changed the count
-  const countRef = useRef(DEFAULT_WORD_COUNT);
+  const countRef = useRef(startCount);
   // How the last press on the passphrase was made: "mouse", "touch" or "pen"
   const pointerType = useRef(null);
   const [listError, setListError] = useState(false);
@@ -215,7 +228,7 @@ export default function PassphraseGenerator({ variant = 'inline', anchorId }) {
         if (unmounted) return;
         setLoadedLists((lists) => ({ ...lists, [list]: words }));
         // The reader may have picked the other list while this one loaded
-        if (chosenList.current === list) setDraw(makeDraw(words, DEFAULT_WORD_COUNT));
+        if (chosenList.current === list) setDraw(makeDraw(words, countRef.current));
       })
       .catch(() => {
         // No crypto.getRandomValues, or the list couldn't be downloaded.
@@ -467,7 +480,7 @@ export default function PassphraseGenerator({ variant = 'inline', anchorId }) {
     </div>
   );
 
-  const shortWarning = bits !== null && bits < WEAK_BITS && (
+  const shortWarning = !hideWarning && bits !== null && bits < WEAK_BITS && (
     <p className="m-0 flex items-start gap-2 justify-self-stretch rounded-md border border-warning/40 bg-warning/10 px-3 py-2 text-sm text-foreground">
       <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
       <span>{t('passphraseGenerator.shortWarning', { count })}</span>

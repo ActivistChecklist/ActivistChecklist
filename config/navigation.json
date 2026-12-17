@@ -25,6 +25,10 @@
       "href": "/whatsapp/",
       "lowPriority": true
     },
+    "android": {
+      "href": "/android/",
+      "homepageLink": true
+    },
     "secondary": {
       "href": "/secondary/"
     },
@@ -173,7 +177,7 @@
   "checklistSections": [
     {
       "key": "basics",
-      "items": ["essentials", "signal", "whatsapp"],
+      "items": ["essentials", "signal", "android", "whatsapp"],
       "featured": ["essentials", "signal", "party"],
       "reads": ["vpn", "updates", "proton", "links", "signal-secure", "signal-ai"]
     },

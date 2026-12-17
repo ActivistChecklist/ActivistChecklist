@@ -53,6 +53,9 @@ const InfoItemIcon = () => {
  *   header is not clickable, nothing persisted). Use when the item is embedded
  *   as the body of a page section rather than as one row in a checklist.
  *
+ * `platform` ("iphone", "android", etc.) hides the parts of the body that are
+ * for other platforms. See lib/platform-filter.js.
+ *
  * `important` shows the Important badge before the title. It is set on the
  * `<ChecklistItem>` tag in each guide, so one item can be important in one
  * guide and not in another.
@@ -72,6 +75,7 @@ const ChecklistItem = ({
   editable = true,
   defaultExpanded = false,
   alwaysExpanded = false,
+  platform,
 }) => {
   const [isExpanded, setIsExpanded] = useState(defaultExpanded || alwaysExpanded);
   const [isChecked, setIsChecked] = useState(false);
@@ -404,7 +408,7 @@ const ChecklistItem = ({
                 ]}
               />
               {serializedBody && (
-                <ChecklistItemProvider value={{ expanded }}>
+                <ChecklistItemProvider value={{ expanded, platform }}>
                   <MDXRemote {...serializedBody} components={bodyComponents} />
                 </ChecklistItemProvider>
               )}
