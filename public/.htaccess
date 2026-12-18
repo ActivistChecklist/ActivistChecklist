@@ -35,11 +35,12 @@ ErrorDocument 404 /404/index.html
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
 
-  # Skip rewriting for /es/, /fr/, /it/, /ja/, static files, API routes, and keystatic
+  # Skip rewriting for /es/, /fr/, /it/, /ja/, /de/, static files, API routes, and keystatic
   RewriteCond %{REQUEST_URI} !^/es/
   RewriteCond %{REQUEST_URI} !^/fr/
   RewriteCond %{REQUEST_URI} !^/it/
   RewriteCond %{REQUEST_URI} !^/ja/
+  RewriteCond %{REQUEST_URI} !^/de/
   RewriteCond %{REQUEST_URI} !^/en/
   RewriteCond %{REQUEST_URI} !^/_next/
   RewriteCond %{REQUEST_URI} !^/api/

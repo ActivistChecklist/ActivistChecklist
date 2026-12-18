@@ -3,10 +3,10 @@ import { defineRouting } from 'next-intl/routing';
 export const routing = defineRouting({
   // Keep in sync with LOCALES in lib/i18n-config.mjs (checked in __tests__/i18n-config.test.js).
   // Listed literally so next-intl's Locale type stays a union of string literals.
-  locales: ['en', 'es', 'fr', 'it', 'ja'],
+  locales: ['en', 'es', 'fr', 'it', 'ja', 'de'],
   defaultLocale: 'en',
   // English has no URL prefix: / → /en internally
-  // Other locales keep their prefix (/es/, /fr/, /it/, /ja/)
+  // Other locales keep their prefix (/es/, /fr/, /it/, /ja/, /de/)
   localePrefix: 'as-needed',
   // The URL alone decides the locale. By default next-intl writes a NEXT_LOCALE
   // cookie from the browser when someone switches language, and the privacy
