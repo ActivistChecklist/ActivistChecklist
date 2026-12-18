@@ -1,0 +1,34 @@
+---
+title: Signal Desktopのメッセージをパソコンのバックアップから除外する
+preview: |
+  パソコンのバックアップから消えるメッセージがうっかり漏れないようにする
+firstPublished: 2026-12-01
+lastUpdated: 2026-12-01
+---
+
+パソコンでSignal Desktopを使っている場合、バックアップソフトがSignalのメッセージのコピーを保存しているかもしれません。すでに削除された消えるメッセージも含めてです。警察にバックアップドライブを押収されたら、消えたと思っていたメッセージを復元されるおそれがあります。これでは消えるメッセージを使う意味がありません。
+
+**iPhone**と**Android**のSignalは、もともとSignalのメッセージをバックアップから除外しています。なので、この設定が必要なのはパソコンでSignal Desktopを使っている場合だけです。
+
+<Alert type="warning">
+  \*\*古いバックアップを削除する：\*\*以下の手順で守られるのは、これから作られるバックアップだけです。古いバックアップには、この設定を変更する前のSignalのメッセージのコピーがまだ残っている可能性があります。古いバックアップを削除して一からやり直すか、バックアップソフトでそのフォルダだけを削除する方法がないか確認しましょう。
+</Alert>
+
+<HowTo title="Time MachineからSignalを除外する方法（Mac）">
+  **Macのみ：**
+  <StepList>
+    1. \*\*Signalフォルダを見つける：\*\*隠しフォルダの中にあるので、直接そのフォルダに移動する必要があります。 <MenuPath inline>**Finder**を開く > **移動**メニュー > **フォルダへ移動** > `~/Library/Application Support/` と入力してReturnキーを押す</MenuPath>。このウインドウは開いたままにしておきましょう。
+    2. **除外リストに追加する：**<MenuPath inline>Appleメニュー > **システム設定** > **一般** > **Time Machine** > **オプション**</MenuPath>。 Finderのウインドウから**Signal**フォルダをリストにドラッグして、**完了**をクリックします。
+  </StepList>
+
+  ついでに、パスワードマネージャーで作った強力なパスワードを使って[Time Machineのバックアップを暗号化](https://support.apple.com/guide/mac-help/mh21241/mac)しておきましょう。
+</HowTo>
+
+<HowTo title="ほかのバックアップソフトからSignalを除外する方法">
+  ほかのバックアップソフトを使っている場合は、その設定で除外フォルダのリストを探して、Signalフォルダを追加しましょう：
+
+  * *Mac：* `~/Library/Application Support/Signal`
+  * *Windows：* `%AppData%\Signal`
+
+  \*\*Windows：\*\*Windowsに標準搭載のバックアップ機能（Windows バックアップとファイル履歴）は、初期設定ではSignalフォルダをバックアップしません。なので、この設定が必要なのはほかのバックアップソフトを使っている場合だけです。
+</HowTo>

@@ -129,6 +129,8 @@ export function InlineChecklist({ children, storageKey, className }) {
                   className={cn(
                     'flex items-start gap-2 cursor-pointer select-none transition-all',
                     'hover:bg-muted/40 -mx-2 px-2 py-1 rounded-md',
+                    // Without scripts the box can't be ticked, so don't look clickable
+                    'no-js:cursor-auto no-js:select-auto no-js:hover:bg-transparent',
                     isChecked && 'bg-primary/10',
                   )}
                 >
@@ -151,7 +153,7 @@ export function InlineChecklist({ children, storageKey, className }) {
                       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
                       isChecked
                         ? 'bg-primary border-primary text-primary-foreground'
-                        : 'border-muted-foreground/40 hover:border-primary',
+                        : 'border-muted-foreground/40 hover:border-primary no-js:hover:border-muted-foreground/40',
                     )}
                   >
                     {isChecked && <Check className="w-3 h-3" aria-hidden />}

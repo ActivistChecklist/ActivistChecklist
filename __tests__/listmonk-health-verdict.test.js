@@ -83,6 +83,33 @@ describe('restart_needed', () => {
       expect(restart(true, roundtrip)).toBe('false');
     }
   });
+
+  // 2026-12-05: Cloudflare could not finish TLS with May First's proxy. The round
+  // trip failed too, since ac-api goes through the same edge, and the check
+  // restarted a listmonk that was fine.
+  it('does not restart when Cloudflare cannot complete TLS with the origin', () => {
+    for (const status of [525, 526]) {
+      for (const roundtrip of ['FAIL', 'UPSTREAM_DOWN', 'SKIPPED']) {
+        expect(run('restart_needed', false, roundtrip, status)).toBe('false');
+      }
+    }
+  });
+
+  it('still restarts on other errors from the edge', () => {
+    for (const status of [502, 503, 520, 521, 522, '000', '']) {
+      expect(run('restart_needed', false, 'FAIL', status)).toBe('true');
+    }
+  });
+});
+
+describe('edge_tls_failure', () => {
+  it('flags only the TLS errors between Cloudflare and the origin', () => {
+    expect(run('edge_tls_failure', 525)).toBe('true');
+    expect(run('edge_tls_failure', 526)).toBe('true');
+    for (const status of [200, 403, 502, 520, 522, 524, '000', '']) {
+      expect(run('edge_tls_failure', status)).toBe('false');
+    }
+  });
 });
 
 describe('should_page', () => {

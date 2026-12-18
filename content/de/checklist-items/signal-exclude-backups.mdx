@@ -1,0 +1,34 @@
+---
+title: Exclude Signal Desktop messages from your computer's backups
+preview: |
+  Makes sure your computer's backups don't accidentally expose your disappearing messages
+firstPublished: 2026-12-01
+lastUpdated: 2026-12-01
+---
+
+If you use Signal Desktop on your computer, your backup software might be saving copies of your Signal messages, including disappearing messages that have already been deleted. If the cops confiscate your backup drive, they may be able to recover messages you thought were gone, which defeats the point of disappearing messages.
+
+Signal on **iPhone** and **Android** already excludes your Signal messages from backups, so you only need to do this on your computer if you're using Signal Desktop.
+
+<Alert type="warning">
+  **Delete old backups:** The steps below only protect your new backups. Your older backups may still have copies of your Signal messages from before you made this change. You should either delete your older backups and start fresh or see if there's a way in your backup software to delete just that folder.
+</Alert>
+
+<HowTo title="How to exclude Signal from Time Machine (Mac)">
+  **Mac only:**
+  <StepList>
+    1. **Find the Signal folder:** It's inside a hidden folder, so you need to go to it directly. <MenuPath inline>Open **Finder** > **Go** menu > **Go to Folder** > type `~/Library/Application Support/` and press Return</MenuPath>. Keep this window open.
+    2. **Add it to the excluded list:** <MenuPath inline>Apple menu > **System Settings** > **General** > **Time Machine** > **Options**</MenuPath>. Drag the **Signal** folder from the Finder window into the list, then click **Done**.
+  </StepList>
+
+  While you're at it, make sure you [encrypt your Time Machine backups](https://support.apple.com/guide/mac-help/mh21241/mac) with a strong password from your password manager.
+</HowTo>
+
+<HowTo title="How to exclude Signal from other backup software">
+  If you use other backup software, look in its settings for the list of excluded folders and add the Signal folder:
+
+  * *Mac:* `~/Library/Application Support/Signal`
+  * *Windows:* `%AppData%\Signal`
+
+  **Windows:** The built-in Windows backups (Windows Backup and File History) don't back up the Signal folder by default, so you only need to do this if you use other backup software.
+</HowTo>

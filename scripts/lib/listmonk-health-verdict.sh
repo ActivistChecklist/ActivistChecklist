@@ -16,7 +16,24 @@
 # same way if a successful restart counts as healthy. should_page keeps that
 # lesson: a restart loop pages on its second run.
 
-# restart_needed <liveness_ok> <roundtrip_verdict>
+# edge_tls_failure <http_status>
+#
+# Echoes true for Cloudflare's 525 (TLS handshake with the origin failed) and
+# 526 (origin certificate invalid). Both are about the connection from
+# Cloudflare to May First's web proxy, which listmonk never sees.
+#
+# Why (2026-12-05): May First's proxy started answering Cloudflare's key
+# exchange with a request for a post-quantum key, Cloudflare's handshake failed,
+# and every request got a 525 for an hour and a half. The fix was setting the
+# zone's origin post-quantum encryption to off.
+edge_tls_failure() {
+  case "$1" in
+    525 | 526) printf 'true' ;;
+    *) printf 'false' ;;
+  esac
+}
+
+# restart_needed <liveness_ok> <roundtrip_verdict> [liveness_http_status]
 #
 # Echoes true when restarting listmonk could fix what the probes saw:
 #   - the liveness probe got no answer, unless the round trip PASSED
@@ -29,10 +46,16 @@
 # Why (2026-11-23): the liveness probe got no answer twice in a row while the
 # round trip in the same run went through. The check restarted a listmonk that
 # had been serving for days and paged "down", then "up" five minutes later.
+#
+# A liveness miss that Cloudflare answered with 525 or 526 never restarts: see
+# edge_tls_failure. The round trip fails too in that case, because ac-api goes
+# through the same Cloudflare edge, so its verdict cannot tell the two apart.
 restart_needed() {
-  local liveness_ok="$1" roundtrip="$2"
+  local liveness_ok="$1" roundtrip="$2" liveness_http="${3:-}"
 
-  if [[ "$liveness_ok" != true ]]; then
+  if [[ "$liveness_ok" != true && "$(edge_tls_failure "$liveness_http")" == true ]]; then
+    printf 'false'
+  elif [[ "$liveness_ok" != true ]]; then
     [[ "$roundtrip" == PASS ]] && printf 'false' || printf 'true'
   elif [[ "$roundtrip" == FAIL ]]; then
     printf 'true'

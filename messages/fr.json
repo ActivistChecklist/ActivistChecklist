@@ -301,7 +301,7 @@
     "digits": "chiffres",
     "sixDigitWarning": "Un code d'accès à 6 chiffres généré aléatoirement vaut mieux qu'un code que tu as inventé toi-même, mais il est beaucoup plus facile à craquer qu'un code de 8 chiffres ou plus.",
     "privacy": "Ce code est créé sur ton appareil et ne nous est jamais envoyé. Tu peux l'enregistrer dans ton <link>gestionnaire de mots de passe</link> (mais pas dans ton appli de notes ni en capture d'écran). Si tu l'écris sur papier, détruis-le une fois que tu l'as mémorisé.",
-    "privacyInline": "This passcode is made on your device and is never sent to us.",
+    "privacyInline": "Ce code est généré sur ton appareil et ne nous est jamais envoyé.",
     "page": {
       "metaTitle": "Générateur de code de téléphone | Activist Checklist",
       "metaDescription": "Obtiens un code aléatoire de 8 à 10 chiffres pour ton téléphone, créé sur ton appareil sans jamais nous être envoyé, avec les étapes pour le configurer sur un iPhone ou un Android.",
@@ -315,8 +315,8 @@
     "numberOfWords": "Nombre de mots",
     "words": "mots",
     "options": "Options",
-    "moreOptions": "More options",
-    "privacyInline": "This passphrase is made on your device and is never sent to us.",
+    "moreOptions": "Plus d'options",
+    "privacyInline": "Cette phrase de passe est générée sur ton appareil et ne nous est jamais envoyée.",
     "copy": "Copier",
     "copied": "Copié",
     "strength": "Robustesse",
@@ -445,8 +445,7 @@
     "readMinutes": "{minutes} min de lecture",
     "explainer": "Explication",
     "howTo": "Guide pratique",
-    "readGuide": "Lire le guide",
-    "understandWhy": "Comprendre pourquoi"
+    "readGuide": "Lire le guide"
   },
   "news": {
     "title": "Actus sur la surveillance",
@@ -767,7 +766,7 @@
   },
   "tools": {
     "metaTitle": "Nos outils | Activist Checklist",
-    "metaDescription": "Des outils qu'on a créés pour accompagner nos checklists : cartographie tes risques avant une action, vérifie si ton téléphone reçoit encore des mises à jour de sécurité, verrouille tes réseaux sociaux et fais le ménage dans tes vieilles conversations avec l'IA.",
+    "metaDescription": "Des outils qu'on a créés pour accompagner nos checklists : évalue tes risques avant une action, vérifie si ton téléphone reçoit encore les mises à jour de sécurité et verrouille tes réseaux sociaux.",
     "documentTitle": "Nos outils | Activist Checklist",
     "title": "Nos outils",
     "intro": "Des outils qu'on a créés pour accompagner les checklists. Chacun t'aide à faire une étape difficile à terminer avec de simples instructions écrites.",
@@ -798,15 +797,6 @@
         "bullet2": "Il se souvient de là où tu t'es arrêté·e, donc tu peux traiter quelques comptes à la fois.",
         "cta": "Ouvrir Social Scrub",
         "shotAlt": "La liste des comptes de réseaux sociaux de Social Scrub, avec une colonne pour chaque étape de confidentialité. Facebook est terminé et LinkedIn est marqué comme supprimé."
-      },
-      "autoDelete": {
-        "name": "Suppression auto des conversations IA",
-        "short": "Supprime automatiquement tes anciennes conversations Claude.",
-        "lede": "Une extension de navigateur pour Chrome et Firefox qui supprime tes anciennes conversations Claude selon le calendrier que tu choisis.",
-        "bullet1": "Tu choisis combien de temps les garder. Par défaut, tout ce qui a plus de 30 jours.",
-        "bullet2": "Mets une étoile aux conversations que tu veux garder, et l'outil n'y touchera pas.",
-        "cta": "Ajouter à Chrome",
-        "shotAlt": "L'extension configurée pour supprimer chaque semaine les conversations de plus de 30 jours."
       }
     },
     "closing": {

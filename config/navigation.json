@@ -95,8 +95,7 @@
     },
     "signal-secure": {
       "href": "/signal-secure/",
-      "kind": "explainer",
-      "pairsWith": "signal"
+      "kind": "explainer"
     },
     "signal-ai": {
       "href": "/signal-ai/",
@@ -104,8 +103,7 @@
     },
     "lockdown": {
       "href": "/lockdown/",
-      "kind": "explainer",
-      "pairsWith": "spyware"
+      "kind": "explainer"
     },
     "proton": {
       "href": "/proton/",

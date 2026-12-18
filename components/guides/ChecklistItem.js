@@ -255,13 +255,14 @@ const ChecklistItem = ({
             {itemType === 'info' ? (
               <InfoItemIcon />
             ) : (
-              // Without scripts the box can't be ticked, so keep its space but hide it
-              <div onClick={(e) => e.stopPropagation()} className="no-js:invisible">
+              // Without scripts the box still shows but can't be ticked (it's a
+              // plain button until React hydrates), so drop the pointer cursor
+              <div onClick={(e) => e.stopPropagation()}>
                 <Checkbox
                   checked={isChecked}
                   onCheckedChange={handleCheckboxChange}
                   className={cn(
-                    'h-5 w-5 cursor-pointer rounded-sm transition-colors duration-300 border-2',
+                    'h-5 w-5 cursor-pointer no-js:cursor-default rounded-sm transition-colors duration-300 border-2',
                   )}
                 />
               </div>
