@@ -5,7 +5,13 @@ import { useLocale, useTranslations } from 'next-intl';
 import { SiApple } from 'react-icons/si';
 import { FaWindows, FaAndroid } from 'react-icons/fa6';
 import { cn } from '@/lib/utils';
-import { getArrow, isRtlLocale, parsePlatformHeader, splitOnChevron } from '@/lib/menu-path';
+import {
+  getArrow,
+  headerLabel,
+  isRtlLocale,
+  parsePlatformHeader,
+  splitOnChevron,
+} from '@/lib/menu-path';
 
 const PLATFORM_ICONS = {
   iphone: SiApple,
@@ -103,9 +109,8 @@ export default function MenuPath({ children, className, inline = false }) {
   // dropped into surrounding prose.
   let header = null;
   if (!inline && nodes.length > 0 && isEmElement(nodes[0])) {
-    const headerText = getNodeText(nodes[0]).trim();
-    if (headerText.endsWith(':')) {
-      const rawLabel = headerText.replace(/:$/, '').trim();
+    const rawLabel = headerLabel(getNodeText(nodes[0]));
+    if (rawLabel !== null) {
       const parsed = parsePlatformHeader(rawLabel);
       header = {
         label: parsed?.displayLabel ?? rawLabel,
