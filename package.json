@@ -29,6 +29,7 @@
     "crowdin:hide-strings": "node scripts/crowdin-hide-strings.mjs",
     "crowdin:hide-strings:apply": "node scripts/crowdin-hide-strings.mjs --apply",
     "crowdin:translation-status": "node scripts/crowdin-translation-status.mjs",
+    "menu-paths:audit": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/menu-path-audit.mjs",
     "validate-content": "node scripts/validate-content.mjs",
     "untrusted": "node scripts/untrusted-worktree.mjs",
     "prebuild": "concurrently --group --prefix none \"pnpm audit --audit-level high || true\" \"pnpm fetch:eol || true\" \"pnpm validate-content\" \"pnpm crowdin:translation-status --prebuild || true\"",
