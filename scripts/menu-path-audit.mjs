@@ -6,6 +6,7 @@
  *   pnpm menu-paths:audit --locale es        one locale (repeatable)
  *   pnpm menu-paths:audit --glossary out.csv also write a glossary seed
  *   pnpm menu-paths:audit --json             machine-readable report
+ *   pnpm menu-paths:audit --new-terms        labels missing from Crowdin's glossary
  *
  * Reports, per locale:
  *  - blocks still entirely in English (usually strings Crowdin has not
@@ -19,9 +20,18 @@
  * what translators wrote, not checked against the real UI: correct them
  * before importing the file into Crowdin as a glossary.
  *
+ * --new-terms reads the glossaries assigned to the Crowdin project and lists
+ * the English menu labels none of them has yet, most used first. Run it after
+ * merging new menu paths, then add the real localized label for each one.
+ * Needs CROWDIN_PERSONAL_TOKEN and CROWDIN_PROJECT_ID (read from .env).
+ *
  * Read-only: it never touches content files or Crowdin. Exit code is 0 even
  * when it finds problems.
  */
+
+try {
+  process.loadEnvFile();
+} catch {}
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -33,6 +43,7 @@ import {
   findLeftovers,
   glossaryRows,
   inconsistentLabels,
+  missingTerms,
   pairMenuPaths,
   parseMenuPaths,
 } from './lib/menu-path-audit-core.mjs';
@@ -45,6 +56,7 @@ const { values: opts } = parseArgs({
     locale: { type: 'string', multiple: true },
     glossary: { type: 'string' },
     json: { type: 'boolean', default: false },
+    'new-terms': { type: 'boolean', default: false },
     limit: { type: 'string', default: '15' },
   },
 });
@@ -63,6 +75,61 @@ const enDir = path.join(CONTENT, 'en');
 const enFiles = mdxFiles(enDir)
   .map((f) => ({ rel: path.relative(enDir, f), text: fs.readFileSync(f, 'utf8') }))
   .filter((f) => f.text.includes('<MenuPath'));
+
+async function crowdinGet(apiPath) {
+  const res = await fetch(`https://api.crowdin.com/api/v2${apiPath}`, {
+    headers: { Authorization: `Bearer ${process.env.CROWDIN_PERSONAL_TOKEN}` },
+  });
+  if (!res.ok) throw new Error(`Crowdin API ${res.status} on ${apiPath.split('?')[0]}`);
+  return res.json();
+}
+
+async function englishGlossaryTerms() {
+  const projectId = process.env.CROWDIN_PROJECT_ID;
+  if (!projectId || !process.env.CROWDIN_PERSONAL_TOKEN) {
+    throw new Error('Set CROWDIN_PERSONAL_TOKEN and CROWDIN_PROJECT_ID (in .env)');
+  }
+  const project = (await crowdinGet(`/projects/${projectId}`)).data;
+  const ids = new Set([...(project.assignedGlossaries ?? []), project.defaultGlossaryId]);
+  ids.delete(undefined);
+  ids.delete(null);
+  if (ids.size === 0) throw new Error('No glossary is assigned to the Crowdin project');
+  const terms = [];
+  for (const id of ids) {
+    const limit = 500;
+    for (let offset = 0; ; offset += limit) {
+      const page = await crowdinGet(
+        `/glossaries/${id}/terms?languageId=en&limit=${limit}&offset=${offset}`,
+      );
+      terms.push(...page.data.map((t) => t.data.text));
+      if (page.data.length < limit) break;
+    }
+  }
+  return { ids: [...ids], terms };
+}
+
+if (opts['new-terms']) {
+  const { ids, terms } = await englishGlossaryTerms();
+  const rows = glossaryRows(enFiles.flatMap((f) => parseMenuPaths(f.text)));
+  const { missing, instructions } = missingTerms(rows, terms);
+  if (opts.json) {
+    console.log(JSON.stringify({ glossaries: ids, missing, instructions }, null, 2));
+  } else {
+    console.log(`Glossary ${ids.join(', ')}: ${terms.length} English terms`);
+    console.log(`${missing.length} menu labels are not in it yet, most used first:\n`);
+    for (const r of missing) {
+      console.log(`${String(r.count).padStart(4)}  ${r.term}  (${r.contexts.join(', ')})`);
+    }
+    if (instructions.length) {
+      console.log(
+        `\n${instructions.length} more bold labels read as instructions rather than on-screen text.`,
+      );
+      console.log('Fix those in the English source first:');
+      for (const r of instructions) console.log(`      ${r.term}`);
+    }
+  }
+  process.exit(0);
+}
 
 const allLocales = fs
   .readdirSync(CONTENT, { withFileTypes: true })

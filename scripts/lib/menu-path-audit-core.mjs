@@ -238,3 +238,21 @@ export function csvField(v) {
   const s = String(v ?? '');
   return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
+
+/**
+ * Glossary seed rows whose term is not yet in the Crowdin glossary.
+ * `glossaryTerms` is the English text of every glossary term. Names that
+ * never change are left out, and so are labels that read as instructions,
+ * since those belong in the English source as real on-screen labels first;
+ * they come back separately so the caller can mention them.
+ */
+export function missingTerms(rows, glossaryTerms) {
+  const have = new Set(glossaryTerms.map(fold));
+  const missing = [];
+  const instructions = [];
+  for (const row of rows) {
+    if (row.sameEverywhere || have.has(fold(row.term))) continue;
+    (row.instruction ? instructions : missing).push(row);
+  }
+  return { missing, instructions };
+}

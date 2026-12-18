@@ -6,6 +6,7 @@ import {
   findLeftovers,
   glossaryRows,
   inconsistentLabels,
+  missingTerms,
   pairLabels,
   pairMenuPaths,
   parseMenuPaths,
@@ -200,5 +201,25 @@ describe('csvField', () => {
     expect(csvField('Settings')).toBe('Settings');
     expect(csvField('a, b')).toBe('"a, b"');
     expect(csvField('Select "Never"')).toBe('"Select ""Never"""');
+  });
+});
+
+describe('missingTerms', () => {
+  const rows = glossaryRows(
+    parseMenuPaths(
+      block('*iPhone:* **Settings** > **Screen Lock** > **Disable iPhone Unlock**') +
+        block('Open **Signal** > **Privacy**'),
+    ),
+  );
+
+  it('lists labels the glossary lacks, ignoring case and apostrophe style', () => {
+    const { missing, instructions } = missingTerms(rows, ['settings', 'Signal']);
+    expect(missing.map((r) => r.term)).toEqual(['Privacy', 'Screen Lock']);
+    expect(instructions.map((r) => r.term)).toEqual(['Disable iPhone Unlock']);
+  });
+
+  it('skips names even when the glossary is empty', () => {
+    const { missing } = missingTerms(rows, []);
+    expect(missing.map((r) => r.term)).not.toContain('Signal');
   });
 });
