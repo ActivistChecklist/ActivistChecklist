@@ -104,9 +104,14 @@ export function parseMenuPaths(mdx) {
   return out;
 }
 
-/** Platform and app a path belongs to, read from the English block. */
+/**
+ * Platform and app a path belongs to, read from the English block. The app
+ * counts only when the first step opens it ("Open Signal", "WhatsApp"), so a
+ * phone path like Settings > Apps > Signal stays with the phone's labels.
+ */
 export function contextOf(enPath) {
-  const app = APPS.find((a) => new RegExp(`\\b${a}\\b`).test(enPath.body));
+  const first = enPath.steps[0] ?? '';
+  const app = APPS.find((a) => new RegExp(`\\b${a}\\b`).test(first));
   return [enPath.platform, app].filter(Boolean).join(' / ') || 'general';
 }
 

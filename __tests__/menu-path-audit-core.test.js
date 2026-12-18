@@ -171,6 +171,11 @@ describe('contextOf', () => {
     expect(contextOf(b)).toBe('WhatsApp');
     expect(contextOf(c)).toBe('general');
   });
+
+  it('does not tie a phone settings path to an app it passes through', () => {
+    const [p] = parseMenuPaths(block('*iPhone:* **Settings** > **Apps** > **Signal**'));
+    expect(contextOf(p)).toBe('iphone');
+  });
 });
 
 describe('glossaryRows', () => {

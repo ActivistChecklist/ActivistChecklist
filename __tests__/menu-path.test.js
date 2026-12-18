@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   detectPlatformKey,
+  headerLabel,
   parsePlatformHeader,
   splitOnChevron,
   isRtlLocale,
@@ -144,5 +145,21 @@ describe('getArrow', () => {
 
   it('returns the left arrow for RTL', () => {
     expect(getArrow(true)).toBe(LEFT_ARROW);
+  });
+});
+
+describe('headerLabel', () => {
+  it('strips a trailing colon and the space before it', () => {
+    expect(headerLabel('iPhone:')).toBe('iPhone');
+    expect(headerLabel('Sur iPhone :')).toBe('Sur iPhone');
+  });
+
+  it('accepts the full-width colon Japanese translations use', () => {
+    expect(headerLabel('iPhone\uff1a')).toBe('iPhone');
+  });
+
+  it('returns null when the text is not a header', () => {
+    expect(headerLabel('not a header')).toBeNull();
+    expect(headerLabel(undefined)).toBeNull();
   });
 });
