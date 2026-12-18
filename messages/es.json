@@ -766,7 +766,7 @@
   },
   "tools": {
     "metaTitle": "Herramientas que hicimos | Activist Checklist",
-    "metaDescription": "Herramientas que creamos para acompañar nuestras listas: mapea tus riesgos antes de una acción, revisa si tu teléfono todavía recibe actualizaciones de seguridad, protege tus redes sociales y borra tus chats viejos con IA.",
+    "metaDescription": "Herramientas que creamos para acompañar nuestras listas de verificación: identifica tus riesgos antes de una acción, revisa si tu teléfono todavía recibe actualizaciones de seguridad y protege tus redes sociales.",
     "documentTitle": "Herramientas que creamos | Activist Checklist",
     "title": "Herramientas que creamos",
     "intro": "Herramientas que creamos para acompañar las listas de verificación. Cada una te ayuda con un paso que es difícil de completar solo con instrucciones escritas.",
@@ -797,15 +797,6 @@
         "bullet2": "Recuerda dónde te quedaste, así que puedes hacer unas cuantas cuentas a la vez.",
         "cta": "Abrir Social Scrub",
         "shotAlt": "La lista de cuentas de redes sociales de Social Scrub, con una columna para cada paso de privacidad. Facebook está listo y LinkedIn está marcado como eliminado."
-      },
-      "autoDelete": {
-        "name": "Autoeliminación de chats de IA",
-        "short": "Elimina tus chats viejos de Claude de forma programada.",
-        "lede": "Una extensión de navegador para Chrome y Firefox que borra tus conversaciones viejas de Claude según el calendario que tú elijas.",
-        "bullet1": "Tú eliges por cuánto tiempo guardarlos. Por defecto, cualquier cosa de más de 30 días.",
-        "bullet2": "Marca con una estrella los chats que quieres conservar y no los tocará.",
-        "cta": "Agregar a Chrome",
-        "shotAlt": "La extensión configurada para borrar cada semana los chats de más de 30 días."
       }
     },
     "closing": {

@@ -766,7 +766,7 @@
   },
   "tools": {
     "metaTitle": "Nos outils | Activist Checklist",
-    "metaDescription": "Des outils qu'on a créés pour accompagner nos checklists : cartographie tes risques avant une action, vérifie si ton téléphone reçoit encore des mises à jour de sécurité, verrouille tes réseaux sociaux et fais le ménage dans tes vieilles conversations avec l'IA.",
+    "metaDescription": "Des outils qu'on a créés pour accompagner nos checklists : évalue tes risques avant une action, vérifie si ton téléphone reçoit encore les mises à jour de sécurité et verrouille tes réseaux sociaux.",
     "documentTitle": "Nos outils | Activist Checklist",
     "title": "Nos outils",
     "intro": "Des outils qu'on a créés pour accompagner les checklists. Chacun t'aide à faire une étape difficile à terminer avec de simples instructions écrites.",
@@ -797,15 +797,6 @@
         "bullet2": "Il se souvient de là où tu t'es arrêté·e, donc tu peux traiter quelques comptes à la fois.",
         "cta": "Ouvrir Social Scrub",
         "shotAlt": "La liste des comptes de réseaux sociaux de Social Scrub, avec une colonne pour chaque étape de confidentialité. Facebook est terminé et LinkedIn est marqué comme supprimé."
-      },
-      "autoDelete": {
-        "name": "Suppression auto des conversations IA",
-        "short": "Supprime automatiquement tes anciennes conversations Claude.",
-        "lede": "Une extension de navigateur pour Chrome et Firefox qui supprime tes anciennes conversations Claude selon le calendrier que tu choisis.",
-        "bullet1": "Tu choisis combien de temps les garder. Par défaut, tout ce qui a plus de 30 jours.",
-        "bullet2": "Mets une étoile aux conversations que tu veux garder, et l'outil n'y touchera pas.",
-        "cta": "Ajouter à Chrome",
-        "shotAlt": "L'extension configurée pour supprimer chaque semaine les conversations de plus de 30 jours."
       }
     },
     "closing": {
