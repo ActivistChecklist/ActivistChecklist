@@ -304,6 +304,9 @@ export function staleReason(stamp, { today, current = {}, maxAgeDays } = {}) {
     maxAgeDays ??
     (APP_SOURCE_RE.test(stamp.source) ? DEFAULT_MAX_AGE_DAYS.app : DEFAULT_MAX_AGE_DAYS.os);
   const days = Math.floor((Date.parse(today) - Date.parse(stamp.date)) / 86400000);
+  // A typo'd stamp (month 13, a year in the future) would otherwise never come due.
+  if (!Number.isFinite(days) || days < 0)
+    return `stamp date ${stamp.date} is not a valid past date`;
   return days > limit ? `checked ${days} day${days === 1 ? '' : 's'} ago (limit ${limit})` : null;
 }
 

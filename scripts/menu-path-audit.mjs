@@ -58,6 +58,7 @@ import {
   pairMenuPaths,
   parseCurrentVersions,
   parseMenuPaths,
+  parseStamp,
   staleTerms,
 } from './lib/menu-path-audit-core.mjs';
 
@@ -127,15 +128,32 @@ async function glossaryTerms(languageId) {
   return { ids: [...ids], terms };
 }
 
+// process.exit() can cut off output still queued for a pipe, so wait for it.
+async function exitAfterFlush() {
+  await new Promise((resolve) => process.stdout.write('', resolve));
+  process.exit(0);
+}
+
 const enRows = () => glossaryRows(enFiles.flatMap((f) => parseMenuPaths(f.text)));
 
 if (opts['stale-terms']) {
   const current = parseCurrentVersions(opts.current);
-  const maxAgeDays = opts['max-age'] ? Number(opts['max-age']) : undefined;
-  if (maxAgeDays !== undefined && !(maxAgeDays >= 0))
-    throw new Error('--max-age takes a number of days');
-  const today = new Date().toISOString().slice(0, 10);
+  const maxAge = opts['max-age'];
+  if (maxAge !== undefined && !/^\d+$/.test(maxAge)) {
+    throw new Error('--max-age takes a whole number of days');
+  }
+  const maxAgeDays = maxAge === undefined ? undefined : Number(maxAge);
+  // Local date, the same calendar the stamps were written in.
+  const today = new Date().toLocaleDateString('en-CA');
   const { ids, terms } = await glossaryTerms();
+  const stampedPlatforms = new Set(terms.map((t) => parseStamp(t.note)?.platform).filter(Boolean));
+  for (const platform of Object.keys(current)) {
+    if (!stampedPlatforms.has(platform)) {
+      console.error(
+        `Warning: no term is stamped with platform "${platform}" (have: ${[...stampedPlatforms].sort().join(', ')})`,
+      );
+    }
+  }
   const labels = enRows().map((r) => r.term);
   const { due, retired, unstamped } = staleTerms(terms, labels, { today, current, maxAgeDays });
   if (opts.json) {
@@ -152,7 +170,7 @@ if (opts['stale-terms']) {
       );
     }
   }
-  process.exit(0);
+  await exitAfterFlush();
 }
 
 if (opts['new-terms']) {
@@ -175,7 +193,7 @@ if (opts['new-terms']) {
       for (const r of instructions) console.log(`      ${r.term}`);
     }
   }
-  process.exit(0);
+  await exitAfterFlush();
 }
 
 const allLocales = fs

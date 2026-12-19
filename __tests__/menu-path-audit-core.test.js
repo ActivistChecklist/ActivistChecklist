@@ -286,6 +286,15 @@ describe('staleReason', () => {
     expect(staleReason(os, { today })).toBeNull();
   });
 
+  it('flags a stamp date that is invalid or in the future', () => {
+    expect(staleReason(parseStamp('verified 2026-13-01 · ios 26'), { today })).toMatch(
+      /not a valid/,
+    );
+    expect(staleReason(parseStamp('verified 2062-01-01 · ios 26'), { today })).toMatch(
+      /not a valid/,
+    );
+  });
+
   it('lets --max-age override both defaults', () => {
     const os = parseStamp('verified 2026-06-01 · android help center');
     expect(staleReason(os, { today, maxAgeDays: 30 })).toMatch(/limit 30/);
