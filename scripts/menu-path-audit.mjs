@@ -7,6 +7,7 @@
  *   pnpm menu-paths:audit --glossary out.csv also write a glossary seed
  *   pnpm menu-paths:audit --json             machine-readable report
  *   pnpm menu-paths:audit --new-terms        labels missing from Crowdin's glossary
+ *   pnpm menu-paths:audit --stale-terms      glossary translations due for a recheck
  *
  * Reports, per locale:
  *  - blocks still entirely in English (usually strings Crowdin has not
@@ -23,7 +24,17 @@
  * --new-terms reads the glossaries assigned to the Crowdin project and lists
  * the English menu labels none of them has yet, most used first. Run it after
  * merging new menu paths, then add the real localized label for each one.
- * Needs CROWDIN_PERSONAL_TOKEN and CROWDIN_PROJECT_ID (read from .env).
+ *
+ * --stale-terms reads the "verified YYYY-MM-DD · <source>" stamp at the start
+ * of each translated term's note and lists translations due for another
+ * check: older than 365 days (180 for app sources such as Signal and
+ * WhatsApp; --max-age <days> overrides both), or checked against an OS major
+ * version older than one passed in --current (e.g. --current ios=27,macos=27
+ * after a major release). It also lists menu-label concepts whose English
+ * label no English menu path uses anymore, so they can be retired.
+ *
+ * Both Crowdin modes need CROWDIN_PERSONAL_TOKEN and CROWDIN_PROJECT_ID (read
+ * from .env).
  *
  * Read-only: it never touches content files or Crowdin. Exit code is 0 even
  * when it finds problems.
@@ -45,7 +56,10 @@ import {
   inconsistentLabels,
   missingTerms,
   pairMenuPaths,
+  parseCurrentVersions,
   parseMenuPaths,
+  parseStamp,
+  staleTerms,
 } from './lib/menu-path-audit-core.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -57,6 +71,9 @@ const { values: opts } = parseArgs({
     glossary: { type: 'string' },
     json: { type: 'boolean', default: false },
     'new-terms': { type: 'boolean', default: false },
+    'stale-terms': { type: 'boolean', default: false },
+    current: { type: 'string' },
+    'max-age': { type: 'string' },
     limit: { type: 'string', default: '15' },
   },
 });
@@ -84,7 +101,8 @@ async function crowdinGet(apiPath) {
   return res.json();
 }
 
-async function englishGlossaryTerms() {
+// Every term in the glossaries assigned to the project, optionally one language.
+async function glossaryTerms(languageId) {
   const projectId = process.env.CROWDIN_PROJECT_ID;
   if (!projectId || !process.env.CROWDIN_PERSONAL_TOKEN) {
     throw new Error('Set CROWDIN_PERSONAL_TOKEN and CROWDIN_PROJECT_ID (in .env)');
@@ -94,24 +112,71 @@ async function englishGlossaryTerms() {
   ids.delete(undefined);
   ids.delete(null);
   if (ids.size === 0) throw new Error('No glossary is assigned to the Crowdin project');
+  const lang = languageId ? `&languageId=${encodeURIComponent(languageId)}` : '';
   const terms = [];
   for (const id of ids) {
     const limit = 500;
     for (let offset = 0; ; offset += limit) {
       const page = await crowdinGet(
-        `/glossaries/${id}/terms?languageId=en&limit=${limit}&offset=${offset}`,
+        `/glossaries/${id}/terms?limit=${limit}&offset=${offset}${lang}`,
       );
-      terms.push(...page.data.map((t) => t.data.text));
+      // conceptId is per glossary, so key it by glossary too.
+      terms.push(...page.data.map((t) => ({ ...t.data, conceptId: `${id}:${t.data.conceptId}` })));
       if (page.data.length < limit) break;
     }
   }
   return { ids: [...ids], terms };
 }
 
+// process.exit() can cut off output still queued for a pipe, so wait for it.
+async function exitAfterFlush() {
+  await new Promise((resolve) => process.stdout.write('', resolve));
+  process.exit(0);
+}
+
+const enRows = () => glossaryRows(enFiles.flatMap((f) => parseMenuPaths(f.text)));
+
+if (opts['stale-terms']) {
+  const current = parseCurrentVersions(opts.current);
+  const maxAge = opts['max-age'];
+  if (maxAge !== undefined && !/^\d+$/.test(maxAge)) {
+    throw new Error('--max-age takes a whole number of days');
+  }
+  const maxAgeDays = maxAge === undefined ? undefined : Number(maxAge);
+  // Local date, the same calendar the stamps were written in.
+  const today = new Date().toLocaleDateString('en-CA');
+  const { ids, terms } = await glossaryTerms();
+  const stampedPlatforms = new Set(terms.map((t) => parseStamp(t.note)?.platform).filter(Boolean));
+  for (const platform of Object.keys(current)) {
+    if (!stampedPlatforms.has(platform)) {
+      console.error(
+        `Warning: no term is stamped with platform "${platform}" (have: ${[...stampedPlatforms].sort().join(', ')})`,
+      );
+    }
+  }
+  const labels = enRows().map((r) => r.term);
+  const { due, retired, unstamped } = staleTerms(terms, labels, { today, current, maxAgeDays });
+  if (opts.json) {
+    console.log(JSON.stringify({ glossaries: ids, due, retired, unstamped }, null, 2));
+  } else {
+    console.log(`Glossary ${ids.join(', ')}: ${terms.length} terms, checked on ${today}`);
+    console.log(`\n${due.length} translations are due for another check:`);
+    for (const d of due) console.log(`  ${d.en} [${d.languageId}] ${d.text}: ${d.reason}`);
+    console.log(`\n${retired.length} menu-label concepts no English menu path uses anymore:`);
+    for (const r of retired) console.log(`  ${r}`);
+    if (unstamped) {
+      console.log(
+        `\n${unstamped} menu-label translations have no "verified" stamp (added by hand?).`,
+      );
+    }
+  }
+  await exitAfterFlush();
+}
+
 if (opts['new-terms']) {
-  const { ids, terms } = await englishGlossaryTerms();
-  const rows = glossaryRows(enFiles.flatMap((f) => parseMenuPaths(f.text)));
-  const { missing, instructions } = missingTerms(rows, terms);
+  const { ids, terms: enTerms } = await glossaryTerms('en');
+  const terms = enTerms.map((t) => t.text);
+  const { missing, instructions } = missingTerms(enRows(), terms);
   if (opts.json) {
     console.log(JSON.stringify({ glossaries: ids, missing, instructions }, null, 2));
   } else {
@@ -128,7 +193,7 @@ if (opts['new-terms']) {
       for (const r of instructions) console.log(`      ${r.term}`);
     }
   }
-  process.exit(0);
+  await exitAfterFlush();
 }
 
 const allLocales = fs

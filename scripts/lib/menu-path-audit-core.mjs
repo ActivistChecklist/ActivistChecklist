@@ -261,3 +261,88 @@ export function missingTerms(rows, glossaryTerms) {
   }
   return { missing, instructions };
 }
+
+// Translated glossary terms we researched carry a note that starts like
+// "verified 2026-12-18 · ios 26" or "verified 2026-12-18 · signal app strings".
+const STAMP_RE = /^verified (\d{4}-\d{2}-\d{2}) · ([^.]+)/;
+// App labels move faster than OS labels, so they come due sooner.
+const APP_SOURCE_RE = /\b(signal|whatsapp|brave|firefox|chrom)/i;
+export const DEFAULT_MAX_AGE_DAYS = { os: 365, app: 180 };
+
+/** Read a term's verified stamp: { date, source, platform, major } or null. */
+export function parseStamp(note) {
+  const m = typeof note === 'string' ? note.match(STAMP_RE) : null;
+  if (!m) return null;
+  const source = m[2].trim();
+  const v = source.match(/^([a-z]+) (\d+)$/);
+  return { date: m[1], source, platform: v?.[1] ?? null, major: v ? Number(v[2]) : null };
+}
+
+/** Parse "ios=27,macos=27" into { ios: 27, macos: 27 }. Throws on a bad pair. */
+export function parseCurrentVersions(arg) {
+  const out = {};
+  for (const pair of (arg ?? '').split(',').filter(Boolean)) {
+    const m = pair.trim().match(/^([a-z]+)=(\d+)$/);
+    if (!m) throw new Error(`Bad --current value "${pair}"; use e.g. ios=27,macos=27`);
+    out[m[1]] = Number(m[2]);
+  }
+  return out;
+}
+
+/**
+ * Why a stamped term is due for another check, or null if it isn't.
+ * `today` is a YYYY-MM-DD string. A stamp names an OS version ("ios 26") that
+ * is older than `current[platform]`, or its date is older than the max age for
+ * its kind of source. `maxAgeDays`, when set, replaces both defaults.
+ */
+export function staleReason(stamp, { today, current = {}, maxAgeDays } = {}) {
+  if (!stamp) return null;
+  if (stamp.platform && current[stamp.platform] > stamp.major) {
+    return `checked against ${stamp.platform} ${stamp.major}, current is ${current[stamp.platform]}`;
+  }
+  const limit =
+    maxAgeDays ??
+    (APP_SOURCE_RE.test(stamp.source) ? DEFAULT_MAX_AGE_DAYS.app : DEFAULT_MAX_AGE_DAYS.os);
+  const days = Math.floor((Date.parse(today) - Date.parse(stamp.date)) / 86400000);
+  // A typo'd stamp (month 13, a year in the future) would otherwise never come due.
+  if (!Number.isFinite(days) || days < 0)
+    return `stamp date ${stamp.date} is not a valid past date`;
+  return days > limit ? `checked ${days} day${days === 1 ? '' : 's'} ago (limit ${limit})` : null;
+}
+
+/**
+ * Group glossary terms into stale translations and retired concepts.
+ * `terms` are Crowdin term objects ({ conceptId, languageId, text, note,
+ * description }). A concept whose English term is a menu label (description
+ * starts "Menu label") that no English menu path uses anymore is retired.
+ */
+export function staleTerms(terms, currentLabels, opts) {
+  const english = new Map();
+  for (const t of terms) if (t.languageId === 'en') english.set(t.conceptId, t);
+  const have = new Set([...currentLabels].map(fold));
+  const retired = [];
+  for (const t of english.values()) {
+    if (/^Menu label/.test(t.description ?? '') && !have.has(fold(t.text))) retired.push(t.text);
+  }
+  const due = [];
+  let unstamped = 0;
+  for (const t of terms) {
+    if (t.languageId === 'en') continue;
+    const stamp = parseStamp(t.note);
+    if (!stamp) {
+      if (/^Menu label/.test(english.get(t.conceptId)?.description ?? '')) unstamped += 1;
+      continue;
+    }
+    const reason = staleReason(stamp, opts);
+    if (reason) {
+      due.push({
+        en: english.get(t.conceptId)?.text ?? `concept ${t.conceptId}`,
+        languageId: t.languageId,
+        text: t.text,
+        reason,
+      });
+    }
+  }
+  due.sort((a, b) => a.en.localeCompare(b.en) || a.languageId.localeCompare(b.languageId));
+  return { due, retired: retired.sort(), unstamped };
+}
