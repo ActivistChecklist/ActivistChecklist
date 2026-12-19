@@ -1,6 +1,6 @@
 {
   "site": {
-    "title": "Checklisten zur digitalen Sicherheit für Aktivist*innen",
+    "title": "Checklisten zur digitalen Sicherheit für Aktivist:innen",
     "description": "Verständliche Schritte für digitale Sicherheit und Sicherheit bei Aktionen"
   },
   "faq": {
@@ -66,16 +66,16 @@
     }
   },
   "hero": {
-    "title": "Checklisten zur digitalen Sicherheit für Aktivist*innen",
+    "title": "Checklisten zur digitalen Sicherheit für Aktivist:innen",
     "description": "Verständliche Schritte für digitale Sicherheit und Sicherheit bei Aktionen",
     "primaryCta": "Grundlagen der digitalen Sicherheit",
     "secondaryCta": "Veranstalte eine Security-Party"
   },
   "trustPoints": {
     "whyTitle": "Warum wir diese Seite gebaut haben",
-    "whyDescription": "Als wir uns umgesehen haben, ist uns aufgefallen, dass die vorhandenen Ressourcen entweder zu simpel oder zu kompliziert waren. Wir wollten einen Weg schaffen, wie Leute ihre Sicherheit verbessern können, ohne selbst zu Expert*innen werden zu müssen.",
+    "whyDescription": "Als wir uns umgesehen haben, ist uns aufgefallen, dass die vorhandenen Ressourcen entweder zu simpel oder zu kompliziert waren. Wir wollten einen Weg schaffen, wie Leute ihre Sicherheit verbessern können, ohne selbst zu Expert:innen werden zu müssen.",
     "reviewedTitle": "Bewertet von Leuten aus der ersten Reihe",
-    "reviewedDescription": "Alle unsere Anleitungen werden von mehreren Expert*innen für Sicherheit geprüft, die eng mit Aktivist*innen und Organizer*innen zusammenarbeiten.",
+    "reviewedDescription": "Alle unsere Anleitungen werden von mehreren Expert:innen für Sicherheit geprüft, die eng mit Aktivist:innen und Organizer:innen zusammenarbeiten.",
     "privacyTitle": "Wir schützen deine Privatsphäre",
     "privacyDescription": "Wir wissen, dass Seiten wie diese ins Visier staatlicher Überwachung geraten können. Deshalb haben wir uns große Mühe gegeben, <privacy>keine identifizierbaren Daten zu sammeln</privacy>. Außerdem haben wir viel Energie in die <security>Sicherheit</security> der Seite gesteckt."
   },
@@ -155,7 +155,7 @@
       "navigation": "Navigation",
       "topChecklists": "Beliebte Checklisten"
     },
-    "disclaimer": "Wichtig: Wir bieten Infos und Ressourcen, keine Rechtsberatung. Für deine konkrete Situation wende dich an eine*n Anwält*in.",
+    "disclaimer": "Wichtig: Wir bieten Infos und Ressourcen, keine Rechtsberatung. Für deine konkrete Situation wende dich an eine:n Anwält:in.",
     "licenseNotice": "Inhalte verfügbar unter <cc>Creative Commons BY-SA</cc>. Hier findest du unsere <sources>Quellen</sources>. Der Quellcode ist auf <github>GitHub</github> verfügbar.",
     "social": {
       "blueskyAriaLabel": "Folge uns auf Bluesky",
@@ -258,7 +258,7 @@
     "mediumLabel": "Menschen mit mittlerem Risiko",
     "highLabel": "Menschen mit hohem Risiko",
     "everyoneDefault": "Dieser Abschnitt ist für alle, die aktivistisch tätig sind oder sich für eine Sache einsetzen.",
-    "mediumDefault": "Dieser Abschnitt ist für dich, wenn du eine führende Rolle hast oder dein Aktivismus eher ins Visier des Staates oder deiner Gegner*innen geraten kann.",
+    "mediumDefault": "Dieser Abschnitt ist für dich, wenn du eine führende Rolle hast oder dein Aktivismus eher ins Visier des Staates oder deiner Gegner:innen geraten kann.",
     "highDefault": "Dieser Abschnitt ist für dich, wenn dein Aktivismus riskante Arbeit umfasst, die ernste Konsequenzen oder Vergeltung nach sich ziehen könnte, oder wenn du eine öffentlich sichtbare Rolle hast.",
     "forYouIf": "Dieser Abschnitt ist für dich, wenn:",
     "forYou": "Dieser Abschnitt ist für:",
@@ -469,7 +469,7 @@
     "metaTitle": "Bekommt dein Gerät noch Sicherheitsupdates? | Activist Checklist",
     "metaDescription": "Prüfe, ob dein Handy, Tablet, deine Smartwatch oder dein Laptop noch Sicherheitsupdates bekommt. Veraltete Geräte sammeln öffentlich bekannte Schwachstellen an und sind leichter zu hacken, wenn sie beschlagnahmt oder gezielt angegriffen werden.",
     "title": "Bekommt dein Gerät noch Sicherheitsupdates?",
-    "intro": "Wenn auf deinem Gerät nicht das neueste Betriebssystem läuft, können Hacker*innen und die Cops darin eindringen und auf all deine Daten zugreifen.",
+    "intro": "Wenn auf deinem Gerät nicht das neueste Betriebssystem läuft, können Hacker:innen und die Cops darin eindringen und auf all deine Daten zugreifen.",
     "searchLabel": "Gib dein Gerätemodell ein",
     "searchHelpAriaLabel": "Hilfe beim Finden deines Gerätemodells",
     "searchHelp": "Du weißt nicht, wo du das findest? Wähle oben dein Betriebssystem aus, dann zeigen wir dir, wie es geht.",
@@ -812,7 +812,7 @@
   },
   "terms": {
     "metaTitle": "Begriffe & Definitionen | Activist Checklist",
-    "metaDescription": "Verständliche Erklärungen zu Begriffen aus der digitalen Sicherheit und Überwachung, auf die Aktivist*innen stoßen – von Doxxing und Datenhändlern bis zu IMSI-Catcher und Funkzellenabfrage.",
+    "metaDescription": "Verständliche Erklärungen zu Begriffen aus der digitalen Sicherheit und Überwachung, auf die Aktivist:innen stoßen – von Doxxing und Datenhändlern bis zu IMSI-Catcher und Funkzellenabfrage.",
     "title": "Begriffe & Definitionen",
     "intro": "Verständliche Erklärungen zu den Sicherheits- und Überwachungsbegriffen aus unseren Checklisten und Anleitungen. Überall sonst auf der Seite öffnen gepunktet unterstrichene Begriffe diese Definitionen in einem Popup.",
     "copyLink": "Link zu diesem Begriff kopieren"
@@ -823,19 +823,19 @@
     "learnMore": "Mehr dazu: <link>{source}</link>",
     "doxxing": {
       "term": "Doxxing (oder Doxing)",
-      "definition": "Wenn jemand deine privaten Infos veröffentlicht, zum Beispiel deinen amtlichen Namen, deine Wohnadresse, Telefonnummer oder deinen Arbeitsplatz, damit andere dich online (und manchmal auch persönlich) belästigen oder einschüchtern können. Diese Taktik wird immer häufiger gegen Aktivist*innen eingesetzt.",
+      "definition": "Wenn jemand deine privaten Infos veröffentlicht, zum Beispiel deinen amtlichen Namen, deine Wohnadresse, Telefonnummer oder deinen Arbeitsplatz, damit andere dich online (und manchmal auch persönlich) belästigen oder einschüchtern können. Diese Taktik wird immer häufiger gegen Aktivist:innen eingesetzt.",
       "source": "Checkliste zum Schutz vor Doxxing",
       "url": "/doxxing/"
     },
     "data-broker": {
       "term": "Datenhändler",
-      "definition": "Eine Firma, die persönliche Infos wie deine Adresse, Telefonnummer und Verwandten aus öffentlichen Registern und anderen Quellen sammelt und dann verkauft. Die Cops, Stalker*innen und Leute, die dich [doxxen](term:doxxing) wollen, können diese Daten kaufen.",
+      "definition": "Eine Firma, die persönliche Infos wie deine Adresse, Telefonnummer und Verwandten aus öffentlichen Registern und anderen Quellen sammelt und dann verkauft. Die Cops, Stalker:innen und Leute, die dich [doxxen](term:doxxing) wollen, können diese Daten kaufen.",
       "source": "Doxxing-Verteidigungs-Checkliste",
       "url": "/doxxing/"
     },
     "people-search-sites": {
       "term": "Personensuchseiten",
-      "definition": "Websites, die persönliche Infos (wie deine Adresse, Telefonnummer und Verwandten) sammeln und an alle verkaufen, die dafür zahlen. Die Cops, Stalker*innen und Leute, die dich [doxxen](term:doxxing) wollen, können diese Daten kaufen.",
+      "definition": "Websites, die persönliche Infos (wie deine Adresse, Telefonnummer und Verwandten) sammeln und an alle verkaufen, die dafür zahlen. Die Cops, Stalker:innen und Leute, die dich [doxxen](term:doxxing) wollen, können diese Daten kaufen.",
       "source": "Doxxing-Verteidigungs-Checkliste",
       "url": "/doxxing/"
     },
@@ -859,7 +859,7 @@
     },
     "password-manager": {
       "term": "Passwort-Manager",
-      "definition": "Eine App, die für jeden deiner Accounts ein starkes, einzigartiges Passwort erstellt und sich merkt, sodass du dir nur noch ein Master-Passwort merken musst. Wenn eine Website gehackt wird, können Angreifer*innen das Passwort nicht bei einem Haufen deiner anderen Accounts benutzen, weil du überall unterschiedliche Passwörter hast.",
+      "definition": "Eine App, die für jeden deiner Accounts ein starkes, einzigartiges Passwort erstellt und sich merkt, sodass du dir nur noch ein Master-Passwort merken musst. Wenn eine Website gehackt wird, können Angreifer:innen das Passwort nicht bei einem Haufen deiner anderen Accounts benutzen, weil du überall unterschiedliche Passwörter hast.",
       "source": "Sicherheits-Grundlagen",
       "url": "/essentials/#password-manager"
     },
@@ -871,7 +871,7 @@
     },
     "authenticator-app": {
       "term": "Authenticator-App",
-      "definition": "Eine App auf deinem Handy, die die Login-Codes für die [Zwei-Faktor-Authentifizierung](term:two-factor-authentication) erzeugt. Das ist sicherer, als Codes per SMS zu bekommen, denn die können Angreifer*innen abfangen. [Ente Auth](https://ente.io/auth/) und [1Password](https://1password.com/) haben beide so eine Funktion.",
+      "definition": "Eine App auf deinem Handy, die die Login-Codes für die [Zwei-Faktor-Authentifizierung](term:two-factor-authentication) erzeugt. Das ist sicherer, als Codes per SMS zu bekommen, denn die können Angreifer:innen abfangen. [Ente Auth](https://ente.io/auth/) und [1Password](https://1password.com/) haben beide so eine Funktion.",
       "source": "Sicherheits-Grundlagen",
       "url": "/essentials/#mfa"
     },
@@ -895,13 +895,13 @@
     },
     "sim-swapping": {
       "term": "SIM-Swapping",
-      "definition": "Wenn Angreifer*innen deinen Mobilfunkanbieter dazu bringen, deine Telefonnummer auf eine SIM-Karte zu übertragen, die sie kontrollieren. Dann bekommen sie deine Anrufe und SMS, einschließlich Anmeldecodes, und können damit deine Konten übernehmen.",
+      "definition": "Wenn Angreifer:innen deinen Mobilfunkanbieter dazu bringen, deine Telefonnummer auf eine SIM-Karte zu übertragen, die sie kontrollieren. Dann bekommen sie deine Anrufe und SMS, einschließlich Anmeldecodes, und können damit deine Konten übernehmen.",
       "source": "Yubico",
       "url": "https://www.yubico.com/resources/glossary/sim-swap/"
     },
     "spyware": {
       "term": "Spyware",
-      "definition": "Software, die heimlich dein Handy oder deinen Computer infiziert, um deine Daten zu stehlen. Sie kann oft deine Nachrichten mitlesen (sogar bei Signal), deinen Standort verfolgen und deine Kamera oder dein Mikrofon einschalten. Die fortschrittlichste Spyware ist teuer und wird vor allem gegen bekannte Aktivist*innen, Journalist*innen und Anwält*innen eingesetzt.",
+      "definition": "Software, die heimlich dein Handy oder deinen Computer infiziert, um deine Daten zu stehlen. Sie kann oft deine Nachrichten mitlesen (sogar bei Signal), deinen Standort verfolgen und deine Kamera oder dein Mikrofon einschalten. Die fortschrittlichste Spyware ist teuer und wird vor allem gegen bekannte Aktivist:innen, Journalist:innen und Anwält:innen eingesetzt.",
       "source": "Schutz vor Spyware",
       "url": "/spyware/"
     },
@@ -913,7 +913,7 @@
     },
     "forensic-extraction-tools": {
       "term": "Tools zum Knacken von Handys (forensische Extraktionstools)",
-      "definition": "Geräte, mit denen die Cops und Grenzbeamt*innen in beschlagnahmte Handys einbrechen und die Daten davon kopieren, manchmal sogar gelöschte Nachrichten. Cellebrite und GrayKey sind die bekanntesten Marken. Ein langer, zufälliger Code und ein aktuelles Handy machen sie deutlich weniger wirksam.",
+      "definition": "Geräte, mit denen die Cops und Grenzbeamt:innen in beschlagnahmte Handys einbrechen und die Daten davon kopieren, manchmal sogar gelöschte Nachrichten. Cellebrite und GrayKey sind die bekanntesten Marken. Ein langer, zufälliger Code und ein aktuelles Handy machen sie deutlich weniger wirksam.",
       "source": "EFF Street Level Surveillance",
       "url": "https://sls.eff.org/technologies/forensic-extraction-tools"
     },
@@ -968,13 +968,13 @@
     "ip-address": {
       "term": "IP-Adresse",
       "definition": "Eine Nummer, die deine Internetverbindung identifiziert, so ähnlich wie deine Wohnadresse im Internet. Jede Website und jede App, mit der du dich verbindest, kann sie sehen. Eine IP-Adresse kann oft direkt auf dich zurückführen. Mit einem Gerichtsbeschluss kann dein Internetanbieter sie deinem Namen und Standort zuordnen. Ein VPN gibt dir eine IP-Adresse, die Tausende Leute gemeinsam nutzen, sodass deine Aktivitäten schwerer zuzuordnen sind.",
-      "source": "VPNs für Aktivist*innen",
+      "source": "VPNs für Aktivist:innen",
       "url": "/vpn/"
     },
     "vpn": {
       "term": "VPN (Virtual Private Network)",
       "definition": "Eine App auf deinem Handy oder Computer, die deinen gesamten Internetverkehr verschlüsselt und über ihre Server umleitet. So bleibt dein Surfen vor deinem Internetanbieter verborgen, und deine [IP-Adresse](term:ip-address) bleibt vor den Websites verborgen, die du besuchst. Es verbirgt aber nicht, wer du bist, vor Seiten und Apps, bei denen du eingeloggt bist. Und es bietet weder totale Anonymität noch umfassende Sicherheit im Internet.",
-      "source": "VPNs für Aktivist*innen",
+      "source": "VPNs für Aktivist:innen",
       "url": "/vpn/"
     },
     "browser-fingerprinting": {
@@ -985,11 +985,11 @@
     },
     "warrant-subpoena": {
       "term": "Warrant vs. Subpoena (Durchsuchungsbeschluss vs. Herausgabeanordnung)",
-      "definition": "Beides sind rechtliche Anordnungen, die ein Unternehmen zwingen können, deine Daten herauszugeben. Ein Warrant (Durchsuchungsbeschluss) muss von eine*r Richter*in unterschrieben werden, die*der einen hinreichenden Tatverdacht (\"probable cause\") sieht. Damit können die Cops auch deine Wohnung oder dein Handy durchsuchen. Viele Subpoenas brauchen gar keine richterliche Unterschrift, geben den Ermittelnden aber auch nicht Zugriff auf so viele Informationen. ICE nutzt oft sogenannte \"administrative warrants\", die von ICE-Beamt*innen unterschrieben sind, nicht von einem Gericht. Die geben ihnen nicht das Recht, ohne deine Erlaubnis deine Wohnung zu betreten."
+      "definition": "Beides sind rechtliche Anordnungen, die ein Unternehmen zwingen können, deine Daten herauszugeben. Ein Warrant (Durchsuchungsbeschluss) muss von eine:r Richter:in unterschrieben werden, die:der einen hinreichenden Tatverdacht (\"probable cause\") sieht. Damit können die Cops auch deine Wohnung oder dein Handy durchsuchen. Viele Subpoenas brauchen gar keine richterliche Unterschrift, geben den Ermittelnden aber auch nicht Zugriff auf so viele Informationen. ICE nutzt oft sogenannte \"administrative warrants\", die von ICE-Beamt:innen unterschrieben sind, nicht von einem Gericht. Die geben ihnen nicht das Recht, ohne deine Erlaubnis deine Wohnung zu betreten."
     },
     "jail-support": {
       "term": "Jail Support (Gefangenen-Support)",
-      "definition": "Eine unterstützende Rolle bei Aktionen oder Protesten, bei denen Festnahmen möglich sind. Diese Leute unterstützen Festgenommene während und nach einer Aktion. Sie behalten im Blick, wer festgenommen wurde, halten Kontakt zu Anwält*innen, warten vor dem Gefängnis und bringen den Leuten nach ihrer Freilassung ihre Handys, Essen und eine Mitfahrgelegenheit nach Hause."
+      "definition": "Eine unterstützende Rolle bei Aktionen oder Protesten, bei denen Festnahmen möglich sind. Diese Leute unterstützen Festgenommene während und nach einer Aktion. Sie behalten im Blick, wer festgenommen wurde, halten Kontakt zu Anwält:innen, warten vor dem Gefängnis und bringen den Leuten nach ihrer Freilassung ihre Handys, Essen und eine Mitfahrgelegenheit nach Hause."
     }
   }
 }
