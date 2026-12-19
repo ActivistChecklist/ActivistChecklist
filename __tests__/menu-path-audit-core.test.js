@@ -7,6 +7,10 @@ import {
   glossaryRows,
   inconsistentLabels,
   missingTerms,
+  parseCurrentVersions,
+  parseStamp,
+  staleReason,
+  staleTerms,
   pairLabels,
   pairMenuPaths,
   parseMenuPaths,
@@ -226,5 +230,93 @@ describe('missingTerms', () => {
   it('skips names even when the glossary is empty', () => {
     const { missing } = missingTerms(rows, []);
     expect(missing.map((r) => r.term)).not.toContain('Signal');
+  });
+});
+
+describe('parseStamp', () => {
+  it('reads the date and an OS version', () => {
+    expect(parseStamp('verified 2026-12-18 · ios 26. Latin America: Configuración')).toEqual({
+      date: '2026-12-18',
+      source: 'ios 26',
+      platform: 'ios',
+      major: 26,
+    });
+  });
+
+  it('reads a source with no version', () => {
+    expect(
+      parseStamp('verified 2026-12-18 · signal app strings (SETTINGS_PINS_ITEM)'),
+    ).toMatchObject({
+      source: 'signal app strings (SETTINGS_PINS_ITEM)',
+      platform: null,
+      major: null,
+    });
+  });
+
+  it('returns null for notes without a stamp', () => {
+    expect(parseStamp('Keep the English word "Cops".')).toBeNull();
+    expect(parseStamp(null)).toBeNull();
+  });
+});
+
+describe('parseCurrentVersions', () => {
+  it('parses platform=major pairs', () => {
+    expect(parseCurrentVersions('ios=27,macos=27')).toEqual({ ios: 27, macos: 27 });
+    expect(parseCurrentVersions(undefined)).toEqual({});
+  });
+
+  it('rejects a malformed pair', () => {
+    expect(() => parseCurrentVersions('ios27')).toThrow(/Bad --current/);
+  });
+});
+
+describe('staleReason', () => {
+  const today = '2027-01-01';
+
+  it('flags a term checked against an older OS major', () => {
+    const stamp = parseStamp('verified 2026-12-18 · ios 26');
+    expect(staleReason(stamp, { today, current: { ios: 27 } })).toMatch(/ios 26, current is 27/);
+    expect(staleReason(stamp, { today, current: { ios: 26 } })).toBeNull();
+  });
+
+  it('gives app sources a shorter default age than OS sources', () => {
+    const app = parseStamp('verified 2026-06-01 · whatsapp help center');
+    const os = parseStamp('verified 2026-06-01 · android help center');
+    expect(staleReason(app, { today })).toMatch(/214 days ago \(limit 180\)/);
+    expect(staleReason(os, { today })).toBeNull();
+  });
+
+  it('lets --max-age override both defaults', () => {
+    const os = parseStamp('verified 2026-06-01 · android help center');
+    expect(staleReason(os, { today, maxAgeDays: 30 })).toMatch(/limit 30/);
+  });
+});
+
+describe('staleTerms', () => {
+  const terms = [
+    { conceptId: 'g:1', languageId: 'en', text: 'Settings', description: 'Menu label (iphone).' },
+    {
+      conceptId: 'g:1',
+      languageId: 'de',
+      text: 'Einstellungen',
+      note: 'verified 2026-12-18 · ios 26',
+    },
+    { conceptId: 'g:1', languageId: 'fr', text: 'Réglages', note: 'added by a translator' },
+    { conceptId: 'g:2', languageId: 'en', text: 'Old Label', description: 'Menu label (android).' },
+    { conceptId: 'g:3', languageId: 'en', text: 'the cops', description: 'Informal term' },
+  ];
+
+  it('lists due translations, retired menu labels and unstamped ones', () => {
+    const out = staleTerms(terms, ['Settings'], { today: '2027-01-01', current: { ios: 27 } });
+    expect(out.due).toEqual([
+      {
+        en: 'Settings',
+        languageId: 'de',
+        text: 'Einstellungen',
+        reason: expect.stringMatching(/current is 27/),
+      },
+    ]);
+    expect(out.retired).toEqual(['Old Label']);
+    expect(out.unstamped).toBe(1);
   });
 });
