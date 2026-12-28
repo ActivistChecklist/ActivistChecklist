@@ -1,66 +1,66 @@
 {
-  "title": "Police at the door",
-  "intro": "Steps to follow if the cops are at your door — local police, FBI, ICE, or any other government agent",
+  "title": "Die Cops an der Tür",
+  "intro": "Was du tun kannst, wenn die Cops an deiner Tür stehen – lokale Polizei, FBI, ICE oder andere Regierungsbeamt:innen",
   "fillIn": {
     "whoToCall": {
-      "heading": "Who to call (fill in)",
+      "heading": "Wen du anrufen kannst (ausfüllen)",
       "fields": {
-        "emergencyContact1": "Emergency contact 1",
-        "emergencyContact2": "Emergency contact 2",
-        "emergencyContact3": "Emergency contact 3",
-        "legalSupport": "Legal support"
+        "emergencyContact1": "Notfallkontakt 1",
+        "emergencyContact2": "Notfallkontakt 2",
+        "emergencyContact3": "Notfallkontakt 3",
+        "legalSupport": "Rechtshilfe"
       }
     },
     "otherNumbers": {
-      "heading": "Other numbers",
+      "heading": "Weitere Nummern",
       "fields": {
-        "iceRaidHotline": "Local ICE raid hotline",
-        "other": "Other:"
+        "iceRaidHotline": "Lokale Hotline für ICE-Razzien",
+        "other": "Andere:"
       }
     }
   },
-  "moreInfo": "More info and other guides at:",
+  "moreInfo": "Mehr Infos und weitere Anleitungen unter:",
   "steps": {
     "doNotInvite": {
-      "heading": "1. Do not invite them in",
+      "heading": "1. Lasse sie nicht herein",
       "bullets": {
-        "doNotOpen": "<b>Do NOT open the door</b> unless they have a warrant signed by a judge (not an agent)",
-        "ifOpened": "<b>If you opened the door,</b> step outside and close it behind you. Say “I do not consent to a search”",
-        "remainSilent": "<b>Remain silent</b> to protect your rights"
+        "doNotOpen": "<b>Öffne NICHT die Tür</b>, es sei denn, sie haben einen von einem Richter oder einer Richterin (nicht von Beamt:innen) unterschriebenen Durchsuchungsbefehl",
+        "ifOpened": "<b>Wenn du die Tür geöffnet hast,</b> tritt nach draußen und schließe sie hinter dir. Sage: „Ich stimme einer Durchsuchung nicht zu“",
+        "remainSilent": "<b>Schweige</b>, um deine Rechte zu schützen"
       }
     },
     "magicWords": {
-      "heading": "2. Use the magic words",
-      "intro": "Say these phrases to protect your rights:",
+      "heading": "2. Verwende die magischen Worte",
+      "intro": "Sage diese Sätze, um deine Rechte zu schützen:",
       "phrases": {
-        "noConsent": "“I do not consent to a search”",
-        "remainSilent": "“I am going to remain silent”",
-        "attorney": "“I want to speak to an attorney”",
-        "card": "“May I have your card?”"
+        "noConsent": "„Ich stimme einer Durchsuchung nicht zu“",
+        "remainSilent": "„Ich werde von meinem Recht zu schweigen Gebrauch machen“",
+        "attorney": "„Ich möchte mit einem Anwalt oder einer Anwältin sprechen“",
+        "card": "„Kann ich Ihre Karte haben?“"
       }
     },
     "warrant": {
-      "heading": "3. If they have a warrant…",
+      "heading": "3. Wenn sie einen Durchsuchungsbefehl haben …",
       "numbered": {
-        "ask": "Ask, <b>“Do you have a warrant?”</b> Check that it’s <b>signed by a judge</b> (says “court” not “agency”)",
-        "doNotInterfere": "If so, do not interfere with their search/arrest",
-        "phoneOff": "<b>Turn off your phone</b> to protect your data",
-        "video": "Ask a housemate to <b>take a video</b> if possible",
-        "callContacts": "Ask a housemate to <b>call emergency contacts</b>"
+        "ask": "Frage: <b>„Haben Sie einen Durchsuchungsbefehl?“</b> Prüfe, ob er <b>von einem Richter oder einer Richterin unterschrieben</b> ist (dort steht „court“, nicht „agency“)",
+        "doNotInterfere": "Wenn ja, behindere die Durchsuchung/Festnahme nicht",
+        "phoneOff": "<b>Schalte dein Handy aus</b>, um deine Daten zu schützen",
+        "video": "Bitte eine:n Mitbewohner:in, <b>ein Video aufzunehmen</b>, wenn möglich",
+        "callContacts": "Bitte eine:n Mitbewohner:in, <b>deine Notfallkontakte anzurufen</b>"
       }
     },
     "afterTheyLeave": {
-      "heading": "4. After they leave",
+      "heading": "4. Nachdem sie gegangen sind",
       "numbered": {
-        "callContacts": "<b>Call/text your emergency contacts</b>",
-        "writeDown": "<b>Write down everything</b> that happened"
+        "callContacts": "<b>Rufe deine Notfallkontakte an oder schreibe ihnen</b>",
+        "writeDown": "<b>Schreibe alles auf</b>, was passiert ist"
       }
     },
     "remember": {
-      "heading": "Remember",
+      "heading": "Denke daran",
       "bullets": {
-        "copsLie": "<b>Cops can lie to you</b> and frequently do lie to get information they want. Do not lie to them.",
-        "solidarity": "<b>We don’t talk to the cops</b>. Our solidarity against state repression helps protect everyone."
+        "copsLie": "<b>Die Cops dürfen dich anlügen</b> und tun das oft, um an die Informationen zu kommen, die sie wollen. Lüge sie nicht an.",
+        "solidarity": "<b>Wir reden nicht mit den Cops</b>. Unsere Solidarität gegen staatliche Repression schützt uns alle."
       }
     }
   }
