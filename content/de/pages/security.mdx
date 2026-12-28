@@ -1,102 +1,102 @@
 ---
-title: How We Keep This Site Secure
-navTitle: Security
-seoDescription: How we protect Activist Checklist and the people who read it, from where the site is hosted to how we lock down the newsletter, forms and analytics.
+title: Wie wir diese Seite sicher halten
+navTitle: Sicherheit
+seoDescription: Wie wir Activist Checklist und die Menschen, die es lesen, schützen – vom Hosting der Seite bis dazu, wie wir Newsletter, Formulare und Analytics absichern.
 firstPublished: 2026-11-06
 lastUpdated: 2026-11-06
 showToc: true
 ---
 
-We know that sites like this can become the target of state surveillance and hacking, so we've gone to great lengths to protect this site and the people who use it. This page explains the main things we've done.
+Wir wissen, dass Seiten wie diese zum Ziel staatlicher Überwachung und von Hacking werden können. Deshalb haben wir viel Aufwand betrieben, um diese Seite und die Menschen, die sie nutzen, zu schützen. Auf dieser Seite erklären wir die wichtigsten Maßnahmen, die wir ergriffen haben.
 
-If you want to know what information we collect, see our [privacy page](/privacy/).
+Wenn du wissen willst, welche Informationen wir erfassen, schaue dir unsere [Datenschutzseite](/privacy/) an.
 
-Our entire [website's code is open source](https://github.com/ActivistChecklist/ActivistChecklist) if you (or someone with coding skills that you trust) want to review it.
+Der gesamte [Code unserer Website ist Open Source](https://github.com/ActivistChecklist/ActivistChecklist), falls du (oder jemand mit Programmierkenntnissen, dem du vertraust) ihn überprüfen möchtest.
 
-**The security (and privacy) principles we follow:**
+**Die Sicherheits- (und Datenschutz-)Prinzipien, nach denen wir uns richten:**
 
-* We do not collect anything that could easily be used to identify you. (It's impossible to fully prevent this, but we reduce it as much as possible.)
-* We never log true IP addresses, email addresses, or anything you type into a form.
-* We don't load any external services or third-party libraries in your browser that could expose your IP address.
-* We don't use third-party services (like Mailchimp) that would come with a risk of a court order we aren't told about.
-* We encrypt contact form messages before they leave our server, and we encrypt our newsletter and analytics database backups.
+* Wir erfassen nichts, womit du leicht identifiziert werden könntest. (Das lässt sich nicht vollständig verhindern, aber wir reduzieren es so weit wie möglich.)
+* Wir speichern niemals echte IP-Adressen, E-Mail-Adressen oder irgendetwas, das du in ein Formular eingibst.
+* Wir laden in deinem Browser keine externen Dienste oder Bibliotheken von Drittanbietern, die deine IP-Adresse preisgeben könnten.
+* Wir nutzen keine Dienste von Drittanbietern (wie Mailchimp), bei denen das Risiko besteht, dass es einen Gerichtsbeschluss gibt, von dem wir nichts erfahren.
+* Wir verschlüsseln Nachrichten aus dem Kontaktformular, bevor sie unseren Server verlassen, und wir verschlüsseln die Backups unserer Newsletter- und Analytics-Datenbanken.
 
 ## Server {#server}
 
-We chose [May First](https://mayfirst.coop) as our web host specifically because they support activist projects like ours. We've also disabled logging on our hosting account (no visitor logs, no IP address logs, no error logs) so if the government tries to subpoena us or May First to see who has visited the site, we have nothing to turn over.
+Wir haben [May First](https://mayfirst.coop) gezielt als Webhoster ausgewählt, weil sie aktivistische Projekte wie unseres unterstützen. Außerdem haben wir das Logging in unserem Hosting-Konto deaktiviert (keine Besucher-Logs, keine IP-Adress-Logs, keine Fehler-Logs). Wenn die Regierung also versucht, uns oder May First per Subpoena – einer gerichtlichen Anordnung – dazu zu zwingen, offenzulegen, wer die Seite besucht hat, haben wir nichts, was wir herausgeben könnten.
 
-<Collapsible title="Technical details">
+<Collapsible title="Technische Details">
 
-  * May First does temporarily store IP addresses in memory only for up to 24 hours to help prevent DDoS attacks. They never write IP addresses to the disk and they will be purged if the server is ever powered down.
-  * It's managed hosting, so May First keeps the server software up to date and we don't need to do upgrades ourselves.
-  * Most of the site is a static build, which means every page is a plain HTML file. There's no database or login on it, so there's very little for an attacker to target in the first place.
-  * HSTS (`Strict-Transport-Security`) so browsers only connect to us over HTTPS, and a strict Content Security Policy that blocks scripts on our pages from connecting to any other domain and stops other sites from framing ours. We also send `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, a `strict-origin-when-cross-origin` Referrer-Policy, and a Permissions-Policy that turns off camera, microphone and geolocation.
+  * May First speichert IP-Adressen zwar vorübergehend, aber nur im Arbeitsspeicher und für höchstens 24 Stunden, um DDoS-Angriffe abzuwehren. Sie schreiben IP-Adressen nie auf die Festplatte, und sie werden gelöscht, sobald der Server ausgeschaltet wird.
+  * Es handelt sich um Managed Hosting: May First hält die Serversoftware aktuell, und wir müssen keine Upgrades selbst durchführen.
+  * Der Großteil der Seite ist ein statischer Build, das heißt, jede Seite ist eine einfache HTML-Datei. Es gibt keine Datenbank und keinen Login, also bietet die Seite Angreifer:innen von vornherein kaum Angriffsfläche.
+  * HSTS (`Strict-Transport-Security`), damit Browser sich nur über HTTPS mit uns verbinden, und eine strenge Content Security Policy, die verhindert, dass Skripte auf unseren Seiten sich mit anderen Domains verbinden, und die andere Seiten daran hindert, unsere Seite in einen Frame einzubetten. Außerdem senden wir `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, eine `strict-origin-when-cross-origin`-Referrer-Policy und eine Permissions-Policy, die Kamera, Mikrofon und Standortbestimmung deaktiviert.
 
 </Collapsible>
 
 ## Newsletter
 
-Our subscriber list is the most sensitive thing we have, so we went to greater lengths to lock it down. We run our own newsletter software on our own servers instead of handing your email to a company like Mailchimp (which would come with a risk of a court order we aren't told about). We protect access to it with Cloudflare, so it's much harder for a hacker to use some undisclosed exploit to get into the database and steal everyone's email addresses.
+Unsere Abonnent:innenliste ist das Sensibelste, was wir haben, deshalb haben wir besonders viel Aufwand betrieben, um sie abzusichern. Wir betreiben unsere eigene Newsletter-Software auf unseren eigenen Servern, statt deine E-Mail-Adresse an eine Firma wie Mailchimp weiterzugeben (was das Risiko eines Gerichtsbeschlusses mit sich bringen würde, von dem wir nichts erfahren). Wir schützen den Zugang dazu mit Cloudflare, sodass es für Hacker:innen viel schwerer ist, über eine unbekannte Sicherheitslücke in die Datenbank einzudringen und alle E-Mail-Adressen zu stehlen.
 
-*Why do we run a newsletter at all? Well, if you want to get updates, the options are (A) an RSS feed, which most people don't use, (B) social media, which makes it very easy for the state to know you're interested in activist digital security, or (C) an email list, which requires a lot more work for them to access.*
+*Warum betreiben wir überhaupt einen Newsletter? Nun, wenn du Updates bekommen willst, gibt es folgende Optionen: (A) einen RSS-Feed, den die meisten Leute nicht nutzen, (B) Social Media, wodurch der Staat sehr leicht erfahren kann, dass du dich für digitale Sicherheit für Aktivist:innen interessierst, oder (C) eine E-Mail-Liste, an die der Staat nur mit deutlich mehr Aufwand herankommt.*
 
-<Collapsible title="Technical details">
+<Collapsible title="Technische Details">
 
-  * We use [Listmonk](https://github.com/knadh/listmonk), an open source newsletter tool, on its own hosting account that's separate from the main site.
-  * [Cloudflare Access](https://www.cloudflare.com/zero-trust/products/access/) requires a login before anyone can reach the admin panel or the subscriber database. The only things left open are the pages you need as a subscriber (like unsubscribing).
-  * The server refuses any request that didn't come through Cloudflare, so no one can get around the login wall by going straight to the server.
-  * The Listmonk admin login also requires two-factor authentication.
-  * When you sign up on our site, our API adds you using a separate API key that can only manage subscribers on our one public list. It can't send email, read other lists, or change settings.
-  * The subscriber database is backed up daily, which poses additional risks that we needed to tend to. So we encrypt the backups using asymmetric encryption. Old backups are deleted after 6 months.
-
-</Collapsible>
-
-## Forms
-
-If you message us using our [contact form](/contact/), our server encrypts your message (using our PGP key), along with any contact details you give us, before it leaves our server. Only we can read it.
-
-<Collapsible title="Technical details">
-
-  * We use [Resend](https://resend.com/) to deliver the encrypted message to our Proton Mail account. Resend only sees the encrypted message and the time it was sent. It does not see your IP address, because the message comes from our server, not from your browser. Resend also doesn't see your email, your phone number, or your Signal username because that is all encrypted in the content of the email.
-  * The email subject line is just a reference number, so nothing you wrote shows up there (which would be unencrypted).
-  * The code that handles our forms (the contact form, newsletter signups, page view counts, etc.) doesn't live inside a full Next.js server, because we wanted to reduce the attack surface by limiting the number of packages on the API. So it runs through a small API stack built on top of [Fastify](https://fastify.dev/).
-  * We have a strict rule that this code never logs IP addresses, email addresses, or anything you type into a form.
+  * Wir nutzen [Listmonk](https://github.com/knadh/listmonk), ein Open-Source-Newsletter-Tool, auf einem eigenen Hosting-Konto, das von der Hauptseite getrennt ist.
+  * [Cloudflare Access](https://www.cloudflare.com/zero-trust/products/access/) verlangt eine Anmeldung, bevor irgendjemand auf das Admin-Panel oder die Abonnent:innendatenbank zugreifen kann. Offen bleiben nur die Seiten, die du als Abonnent:in brauchst (zum Beispiel zum Abmelden).
+  * Der Server lehnt jede Anfrage ab, die nicht über Cloudflare kommt. So lässt sich die Anmeldesperre nicht umgehen, indem man direkt auf den Server zugreift.
+  * Die Admin-Anmeldung bei Listmonk erfordert außerdem eine Zwei-Faktor-Authentifizierung.
+  * Wenn du dich auf unserer Seite anmeldest, fügt unsere API dich mit einem separaten API-Schlüssel hinzu, der nur Abonnent:innen auf unserer einen öffentlichen Liste verwalten kann. Er kann keine E-Mails versenden, keine anderen Listen lesen und keine Einstellungen ändern.
+  * Von der Abonnent:innendatenbank wird täglich ein Backup erstellt, was zusätzliche Risiken mit sich bringt, um die wir uns kümmern mussten. Deshalb verschlüsseln wir die Backups mit asymmetrischer Verschlüsselung. Alte Backups werden nach 6 Monaten gelöscht.
 
 </Collapsible>
 
-## Privacy {#privacy}
+## Formulare
 
-We don't load any external services or third-party libraries in your browser that could expose your IP address to sites that would log it.
+Wenn du uns über unser [Kontaktformular](/contact/) schreibst, verschlüsselt unser Server deine Nachricht (mit unserem PGP-Schlüssel) zusammen mit allen Kontaktdaten, die du uns gibst, bevor sie unseren Server verlässt. Nur wir können sie lesen.
 
-We do track a bit of information in an anonymous way to help us understand how folks are using this site, but our server replaces about half of your IP address with random data before it reaches our analytics.
+<Collapsible title="Technische Details">
 
-You can read our [privacy page](/privacy/) for more info.
-
-For extra network privacy, you can also visit the site [using Tor](/onion/).
-
-<Collapsible title="Technical details">
-
-  * We host our fonts ourselves instead of loading them from Google.
-  * We don't link to images, JavaScript, or anything else that would automatically load in your browser and reveal your IP address to other services.
-  * Our page view stats are stored on a privacy-focused analytics platform called [Umami](https://umami.is/), which we run ourselves. Your browser sends page views to our own server, not to an analytics company.
-  * Before passing a page view along, our server replaces part of your IP address with random data. The random part changes every 24 hours, and the key used to create it only exists in our server's memory and gets wiped every night. So you aren't identifiable across visits on different days, and the stored address can't be traced back to your real IP address (either by us or by the state if they force us to turn over our analytics database). We released this as an open source tool called [umami-extra-privacy](https://github.com/ActivistChecklist/umami-extra-privacy) if you want to review it.
-  * Your checklist progress stays in your browser's local storage and never leaves it.
+  * Wir nutzen [Resend](https://resend.com/), um die verschlüsselte Nachricht an unser Proton Mail-Konto zu senden. Resend sieht nur die verschlüsselte Nachricht und den Zeitpunkt, an dem sie gesendet wurde. Deine IP-Adresse sieht Resend nicht, weil die Nachricht von unserem Server kommt und nicht von deinem Browser. Resend sieht auch nicht deine E-Mail-Adresse, deine Telefonnummer oder deinen Signal-Nutzernamen, weil das alles im Inhalt der E-Mail verschlüsselt ist.
+  * Die Betreffzeile der E-Mail ist nur eine Referenznummer, sodass dort nichts von dem auftaucht, was du geschrieben hast (denn das wäre unverschlüsselt).
+  * Der Code, der unsere Formulare verarbeitet (das Kontaktformular, Newsletter-Anmeldungen, Seitenaufrufzähler usw.), läuft nicht auf einem vollständigen Next.js-Server, weil wir die Angriffsfläche verkleinern wollten, indem wir die Anzahl der Pakete in der API begrenzen. Deshalb läuft er über einen kleinen API-Stack, der auf [Fastify](https://fastify.dev/) aufbaut.
+  * Wir haben eine strikte Regel: Dieser Code protokolliert niemals IP-Adressen, E-Mail-Adressen oder irgendetwas, das du in ein Formular eingibst.
 
 </Collapsible>
 
-## Security practices
+## Datenschutz {#privacy}
 
-We also protect the accounts we use to run the site, and we run automated checks on changes before they go live.
+Wir laden in deinem Browser keine externen Dienste oder Bibliotheken von Drittanbietern, die deine IP-Adresse an Seiten weitergeben könnten, die sie speichern würden.
 
-And we maintain a [warrant canary](/privacy/#canary), which we update every 4 months to confirm that we haven't been forced to modify the site or been gagged from telling you about a legal demand for user data.
+Wir erfassen zwar ein paar Informationen auf anonyme Weise, um zu verstehen, wie Leute diese Seite nutzen, aber unser Server ersetzt etwa die Hälfte deiner IP-Adresse durch Zufallsdaten, bevor sie bei unserer Analyse ankommt.
 
-<Collapsible title="Technical details">
+Mehr Infos findest du auf unserer [Datenschutzseite](/privacy/).
 
-  * We use 2FA on every account that allows it.
-  * We wait 2 to 7 days before installing new versions of the software packages we use, because malicious packages are often caught and removed within a few days. (This is needed in an era where software supply chain attacks are more and more common.)
+Für noch mehr Privatsphäre im Netz kannst du die Seite auch [über Tor](/onion/) besuchen.
+
+<Collapsible title="Technische Details">
+
+  * Wir hosten unsere Schriftarten selbst, statt sie von Google zu laden.
+  * Wir binden keine Bilder, kein JavaScript und auch sonst nichts ein, was automatisch in deinem Browser geladen würde und deine IP-Adresse an andere Dienste verraten könnte.
+  * Unsere Seitenaufruf-Statistiken werden auf einer datenschutzfreundlichen Analyseplattform namens [Umami](https://umami.is/) gespeichert, die wir selbst betreiben. Dein Browser sendet Seitenaufrufe an unseren eigenen Server, nicht an eine Analysefirma.
+  * Bevor unser Server einen Seitenaufruf weitergibt, ersetzt er einen Teil deiner IP-Adresse durch Zufallsdaten. Der zufällige Teil ändert sich alle 24 Stunden, und der Schlüssel, mit dem er erzeugt wird, existiert nur im Arbeitsspeicher unseres Servers und wird jede Nacht gelöscht. Dadurch bist du über Besuche an verschiedenen Tagen hinweg nicht identifizierbar, und die gespeicherte Adresse lässt sich nicht auf deine echte IP-Adresse zurückführen (weder von uns noch vom Staat, falls er uns zwingt, unsere Analysedatenbank herauszugeben). Wir haben das als Open-Source-Tool namens [umami-extra-privacy](https://github.com/ActivistChecklist/umami-extra-privacy) veröffentlicht, falls du es dir genauer ansehen willst.
+  * Dein Fortschritt in der Checkliste bleibt im lokalen Speicher deines Browsers und verlässt ihn nie.
 
 </Collapsible>
 
-## Found a security problem?
+## Sicherheitsmaßnahmen
 
-You can report security problems privately [on GitHub](https://github.com/ActivistChecklist/ActivistChecklist/security/advisories/new) (you'll need a GitHub account) or through our [contact form](/contact/), which is encrypted.
+Außerdem schützen wir die Konten, mit denen wir die Seite betreiben, und lassen automatische Prüfungen über Änderungen laufen, bevor sie online gehen.
+
+Und wir pflegen einen [Warrant Canary](/privacy/#canary), den wir alle 4 Monate aktualisieren, um zu bestätigen, dass wir weder gezwungen wurden, die Seite zu verändern, noch per Schweigeverpflichtung daran gehindert werden, dir von einer behördlichen Anfrage nach Nutzer:innendaten zu erzählen.
+
+<Collapsible title="Technische Details">
+
+  * Wir nutzen 2FA bei jedem Konto, das es erlaubt.
+  * Wir warten 2 bis 7 Tage, bevor wir neue Versionen der Softwarepakete installieren, die wir nutzen, denn schädliche Pakete werden oft innerhalb weniger Tage entdeckt und entfernt. (Das ist notwendig in einer Zeit, in der Angriffe auf die Software-Lieferkette immer häufiger werden.)
+
+</Collapsible>
+
+## Sicherheitsproblem gefunden?
+
+Du kannst Sicherheitsprobleme vertraulich [auf GitHub](https://github.com/ActivistChecklist/ActivistChecklist/security/advisories/new) melden (dafür brauchst du ein GitHub-Konto) oder über unser verschlüsseltes [Kontaktformular](/contact/).

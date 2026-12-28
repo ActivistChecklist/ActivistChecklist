@@ -1,7 +1,7 @@
 ---
-title: Is Signal secure? (Yes!)
-navTitle: Is Signal secure?
-seoDescription: Is Signal secure for activist use? Yes. How the encryption works, what Signal can share with law enforcement, and the myths that get it wrong.
+title: Ist Signal sicher? (Ja!)
+navTitle: Ist Signal sicher?
+seoDescription: Ist Signal sicher für Aktivist:innen? Ja. Wie die Verschlüsselung funktioniert, was Signal an die Cops weitergeben kann und welche Mythen falsch liegen.
 relatedGuides:
   - signal
   - essentials
@@ -11,55 +11,55 @@ showToc: false
 ---
 
 <Alert type="success">
-  **Takeaway:** Signal is safe to use. If you already use Signal for your activism, you can be sure that your messages aren't being intercepted and can't be turned over to law enforcement by Signal employees.
+  **Fazit:** Signal kannst du bedenkenlos nutzen. Wenn du Signal schon für deinen Aktivismus nutzt, kannst du sicher sein, dass deine Nachrichten nicht abgefangen werden und von Signal-Mitarbeitenden nicht an die Cops übergeben werden können.
 </Alert>
 
 <Alert type="info">
-  **Using Signal securely:** This article is about whether Signal is trustworthy. For concrete steps to configure the app, use our [Signal Security Checklist](/signal/).
+  **Signal sicher nutzen:** In diesem Artikel geht es darum, ob Signal vertrauenswürdig ist. Konkrete Schritte zur Einrichtung der App findest du in unserer [Signal-Sicherheitscheckliste](/signal/).
 </Alert>
 
-[Signal](https://signal.org/) is a secure, encrypted messaging platform that is widely used by activists, journalists, human rights lawyers, and even government officials, for one-to-one or group communication including text, voice, and video.
+[Signal](https://signal.org/) ist eine sichere, verschlüsselte Messaging-Plattform, die häufig von Aktivist:innen, Journalist:innen, Menschenrechtsanwält:innen und sogar Regierungsmitarbeitenden genutzt wird – für Einzel- oder Gruppenkommunikation per Text, Sprache und Video.
 
-### Signal is run by a nonprofit
+### Signal wird von einer gemeinnützigen Organisation betrieben
 
-The Signal app is owned by the Signal Technology Foundation, a US-based nonprofit, which receives funds through individual donations and grants.
+Die Signal-App gehört der Signal Technology Foundation, einer gemeinnützigen Organisation mit Sitz in den USA, die sich über Einzelspenden und Fördergelder finanziert.
 
-You can browse the Signal Technology Foundation's tax filings, which detail revenues and expenses, [here](https://projects.propublica.org/nonprofits/organizations/824506840).
+Die Steuererklärungen der Signal Technology Foundation mit allen Einnahmen und Ausgaben kannst du [hier](https://projects.propublica.org/nonprofits/organizations/824506840) einsehen.
 
-### Communication over Signal is private
+### Kommunikation über Signal ist privat
 
-When communicating over Signal, messages remain private. This privacy is made possible by **end-to-end encryption**, meaning that as your conversations are passing through the internet, they're **indecipherable**, i.e. only you and the person(s) you're communicating with can read or listen to the contents of your communications.
+Wenn du über Signal kommunizierst, bleiben deine Nachrichten privat. Möglich wird dieser Schutz deiner Privatsphäre durch **Ende-zu-Ende-Verschlüsselung**. Das heißt: Während deine Unterhaltungen durchs Internet übertragen werden, sind sie **nicht zu entschlüsseln**. Nur du und die Person(en), mit denen du kommunizierst, können den Inhalt deiner Nachrichten lesen oder deine Gespräche anhören.
 
-If a government agency [subpoenas](term:warrant-subpoena) Signal for data related to a Signal account based on your phone number, Signal can only respond with the following pieces of information, which are: the account ID, a cryptographic hash of your username, when the account was created, and when it was last used. If they subpoena based on your username, Signal is able to tie a username to a phone number and produce a response that includes the phone number. This is one of the reasons that Signal designed usernames to be ephemeral and give users the ability to switch up usernames based on the need. Otherwise, Signal knows **nothing else** about you.
+Wenn eine Behörde von Signal mit einer [Subpoena](term:warrant-subpoena) – einer gerichtlichen Anordnung zur Herausgabe von Informationen – Daten zu einem Signal-Konto verlangt, das mit deiner Telefonnummer verknüpft ist, kann Signal nur folgende Informationen herausgeben: die Konto-ID, einen kryptografischen Hash deines Nutzernamens, wann das Konto erstellt wurde und wann es zuletzt genutzt wurde. Wenn sie mit einer Subpoena, also einer gerichtlichen Anordnung, auf Grundlage deines Nutzernamens Daten anfordern, kann Signal einen Nutzernamen einer Telefonnummer zuordnen und eine Antwort herausgeben, die die Telefonnummer enthält. Das ist einer der Gründe, warum Signal Nutzernamen so gestaltet hat, dass sie kurzlebig sind und du sie je nach Bedarf wechseln kannst. Ansonsten weiß Signal **nichts weiter** über dich.
 
-### The Signal application is open source
+### Die Signal-App ist Open Source
 
-If apps were cakes, open source means having access to the entire cake recipe, i.e. you know how the cake is made, and what ingredients are used. You can even suggest changes that you believe might improve the cake. Similarly, Signal's code base is made openly available for anyone to view, inspect, and suggest modifications. In fact, you can [view Signal's code here](https://github.com/signalapp). The way in which Signal protects the millions of messages that pass through the app is also [made publicly available](https://github.com/signalapp/libsignal).
+Wenn Apps Kuchen wären, würde Open Source bedeuten, dass du Zugang zum kompletten Rezept hast – du weißt also, wie der Kuchen gebacken wird und welche Zutaten drin sind. Du kannst sogar Änderungen vorschlagen, von denen du glaubst, dass sie den Kuchen besser machen. Genauso ist der Code von Signal öffentlich zugänglich, sodass alle ihn ansehen, prüfen und Änderungen vorschlagen können. Du kannst dir den [Code von Signal sogar hier ansehen](https://github.com/signalapp). Auch die Art und Weise, wie Signal die Millionen von Nachrichten schützt, die über die App laufen, ist [öffentlich einsehbar](https://github.com/signalapp/libsignal).
 
-This level of transparency makes it possible to trust Signal because we can see for ourselves that it works the way it says it does, and not just take its word for it.
+Diese Transparenz macht es möglich, Signal zu vertrauen, weil wir selbst überprüfen können, dass es so funktioniert, wie behauptet – und uns nicht einfach auf sein Wort verlassen müssen.
 
 <Alert type="default">
-  **Side note:** In 2021, Signal introduced an anti-spam system after users reported a surge of spam from unknown contacts. To prevent spammers from studying the code and working around it, this one component was made closed source. Everything else remains open source. (See: [Signal's blog post](https://signal.org/blog/keeping-spam-off-signal/))
+  **Randnotiz:** 2021 hat Signal ein Anti-Spam-System eingeführt, nachdem Nutzer:innen eine Flut von Spam von unbekannten Kontakten gemeldet hatten. Damit Spammer:innen den Code nicht untersuchen und umgehen können, wurde nur diese eine Komponente als Closed Source gestaltet. Alles andere bleibt Open Source. (Siehe: [Blogbeitrag von Signal](https://signal.org/blog/keeping-spam-off-signal/))
 </Alert>
 
-## The myth
+## Der Mythos
 
-**Watch out:** A recurring claim that circulates on social media is that Signal is funded by the US government or the Central Intelligence Agency (CIA), implying that Signal is essentially a government operation and therefore not to be trusted.
+**Achtung:** In den sozialen Medien taucht immer wieder die Behauptung auf, Signal werde von der US-Regierung oder der Central Intelligence Agency (CIA) finanziert. Damit soll gesagt werden, dass Signal im Grunde eine Regierungsoperation sei und man der App deshalb nicht trauen könne.
 
-This claim is based on the fact that Signal [received funding](https://www.opentech.fund/projects-we-support/supported-projects/signal-open-whisper-systems/) from the Open Technology Fund (OTF) between 2012 and 2016. Signal has always openly acknowledged this funding. The OTF is a nonprofit that [receives most of its money from](https://www.opentech.fund/about/about-our-funding/) the US Agency for Global Media (USAGM), an independent US government agency whose job is to oversee international news broadcasters like Voice of America. OTF has funded a wide array of open source projects to support people with countering surveillance and censorship. USAGM itself is not an intelligence agency although it operates as part of broader US foreign policy efforts.
+Diese Behauptung beruht darauf, dass Signal zwischen 2012 und 2016 [Fördergelder](https://www.opentech.fund/projects-we-support/supported-projects/signal-open-whisper-systems/) vom Open Technology Fund (OTF) erhalten hat. Signal hat diese Förderung immer offengelegt. Der OTF ist eine gemeinnützige Organisation, die [den Großteil ihres Geldes](https://www.opentech.fund/about/about-our-funding/) von der US Agency for Global Media (USAGM) erhält – einer unabhängigen US-Regierungsbehörde, die internationale Nachrichtensender wie Voice of America beaufsichtigt. Der OTF hat eine Vielzahl von Open-Source-Projekten gefördert, die Menschen dabei helfen, sich gegen Überwachung und Zensur zu wehren. Die USAGM selbst ist kein Geheimdienst, auch wenn sie Teil der breiteren US-Außenpolitik ist.
 
-It's always encouraged to question funding sources, particularly in activist spaces, and especially when investigating governance structures of organizations and assessing overall trust in them. However, jumping from "Signal got a grant from a USAGM-funded nonprofit" to "Signal is a CIA operation" can be considered a significant **logical leap**. By that same logic, one could accuse any journalist or NGO that receives a USAGM-funded grant of being a CIA asset.
+Es ist immer gut, Finanzierungsquellen zu hinterfragen – gerade in aktivistischen Kreisen und besonders dann, wenn man sich die Strukturen einer Organisation genauer ansieht und einschätzen will, wie vertrauenswürdig sie insgesamt ist. Von „Signal hat Fördergeld von einer USAGM-finanzierten Organisation bekommen“ auf „Signal ist eine CIA-Operation“ zu schließen, ist allerdings ein ziemlicher **Gedankensprung**. Nach derselben Logik könnte man allen Journalist:innen oder NGOs, die eine von der USAGM finanzierte Förderung erhalten, vorwerfen, für die CIA zu arbeiten.
 
-Setting that aside, funding can influence many aspects of an organization but doesn't specifically determine the security of a messaging application. Assessing an app's security depends on how the encryption is designed, whether the code is publicly available for anyone to inspect, and whether independent security researchers have tested it and found it sound. Signal scores well on all three counts, and those factors are ultimately what matter for security.
+Abgesehen davon kann Geld zwar viele Aspekte einer Organisation beeinflussen, entscheidet aber nicht über die Sicherheit einer Messenger-App. Wie sicher eine App ist, hängt davon ab, wie die Verschlüsselung aufgebaut ist, ob der Code öffentlich zugänglich ist und von allen überprüft werden kann und ob unabhängige Sicherheitsforscher:innen ihn getestet und für solide befunden haben. Signal schneidet in allen drei Punkten gut ab – und genau diese Faktoren zählen am Ende für die Sicherheit.
 
-### You need to secure your device
+### Du musst dein Gerät absichern
 
-Signal is widely regarded as one of the most secure messaging consumer platforms because it's transparently built and its security is publicly audited.
+Signal gilt weithin als eine der sichersten Messaging-Plattformen für Endnutzer:innen, weil sie transparent entwickelt wird und ihre Sicherheit öffentlich geprüft wird.
 
-That said, Signal is as secure as how you handle your device. If your device is seized, has a weak passcode, has face/fingerprint unlock enabled, or you [accidentally](https://micahflee.com/we-are-currently-clean-on-opsec-the-signalgate-saga/) add someone you don't trust to your Signal group, your communications will still be compromised, even though the app itself is working perfectly as intended.
+Trotzdem ist Signal nur so sicher, wie du mit deinem Gerät umgehst. Wenn dein Gerät beschlagnahmt wird, einen schwachen Code hat, Entsperrung per Gesicht oder Fingerabdruck aktiviert ist oder du [versehentlich](https://micahflee.com/we-are-currently-clean-on-opsec-the-signalgate-saga/) jemanden zu deiner Signal-Gruppe hinzufügst, dem du nicht vertraust, ist deine Kommunikation trotzdem kompromittiert – auch wenn die App selbst genau so funktioniert, wie sie soll.
 
-On newer iPhones, **Apple Intelligence** (and notification summaries) is a separate issue from whether Signal's encryption is sound. See [Is Apple Intelligence reading my Signal messages?](/signal-ai/).
+Auf neueren iPhones ist **Apple Intelligence** (und die Zusammenfassungen von Mitteilungen) ein anderes Thema als die Frage, ob die Verschlüsselung von Signal solide ist. Siehe [Liest Apple Intelligence meine Signal-Nachrichten?](/signal-ai/).
 
-We recommend you follow our [Signal Security Checklist](/signal/) and [Essentials Checklist](/essentials/) to help keep your Signal messages safe once they arrive on your device.
+Wir empfehlen dir, unserer [Signal-Sicherheits-Checkliste](/signal/) und unserer [Checkliste für die Grundlagen](/essentials/) zu folgen, damit deine Signal-Nachrichten auch dann geschützt bleiben, wenn sie auf deinem Gerät angekommen sind.
 
-<Button title="Signal Security Checklist →" href="/signal/" variant="default" size="lg" target="_self" />
+<Button title="Signal-Sicherheitscheckliste →" href="/signal/" variant="default" size="lg" target="_self" />
