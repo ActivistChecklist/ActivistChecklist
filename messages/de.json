@@ -301,7 +301,7 @@
     "digits": "Ziffern",
     "sixDigitWarning": "Ein zufällig generierter 6-stelliger Code ist besser als einer, den du dir selbst ausgedacht hast – aber viel leichter zu knacken als einer mit 8 oder mehr Ziffern.",
     "privacy": "Dieser Code wird auf deinem Gerät erstellt und nie an uns gesendet. Du kannst ihn in deinem <link>Passwortmanager</link> speichern (aber nicht in deiner Notizen-App oder als Screenshot). Wenn du ihn auf Papier aufschreibst, vernichte den Zettel, sobald du ihn auswendig kannst.",
-    "privacyInline": "This passcode is made on your device and is never sent to us.",
+    "privacyInline": "Dieser Code wird auf deinem Gerät erstellt und nie an uns gesendet.",
     "page": {
       "metaTitle": "Handy-Code-Generator | Activist Checklist",
       "metaDescription": "Hol dir einen zufälligen 8- bis 10-stelligen Code für dein Handy – erstellt auf deinem Gerät und nie an uns gesendet – plus eine Anleitung, wie du ihn auf einem iPhone oder Android-Gerät einrichtest.",
@@ -315,8 +315,8 @@
     "numberOfWords": "Anzahl der Wörter",
     "words": "Wörter",
     "options": "Optionen",
-    "moreOptions": "More options",
-    "privacyInline": "This passphrase is made on your device and is never sent to us.",
+    "moreOptions": "Weitere Optionen",
+    "privacyInline": "Diese Passphrase wird auf deinem Gerät erstellt und nie an uns gesendet.",
     "copy": "Kopieren",
     "copied": "Kopiert",
     "strength": "Stärke",
@@ -766,7 +766,7 @@
   },
   "tools": {
     "metaTitle": "Unsere Tools | Activist Checklist",
-    "metaDescription": "Tools we built to go with our checklists: map your risks before an action, check if your phone still gets security updates, and lock down your social media.",
+    "metaDescription": "Tools, die wir passend zu unseren Checklisten gebaut haben: Schätze deine Risiken vor einer Aktion ein, prüfe, ob dein Smartphone noch Sicherheitsupdates bekommt, und sichere deine Social-Media-Konten ab.",
     "documentTitle": "Unsere Tools | Activist Checklist",
     "title": "Unsere Tools",
     "intro": "Tools, die wir passend zu den Checklisten gebaut haben. Jedes hilft bei einem Schritt, der sich allein mit schriftlichen Anleitungen nur schwer erledigen lässt.",
