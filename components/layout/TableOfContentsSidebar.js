@@ -73,13 +73,13 @@ function buildTocEntries(headers, includeH3, tocPageTitle) {
   ];
 }
 
-function TocList({ entries, onNavigate, linkClassName }) {
+function TocList({ entries, onNavigate, linkClassName, titleId }) {
   const { activeId } = useTableOfContents();
   const sectionProgress = useAllSectionProgress();
   const t = useTranslations();
 
   return (
-    <SidebarMenu>
+    <SidebarMenu aria-labelledby={titleId}>
       {entries.map((header) => {
         const linkId = header.scrollTargetId ?? header.id;
         const isActive = activeId === linkId;
@@ -147,6 +147,7 @@ function TocList({ entries, onNavigate, linkClassName }) {
 export function TableOfContentsSidebar({ initialHeaders = [], tocDepth = 2, tocPageTitle }) {
   const { headers, setHeaders, setActiveId, setTocLeadScrollTargetId } = useTableOfContents();
   const t = useTranslations();
+  const titleId = React.useId();
 
   const includeH3 = Number(tocDepth) >= 3;
 
@@ -181,8 +182,11 @@ export function TableOfContentsSidebar({ initialHeaders = [], tocDepth = 2, tocP
       )}
     >
       <SidebarGroup className="max-w-80">
-        <h5 className="flex items-center gap-2 font-bold mb-4">{t('tableOfContents.title')}</h5>
+        <h5 id={titleId} className="flex items-center gap-2 font-bold mb-4">
+          {t('tableOfContents.title')}
+        </h5>
         <TocList
+          titleId={titleId}
           entries={entries}
           onNavigate={(e, linkId) => {
             document.getElementById(linkId)?.scrollIntoView();
@@ -209,6 +213,7 @@ export function TableOfContentsSidebar({ initialHeaders = [], tocDepth = 2, tocP
 export function MobileTableOfContents({ className }) {
   const { headers, setActiveId } = useTableOfContents();
   const t = useTranslations();
+  const titleId = React.useId();
 
   return (
     <details
@@ -220,7 +225,9 @@ export function MobileTableOfContents({ className }) {
     >
       <summary className="flex w-full cursor-pointer list-none items-center gap-2 px-4 py-3 text-left font-semibold [&::-webkit-details-marker]:hidden">
         <TableOfContents className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-        <span className="flex-1">{t('tableOfContents.title')}</span>
+        <span id={titleId} className="flex-1">
+          {t('tableOfContents.title')}
+        </span>
         <ChevronDown
           className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
           aria-hidden
@@ -228,6 +235,7 @@ export function MobileTableOfContents({ className }) {
       </summary>
       <div className="px-4 pb-3">
         <TocList
+          titleId={titleId}
           entries={headers}
           linkClassName="py-2"
           onNavigate={(e, linkId) => {
